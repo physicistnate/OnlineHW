@@ -91,6 +91,20 @@ describe('questions that use ideas from other topics', () => {
     expect(questionsForTopic('ibp.B.4', SL)).toEqual([]);
   });
 
+  it('has at least six questions for every Theme C topic, and one for every standard, in SL and in HL', () => {
+    for (const course of [IB_PHYSICS_SL, IB_PHYSICS_HL]) {
+      const themeC = allTopics(course).filter((t) => t.id.startsWith('ibp.C.'));
+      expect(themeC.map((t) => t.code)).toEqual(['C.1', 'C.2', 'C.3', 'C.4', 'C.5']);
+      for (const topic of themeC) {
+        expect(questionsForTopic(topic.id, course.id).length, `${course.id} ${topic.code}`).toBeGreaterThanOrEqual(6);
+        const { visible } = filterLater(questionsForTopic(topic.id, course.id), course.id, false);
+        for (const s of topic.standards) {
+          expect(visible.some((q) => q.standards.includes(s.id)), `${course.id} ${s.code} has no question that avoids later topics`).toBe(true);
+        }
+      }
+    }
+  });
+
   it('has a question for every Theme D standard, in SL and in HL, without later topics', () => {
     for (const course of [IB_PHYSICS_SL, IB_PHYSICS_HL]) {
       const themeD = allTopics(course).filter((t) => t.id.startsWith('ibp.D.'));
