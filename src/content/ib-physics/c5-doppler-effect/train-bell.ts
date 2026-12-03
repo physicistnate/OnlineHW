@@ -1,5 +1,5 @@
 import { defineQuestion } from '../../../engine/define';
-import { fmtA } from '../../../engine/numbers';
+import { fmtA, fmtW } from '../../../engine/numbers';
 import { Q, tex, unitTex as u } from '../../../engine/units';
 
 interface P {
@@ -37,7 +37,7 @@ export default defineQuestion({
     const uo = (V * (f1 - f2)) / (f1 + f2);
     const fb = (f1 + f2) / 2;
     const fh = (p.horn * V) / (V - c.carry(uo, 'uo', 3));
-    return { uo, fb, fh };
+    return { uo, fb, fh, rise: fh - p.horn };
   },
 
   stem: ({ p }) =>
@@ -85,12 +85,13 @@ export default defineQuestion({
     {
       label: '(d)',
       marks: 2,
-      prompt: ({ d }) => `As it approaches the crossing, the train sounds its horn, of frequency ${Q(d.horn, 'Hz')}. Calculate the frequency heard by a person standing at the crossing.`,
-      response: { kind: 'numeric', answer: 'fh', symbol: "f'", unit: 'Hz', positive: true },
+      prompt: ({ d }) => `As it approaches the crossing, the train sounds its horn, of frequency ${Q(d.horn, 'Hz')}. Calculate the increase in frequency heard by a person standing at the crossing.`,
+      response: { kind: 'numeric', answer: 'rise', symbol: '\\Delta f', unit: 'Hz', positive: true },
       solution: ({ d, r }) => [
-        { text: 'Now the source moves and the listener is at rest:', math: tex`f' = \frac{fv}{v - u_s} = \frac{${d.horn} \times ${V}}{${V} - ${fmtA(r.uo)}} = ${fmtA(r.fh)}\ ${u('Hz')}` },
+        { text: 'Now the source moves and the listener is at rest:', math: tex`f' = \frac{fv}{v - u_s} = \frac{${d.horn} \times ${V}}{${V} - ${fmtA(r.uo)}} = ${fmtW(r.fh)}\ ${u('Hz')}` },
+        { math: tex`\Delta f = ${fmtW(r.fh)} - ${d.horn} = ${fmtA(r.rise)}\ ${u('Hz')}` },
       ],
-      markscheme: ({ r }) => [{ mark: "Moving-source equation $f' = fv/(v - u_s)$" }, { mark: tex`$f' = ${fmtA(r.fh)}\ ${u('Hz')}$` }, { note: 'Allow ECF from (b).' }],
+      markscheme: ({ r }) => [{ mark: "Moving-source equation $f' = fv/(v - u_s)$" }, { mark: tex`$f' = ${fmtW(r.fh)}\ ${u('Hz')}$, an increase of ${fmtA(r.rise)} Hz` }, { note: 'Allow ECF from (b).' }],
     },
     {
       label: '(e)',

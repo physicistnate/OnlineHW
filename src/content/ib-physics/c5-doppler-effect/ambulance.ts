@@ -52,7 +52,7 @@ export default defineQuestion({
     const f1 = approaching(p);
     const f2 = receding(p);
     const lam = (V - U) / p.f;
-    return { f1, f2, lam };
+    return { f1, f2, up: f1 - p.f, down: p.f - f2, lam };
   },
 
   stem: ({ d }) =>
@@ -62,26 +62,32 @@ export default defineQuestion({
     {
       label: '(a)',
       marks: 2,
-      prompt: () => 'Calculate the frequency heard by the listener while the ambulance is approaching, far down the road.',
-      response: { kind: 'numeric', answer: 'f1', symbol: "f'", unit: 'Hz', positive: true },
+      prompt: () => 'While the ambulance is approaching, far down the road, the listener hears a higher frequency than the siren emits. Calculate the increase in frequency.',
+      response: { kind: 'numeric', answer: 'up', symbol: '\\Delta f', unit: 'Hz', positive: true },
       solution: ({ d, r }) => [
         { text: 'The source moves towards the listener, so the wavefronts ahead of it are closer together:', math: tex`f' = \frac{fv}{v - u_s} = \frac{${d.f} \times ${V}}{${V} - ${U}} = ${fmtA(r.f1)}\ ${u('Hz')}` },
+        { math: tex`\Delta f = ${fmtA(r.f1)} - ${d.f} = ${fmtA(r.up)}\ ${u('Hz')}` },
+        { text: "The moving-observer equation, $f' = f(v + u)/v$, would give an increase about 6% too small. For sound it matters whether the source or the listener moves through the air." },
       ],
-      markscheme: ({ r }) => [{ mark: "$f' = fv/(v - u_s)$ with the minus sign for an approaching source" }, { mark: tex`$f' = ${fmtA(r.f1)}\ ${u('Hz')}$` }],
+      markscheme: ({ r }) => [{ mark: "$f' = fv/(v - u_s)$ with the minus sign for an approaching source" }, { mark: tex`$f' = ${fmtA(r.f1)}\ ${u('Hz')}$, an increase of ${fmtA(r.up)} Hz` }],
     },
     {
       label: '(b)',
       marks: 1,
-      prompt: () => 'Calculate the frequency heard once the ambulance has passed and is far away.',
-      response: { kind: 'numeric', answer: 'f2', symbol: "f'", unit: 'Hz', positive: true },
-      solution: ({ d, r }) => [{ math: tex`f' = \frac{fv}{v + u_s} = \frac{${d.f} \times ${V}}{${V} + ${U}} = ${fmtA(r.f2)}\ ${u('Hz')}` }],
-      markscheme: ({ r }) => [{ mark: tex`$f' = ${fmtA(r.f2)}\ ${u('Hz')}$` }],
+      prompt: () => 'Once the ambulance has passed and is far away, the listener hears a lower frequency. Calculate the decrease in frequency.',
+      response: { kind: 'numeric', answer: 'down', symbol: '\\Delta f', unit: 'Hz', positive: true },
+      solution: ({ d, r }) => [
+        { math: tex`f' = \frac{fv}{v + u_s} = \frac{${d.f} \times ${V}}{${V} + ${U}} = ${fmtA(r.f2)}\ ${u('Hz')}` },
+        { math: tex`\Delta f = ${d.f} - ${fmtA(r.f2)} = ${fmtA(r.down)}\ ${u('Hz')}` },
+        { text: 'The fall is smaller than the rise in (a).' },
+      ],
+      markscheme: ({ r }) => [{ mark: tex`$f' = ${fmtA(r.f2)}\ ${u('Hz')}$, a decrease of ${fmtA(r.down)} Hz` }],
     },
     {
       label: '(c)',
       marks: 3,
       prompt: ({ p }) =>
-        `The pitch changes only while the ambulance is close to the listener. Take the change to happen steadily, from $t = ${p.tp - 1}$ s to $t = ${p.tp + 1}$ s. On the axes, draw the graph of the frequency heard from $t = 0$ to $t = 10$ s by plotting five points: the start and end of the graph, the start and end of the change, and the frequency heard at the moment the ambulance is closest.`,
+        `Use your answers to (a) and (b). The pitch changes only while the ambulance is close to the listener. Take the change to happen steadily, from $t = ${p.tp - 1}$ s to $t = ${p.tp + 1}$ s. On the axes, draw the graph of the frequency heard from $t = 0$ to $t = 10$ s by plotting five points: the start and end of the graph, the start and end of the change, and the frequency heard at the moment the ambulance is closest.`,
       response: { kind: 'graph', axes: ({ p }) => axes(p), expected: ({ p }) => points(p), snap: { x: 0.5, y: 1 }, tolerance: { x: 0.25, y: 5 }, markBy: 'points' },
       solution: ({ p, d, r }) => [
         {

@@ -55,7 +55,7 @@ export default defineQuestion({
     {
       label: '(b)',
       marks: 2,
-      prompt: ({ p }) => `A signal is sent up to ${SATELLITES[p.sat].name}${SATELLITES[p.sat].h.toLocaleString('en-GB').replace(',', ' ')} km above the ground, and straight back down. Calculate the time the round trip takes, in ms.`,
+      prompt: ({ p }) => `A signal is sent up to ${SATELLITES[p.sat].name}, $${SATELLITES[p.sat].hTex}$ km above the ground, and straight back down. Calculate the time the round trip takes, in ms.`,
       response: { kind: 'numeric', answer: 't', symbol: 't', unit: 'ms', positive: true },
       solution: ({ p, r }) => [
         { text: 'Radio waves travel at the speed of light. The signal covers the height twice:', math: tex`t = \frac{2h}{c} = \frac{2 \times ${SATELLITES[p.sat].h} \times 10^{3}}{3.00 \times 10^{8}} = ${fmtA(r.t / 1000)}\ \mathrm{s} = ${fmtA(r.t)}\ ${u('ms')}` },

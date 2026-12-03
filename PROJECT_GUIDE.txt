@@ -39,27 +39,33 @@ listed as Physics/Math). HL includes every SL topic and question plus the
 HL-only topics (A.4, A.5, B.4, D.4, E.2); a question marked level 'HL'
 appears only in HL.
 
-Questions so far (187, 1205 marks): A.1 Kinematics (12), A.2 Forces and
+Questions so far (228, 1483 marks): A.1 Kinematics (12), A.2 Forces and
 momentum (15, two of them HL only), A.3 Work, energy and power (13), B.1
 Thermal energy transfers (6), B.2 Greenhouse effect (5), B.3 Gas laws (6),
-B.4 Thermodynamics (5, an HL-only topic), B.5 Current and circuits (7), D.1
-Gravitational fields (6, two HL only), D.2 Electric and magnetic fields (6,
-two HL only), D.3 Motion in electromagnetic fields (6), D.4 Induction (5, an
-HL-only topic), E.1
+B.4 Thermodynamics (5, an HL-only topic), B.5 Current and circuits (7), C.1
+Simple harmonic motion (9, three HL only), C.2 Wave model (7), C.3 Wave
+phenomena (8, two HL only), C.4 Standing waves and resonance (8, one HL
+only), C.5 Doppler effect (9, three HL only), D.1 Gravitational fields (6,
+two HL only), D.2 Electric and magnetic fields (6, two HL only), D.3 Motion
+in electromagnetic fields (6), D.4 Induction (5, an HL-only topic), E.1
 Structure of the atom (7, three HL only), E.2 Quantum physics (5, an HL-only
-topic), E.3 Radioactive decay (7, three HL only), E.4 Fission (6), E.5 Fusion
-and stars (6), AP Unit 3 (10), University Physics I Topic 3 (10),
-University Modern Physics (12) and IB++ Physics/Math (32). The IB guide has no additional higher level
-understandings in A.1, A.2 or A.3; the one HL difference in A.2 is collisions
-and explosions in two dimensions, which has its own HL-only standard (A.2.10)
-and question. In Theme E the HL understandings are in E.1 (nuclear radius,
-closest approach, the Bohr model), E.3 (nuclear stability, the decay
-constant) and the whole of E.2; each has HL-only standards and questions.
-In Theme D they are in D.1 (gravitational potential and potential energy,
-potential gradients, escape speed and orbital energy, atmospheric drag), D.2
-(electric potential and potential energy, potential gradients, work) and
-the whole of D.4. Theme B's only HL content is the whole of B.4. HL-only
-standards are hidden in SL courses.
+topic), E.3 Radioactive decay (7, three HL only), E.4 Fission (6), E.5
+Fusion and stars (6), AP Unit 3 (10), University Physics I Topic 3 (10),
+University Modern Physics (12) and IB++ Physics/Math (32). The IB guide has
+no additional higher level understandings in A.1, A.2 or A.3; the one HL
+difference in A.2 is collisions and explosions in two dimensions, which has
+its own HL-only standard (A.2.10) and question. In Theme E the HL
+understandings are in E.1 (nuclear radius, closest approach, the Bohr
+model), E.3 (nuclear stability, the decay constant) and the whole of E.2;
+each has HL-only standards and questions. In Theme D they are in D.1
+(gravitational potential and potential energy, potential gradients, escape
+speed and orbital energy, atmospheric drag), D.2 (electric potential and
+potential energy, potential gradients, work) and the whole of D.4. Theme B's
+only HL content is the whole of B.4. In Theme C the HL understandings are in
+C.1 (the phase angle, x = x₀ sin(ωt + φ) and the energy equations), C.3
+(single-slit diffraction and diffraction gratings) and C.5 (the Doppler
+equations for sound); the HL question in C.4 is HL because it uses E.2.
+HL-only standards are hidden in SL courses.
 
 One assignment can mix questions from any courses and topics (section 3,
 "Assignment builder").
@@ -492,6 +498,181 @@ B.5 Current and circuits: 7 questions (41 marks), in bank order
                                              7 marks
 Kirchhoff's laws are kept as a B.5 standard (B.5.10), as decided for this course.
 
+C.1 Simple harmonic motion: 9 questions (68 marks), in bank order
+   1. A buoy bobbing on the sea: amplitude,  amplitude, period, f and ω from an
+      period and angular frequency from a    x–t graph, a = −ω²x, where it moves
+      graph                                  fastest, 7 marks
+   2. A car bouncing on its suspension: a    T = 2π√(m/k), frequency, greatest
+      mass–spring oscillator                 acceleration, the period with twice
+                                             the amplitude, 6 marks
+   3. Drawing the displacement–time graph    draw x–t for one period
+      of a mass on a spring                  (interactive), the mass from the
+                                             period, when the acceleration is
+                                             greatest, 6 marks
+   4. A pendulum clock on Earth and in       length from the period, the period on
+      space                                  another world, minutes lost per hour,
+                                             why smaller swings keep time, 7 marks
+   5. The prongs of a tuning fork            music: T, ω, v_max = ωx₀, a_max =
+                                             ω²x₀ (hundreds of g), doubling the
+                                             amplitude, where E_k is greatest,
+                                             8 marks
+   6. A tall building swaying in an          ω, a_max, draw the a–x graph
+      earthquake                             (interactive), why it is SHM, the
+                                             force on a person (uses A.2), energy
+                                             changes, 9 marks
+   7. A loudspeaker cone: amplitude,         HL: ω, v_max, x and v at a given time
+      angular frequency and phase            from x = x₀ sin(ωt + φ), the meaning
+                                             of φ, 7 marks
+   8. Energy in simple harmonic motion: a    HL: E_T from an E_p–x graph, ω, speed
+      vibration energy harvester             at half the amplitude, draw E_k–x
+                                             (interactive), where E_k = E_p,
+                                             9 marks
+   9. The tuned mass damper in a skyscraper  HL: pendulum length for the
+                                             building’s period, greatest speed,
+                                             total energy, speed at a
+                                             displacement, half the amplitude,
+                                             9 marks
+
+C.2 Wave model: 7 questions (43 marks), in bank order
+   1. Locating an earthquake from its P      longitudinal and transverse motion,
+      waves and S waves                      distance from the time between
+                                             arrivals, travel time, wavelength,
+                                             the S-wave shadow, 6 marks
+   2. Wi-Fi, satellites and the              Wi-Fi wavelength, the round trip to a
+      electromagnetic spectrum               satellite, the region of the
+                                             spectrum, what all EM waves share,
+                                             5 marks
+   3. A wave on a rope: from the             amplitude, wavelength and frequency
+      displacement–distance graph to the     from y–x, draw y–t for one point
+      motion of one point                    (interactive), its velocity, 7 marks
+   4. A cork on a ripple tank: from the      period from y–t, wavelength, draw the
+      displacement–time graph to the shape   water surface (interactive), where
+      of the wave                            the cork ends up, 6 marks
+   5. A sound wave: compressions and         amplitude, wavelength and frequency,
+      rarefactions from a                    where a compression is, the
+      displacement–distance graph            wavelength in water, 6 marks
+   6. Medical ultrasound: wavelength,        wavelength and period in tissue, the
+      period and the depth of an echo        depth of an organ from an echo,
+                                             longitudinal motion, why higher
+                                             frequencies show finer detail,
+                                             6 marks
+   7. A tsunami crossing the ocean and       speed from v = √(gh), wavelength,
+      reaching the coast                     time to cross the ocean, wavelength
+                                             near the coast, what changes in
+                                             shallow water (uses C.3), 7 marks
+
+C.3 Wave phenomena: 8 questions (52 marks), in bank order
+   1. Refraction of water waves at a change  wave speeds in deep and shallow
+      of depth                               water, the angle of refraction, what
+                                             changes, rays and wavefronts, 6 marks
+   2. Light in an optical fibre:             speed of light in the core, critical
+      refraction, critical angle and total   angle, refraction at the end face,
+      internal reflection                    the angle at the cladding, total
+                                             internal reflection, 7 marks
+   3. Diffraction: radio behind hills and    long-wave and FM wavelengths, which
+      sound through doorways                 reaches a village behind hills, sound
+                                             through a doorway, hearing but not
+                                             seeing, 5 marks
+   4. Two pulses on a rope: the principle    when the peaks meet, draw the rope
+      of superposition                       while the pulses overlap
+                                             (interactive), the pulses afterwards,
+                                             5 marks
+   5. Two loudspeakers: loud and quiet       wavelength, path difference in
+      spots from the path difference         wavelengths, loud or quiet, the
+                                             lowest frequency for a quiet spot,
+                                             noise-cancelling headphones, 7 marks
+   6. Young’s double-slit experiment with a  fringe separation, path difference at
+      laser                                  a dark fringe, what widens the
+                                             fringes, the wavelength of a new
+                                             source, 6 marks
+   7. A double-slit pattern inside a         HL: fringe spacing and envelope from
+      single-slit envelope                   an intensity graph, slit separation
+                                             and width, fringes in the central
+                                             maximum, narrower slits, 8 marks
+   8. Diffraction gratings: a spectrometer   HL: line spacing, the second-order
+      and the tracks on a disc               angle, the highest order, the track
+                                             spacing of a CD or DVD, sharper
+                                             maxima, 8 marks
+
+C.4 Standing waves and resonance: 8 questions (52 marks), in bank order
+   1. Measuring the speed of light with a    λ from melted spots at the antinodes,
+      microwave oven and a bar of chocolate  the speed of light, standing vs
+                                             travelling waves, phase across a
+                                             node, 5 marks
+   2. The physics of a guitar: harmonics,    music: fundamental wavelength, wave
+      frets and musical intervals            speed, harmonics, fret positions in
+                                             equal temperament, touching the
+                                             midpoint, string vs air waves,
+                                             7 marks
+   3. Organ pipes: open and stopped pipes    fundamentals of open and stopped
+                                             pipes, the next harmonic, why only
+                                             odd harmonics, a warm church, 7 marks
+   4. Boundary conditions in pipes: drawing  plot the nodes and antinodes along an
+      a standing wave                        open or closed pipe (interactive), λ,
+                                             f, closed and open ends, 6 marks
+   5. Measuring the speed of sound with a    λ and v from two resonance lengths,
+      resonance tube                         the end correction, the next
+                                             resonance, why a quarter wavelength,
+                                             7 marks
+   6. Resonance and damping: a wobbling      natural frequency from resonance
+      footbridge                             curves, effective spring constant,
+                                             the walkers’ driving frequency, the
+                                             Millennium Bridge, damping, 6 marks
+   7. A vibrating diving board: damping and  period and amplitudes from a damped
+      energy                                 x–t graph, % energy lost per cycle,
+                                             light damping, critical damping for a
+                                             car, 6 marks
+   8. Standing matter waves: an electron     HL (uses E.2): draw the wavefunction
+      trapped in a box                       ψ (interactive), λ, momentum, kinetic
+                                             energy in eV, where the electron is
+                                             least likely to be, 8 marks
+
+C.5 Doppler effect: 9 questions (63 marks), in bank order
+   1. Wavefronts from a moving source in a   λ in front of and behind a moving
+      ripple tank                            dipper from a wavefront diagram, its
+                                             speed, f in front, the wave speed,
+                                             6 marks
+   2. A police speed radar                   Δf = 2vf/c for a car, a speed from a
+                                             shift in km h⁻¹, speeding or not, a
+                                             receding car, 6 marks
+   3. Doppler weather radar: a rotating      speeds of the rain on both sides of a
+      storm                                  storm, its rotation and its motion
+                                             towards the radar, doubling f,
+                                             7 marks
+   4. The redshift of a galaxy               Δλ, v = cΔλ/λ, redshift means
+                                             receding, the shift of the 21-cm
+                                             hydrogen line, 6 marks
+   5. Finding an exoplanet from the wobble   period and peak shift from a Δλ–t
+      of its star                            graph, the star’s speed, its motion
+                                             at a peak, why face-on orbits show
+                                             nothing, 6 marks
+   6. Drawing the spectrum shifts of a       speed of star A from its Δλ–t graph,
+      binary star                            B’s speed from momentum (uses A.2),
+                                             draw B’s graph on A’s axes
+                                             (interactive), the radius of A’s
+                                             orbit, 9 marks
+   7. The pitch of a passing ambulance       HL: the rise in pitch approaching and
+      siren                                  the fall moving away, draw f–t as it
+                                             passes (interactive; no shift at the
+                                             closest point), λ ahead, what the
+                                             driver hears, 8 marks
+   8. A train passing a level-crossing bell  HL: moving observer: the train’s
+                                             speed and the bell’s frequency from
+                                             the two frequencies heard, the rise
+                                             in the horn’s pitch at the crossing,
+                                             source vs observer, 8 marks
+   9. Doppler ultrasound: measuring the      HL: the shift received by a moving
+      speed of blood                         blood cell, the double shift back at
+                                             the probe, the speed in a narrowed
+                                             artery, the beam angle, 7 marks
+
+Applications in Theme C: electromagnetic waves (C.2, C.5), earthquakes (C.1,
+C.2), resonance (C.4), wavefunctions in quantum mechanics (C.4, HL),
+superposition (C.3), the meaning of amplitude, angular frequency and period
+(C.1, C.2), standing vs travelling waves and boundary conditions at fixed
+and open ends (C.4), waves on strings and in pipes (C.4) and music (C.1,
+C.4).
+
 D.1 Gravitational fields: 6 questions (42 marks), in bank order
    1. Gravitational field strength at the    g = GM/r² at the space station, the
       height of the International Space      force on an astronaut, g as a
@@ -861,9 +1042,9 @@ that standard finds them. IB Mathematics standards (Topics 4 and 5, SL and
 AHL) paraphrase the IB guide's content headings; the numbering 4.1, 4.2, ...
 is ours, as for physics. Topics 1–3 are listed with no standards yet.
 
-Theme B, Theme D and Theme E standards paraphrase the understandings in the
-IB guide (first assessment 2025); the numbering B.1.1, D.1.1, E.1.1, ... is
-ours. The IB's own site
+Theme B, Theme C, Theme D and Theme E standards paraphrase the
+understandings in the IB guide (first assessment 2025); the numbering B.1.1,
+C.1.1, D.1.1, E.1.1, ... is ours. The IB's own site
 could not be reached from the environment they were written in, so their
 wording and the SL/HL split were checked against published summaries of the
 guide, not the guide itself. Please compare them with your copy of the guide
@@ -962,6 +1143,13 @@ answer ± 2%. For multi-step answers the range is wider whenever rounding
 mid-calculation can change the result by more than that. Across every allowed set of
 numbers in the current questions, the widest range is about −9%: the
 projectile's maximum height when v_y ≈ 11.5 is rounded to 11 and then squared.
+
+A wrong method is caught only if its answer lies outside the range. For
+sound, the moving-source and moving-observer Doppler equations give
+frequencies only about (u/v)² apart (0.35% for an ambulance at 20 m s⁻¹), so
+a part that asks for the frequency heard cannot tell them apart. The HL
+Doppler questions ask for the rise or fall in frequency instead, where the
+two equations differ by about u/v (6% for the ambulance).
 
 STAGE 2: COMPARING WHAT THE STUDENT TYPED (no significant-figure penalty)
 
@@ -1764,8 +1952,8 @@ Content (each batch on its own branch and pull request)
       pairings (the mathematics in front, the physics as the context); more
       pairings (Themes B and C, Topics 1–3); and enough questions at each level
       that every combination of Physics SL/HL and Math SL/HL has several.
-  [ ] Check the Theme B, D and E standards against your copy of the IB guide
-      (see the note in section 3).
+  [ ] Check the Theme B, C, D and E standards against your copy of the IB
+      guide (see the note in section 3).
   [x] Trial units for other courses: AP Physics C: Mechanics Unit 3 and
       University Physics I Topic 3 (10 questions each, with integrals for
       variable forces, the dot product, friction on ramps, elastic potential
@@ -1774,12 +1962,16 @@ Content (each batch on its own branch and pull request)
       units are listed in the catalog, with no questions yet).
   [ ] More questions for standards with only one or two, so retakes have
       choice later, and more questions that combine topics.
-  [ ] The remaining SL topics, about 6 questions each: C.1–C.5 (Theme C,
-      Wave behaviour).
+  [x] Theme C Wave behaviour: 41 questions covering every SL and HL
+      standard of C.1–C.5, with at least six per topic in SL and in HL,
+      interactive graphs (an a–x line, superposing pulses, nodes and
+      antinodes in pipes, a wavefunction, an ambulance siren, a binary star)
+      and the applications asked for (EM waves, earthquakes, resonance,
+      wavefunctions, superposition, strings, pipes and music).
   [ ] Once a year: check the real-world figures listed in section 3 (EIA,
       IEA, Epoch AI) and update the questions that quote them.
   [ ] HL-only topics (A.4, A.5) and the HL additions inside shared
-      topics (for example B.3, C.1), each with its HL standards
+      topics (for example B.3), each with its HL standards
       marked 'HL' in the catalog.
   [ ] University Modern Physics Topic 1, special relativity.
   Each batch: write, npm test, review in the browser, then merge.
