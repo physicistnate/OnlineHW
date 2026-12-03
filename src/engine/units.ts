@@ -55,13 +55,17 @@ function normalizeTypedUnit(text: string): string {
 
 /**
  * Does a unit typed after a number match the expected compact unit?
- * For "m s-2" this accepts "m s-2", "ms-2", "m s^-2", "m s⁻²", "m/s^2" and "m/s2".
+ * For "m s-2" this accepts "m s-2", "ms-2", "m s^-2", "m s⁻²", "m/s^2" and "m/s2";
+ * for "μs" it accepts "μs", "µs" and "us".
  */
 export function unitMatches(typed: string, expected: string): boolean {
-  const t = normalizeTypedUnit(typed);
-  if (expected === 'deg') return ['°', 'deg', 'degree', 'degrees'].includes(t);
-  if (expected === '°C') return ['°C', '℃', 'C', 'degC', 'oC'].includes(t);
-  const tokens = parseUnit(expected);
+  const raw = normalizeTypedUnit(typed);
+  if (expected === 'deg') return ['°', 'deg', 'degree', 'degrees'].includes(raw);
+  if (expected === '°C') return ['°C', '℃', 'C', 'degC', 'oC'].includes(raw);
+  // The micro prefix may be typed as μ (Greek mu), µ (the micro sign) or u: "μs", "µs", "us".
+  const micro = (text: string) => text.replace(/[µμ]/g, 'u');
+  const t = micro(raw);
+  const tokens = parseUnit(micro(expected));
   const pow = (sym: string, e: number) => (e === 1 ? sym : `${sym}${e}`);
   const forms = new Set<string>([tokens.map((x) => pow(x.sym, x.exp)).join('')]);
   const num = tokens.filter((x) => x.exp > 0).map((x) => pow(x.sym, x.exp)).join('');

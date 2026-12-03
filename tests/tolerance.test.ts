@@ -40,6 +40,12 @@ describe('accepting typed answers (cell rule)', () => {
     ['13.8 °C', '°C'],
     ['13.8 C', '°C'],
     ['13.8 ℃', '°C'],
+    // The micro prefix: Greek mu, the micro sign or a plain u.
+    ['0.29 μs', 'μs'],
+    ['0.29 µs', 'μs'],
+    ['0.29 us', 'μs'],
+    ['4 um', 'μm'],
+    ['35 µT', 'μT'],
   ])('recognises %j as the unit %j', (s, unit) => {
     const value = Number.parseFloat(s);
     expect(checkNumeric(s, range(value, value, value), { unit }).status).toBe('correct');
