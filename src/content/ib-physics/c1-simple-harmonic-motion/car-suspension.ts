@@ -51,10 +51,10 @@ export default defineQuestion({
     {
       label: '(c)',
       marks: 2,
-      prompt: () => 'The motion is simple harmonic, $a = -\\omega^2x$. Calculate the greatest acceleration of this corner of the car.',
+      prompt: () => 'The motion is simple harmonic, $a = -\\omega^2x$. Calculate the greatest magnitude of the acceleration of this corner of the car.',
       response: { kind: 'numeric', answer: 'amax', symbol: 'a', unit: 'm s-2', positive: true },
       solution: ({ d, r }) => [
-        { text: 'The acceleration is greatest at the largest displacement, the amplitude:', math: tex`a = \omega^2x_0 = \left(\frac{2\pi}{${fmtW(r.T)}}\right)^2 \times ${Number(d.A) / 100} = ${fmtA(r.amax)}\ ${u('m s-2')}` },
+        { text: 'The size of the acceleration is greatest at the largest displacement, the amplitude:', math: tex`a = \omega^2x_0 = \left(\frac{2\pi}{${fmtW(r.T)}}\right)^2 \times ${Number(d.A) / 100} = ${fmtA(r.amax)}\ ${u('m s-2')}` },
       ],
       markscheme: ({ r }) => [{ mark: '$\\omega = 2\\pi/T$; greatest at $x = x_0$' }, { mark: tex`$a = ${fmtA(r.amax)}\ ${u('m s-2')}$` }, { note: 'Allow ECF from (a).' }],
     },

@@ -183,7 +183,7 @@ describe('IB++ variants that made physical sense only some of the time', () => {
 
   it('cutting the string: the wall is always outside the circle', () => {
     const t = getQuestion('ibpp-a5-cut-string-tangent')!;
-    expect(t.version).toBe(2);
+    expect(t.version).toBeGreaterThanOrEqual(2); // 3 since review 11 (a unit on the x-coordinate)
     expect(resolveQuestion(t.id, 1)!.template.version).toBe(1);
     for (const p of allowed(t)) {
       const inst = buildInstance(t, p);
@@ -243,7 +243,7 @@ describe('content corrections', () => {
     for (const p of allowed(q)) {
       const text = buildInstance(q, p).parts[3].solution.map((s) => s.text ?? '').join(' ');
       expect(text, JSON.stringify(p)).not.toMatch(/beyond the highest dashed line/);
-      const radii = [...text.matchAll(/[A-D] ([\d.]+(?:\\times 10\^\{\d+\})?)/g)].map((m) => Number(m[1]));
+      const radii = [...text.matchAll(/[A-D] \$?([\d.]+(?:\\times 10\^\{\d+\})?)/g)].map((m) => Number(m[1]));
       expect(radii.length, JSON.stringify(p)).toBe(4);
       expect(text).toContain(radiusLinesAround(Math.max(...radii.filter(Number.isFinite))));
     }

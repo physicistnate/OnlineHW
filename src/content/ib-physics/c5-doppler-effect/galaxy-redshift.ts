@@ -19,7 +19,7 @@ const observed = (p: P) => Math.round(LINES[p.line].nm * (1 + p.z) * 10) / 10;
 
 export default defineQuestion({
   id: 'ibp-c5-galaxy-redshift',
-  version: 1,
+  version: 2,
   title: 'The redshift of a galaxy',
   courses: ['ib-physics-sl'],
   topic: 'ibp.C.5',
@@ -39,8 +39,14 @@ export default defineQuestion({
     const obs = observed(p);
     const dl = Math.round((obs - lam0) * 10) / 10;
     const v = (IB.c * c.carry(dl, 'dl', 3)) / lam0;
-    const df = (1420 * c.carry(v, 'v', 3)) / IB.c; // MHz
-    return { obs, dl, v, df };
+    // Every wavelength in the spectrum is stretched by the measured factor λobs/λ0, so the
+    // radio waves arrive at f = 1420 λ0/λobs MHz: a decrease of 1420 Δλ/λobs.
+    const fr = (1420 * lam0) / obs; // MHz
+    const df = (1420 * c.carry(dl, 'dl', 3)) / obs; // MHz
+    // The low-speed approximation Δf/f ≈ v/c with v from (b) is also accepted: it gives a
+    // slightly larger decrease (3 % larger at the largest redshift).
+    const df__approx = (1420 * c.carry(v, 'v', 3)) / IB.c;
+    return { obs, dl, v, fr, df, df__approx };
   },
 
   stem: ({ p }) =>
@@ -58,10 +64,21 @@ export default defineQuestion({
     {
       label: '(b)',
       marks: 2,
-      prompt: () => 'Calculate the speed of the galaxy relative to the Earth.',
+      prompt: () =>
+        'Estimate the speed of the galaxy along the line of sight from the Earth (its radial speed). Assume that this speed is much less than the speed of light.',
       response: { kind: 'numeric', answer: 'v', symbol: 'v', unit: 'm s-1', positive: true },
-      solution: ({ p, r }) => [{ math: tex`\frac{\Delta\lambda}{\lambda} \approx \frac{v}{c} \;\Rightarrow\; v = \frac{c\,\Delta\lambda}{\lambda} = \frac{3.00 \times 10^{8} \times ${fmtW(r.dl)}}{${LINES[p.line].nm}} = ${fmtA(r.v)}\ ${u('m s-1')}` }],
-      markscheme: ({ r }) => [{ mark: '$\\Delta\\lambda/\\lambda = v/c$ with the laboratory wavelength' }, { mark: tex`$v = ${fmtA(r.v)}\ ${u('m s-1')}$` }, { note: 'Allow ECF from (a).' }],
+      solution: ({ p, r }) => [
+        {
+          text: 'For speeds much less than $c$, the fractional change in wavelength gives the component of the velocity along the line of sight:',
+          math: tex`\frac{\Delta\lambda}{\lambda} \approx \frac{v}{c} \;\Rightarrow\; v = \frac{c\,\Delta\lambda}{\lambda} = \frac{3.00 \times 10^{8} \times ${fmtW(r.dl)}}{${LINES[p.line].nm}} = ${fmtA(r.v)}\ ${u('m s-1')}`,
+        },
+        { text: 'Motion across the line of sight gives (to this approximation) no shift, so this is the radial speed only.' },
+      ],
+      markscheme: ({ r }) => [
+        { mark: '$\\Delta\\lambda/\\lambda = v/c$ with the laboratory wavelength' },
+        { mark: tex`$v = ${fmtA(r.v)}\ ${u('m s-1')}$` },
+        { note: 'Allow ECF from (a).' },
+      ],
     },
     {
       label: '(c)',
@@ -82,12 +99,28 @@ export default defineQuestion({
     {
       label: '(d)',
       marks: 2,
-      prompt: () => 'Cold hydrogen gas in the galaxy also emits radio waves, which have a frequency of 1420 MHz in the laboratory. Calculate the change in frequency of these radio waves as received on Earth, in MHz.',
-      response: { kind: 'numeric', answer: 'df', symbol: '\\Delta f', unit: 'MHz', positive: true },
-      solution: ({ r }) => [
-        { text: 'The same relative shift applies to every part of the spectrum; the frequency decreases.', math: tex`\Delta f = \frac{v}{c}f = \frac{${fmtW(r.v)}}{3.00 \times 10^{8}} \times 1420 = ${fmtA(r.df)}\ ${u('MHz')}` },
+      prompt: () =>
+        'Cold hydrogen gas in the galaxy also emits radio waves, which have a frequency of 1420 MHz in the laboratory. Calculate the decrease in the frequency of these radio waves as received on Earth, in MHz.',
+      response: { kind: 'numeric', answer: 'df', symbol: 'f_0 - f', unit: 'MHz', positive: true },
+      solution: ({ p, r }) => [
+        {
+          text: 'Every wavelength in the spectrum is stretched by the same measured factor, $\\lambda_{\\mathrm{obs}}/\\lambda_0$, so every frequency is divided by it:',
+          math: tex`f = f_0\,\frac{\lambda_0}{\lambda_{\mathrm{obs}}} = 1420 \times \frac{${LINES[p.line].nm}}{${observed(p).toFixed(1)}} = ${r.fr.toFixed(1)}\ ${u('MHz')}`,
+        },
+        {
+          text: 'The frequency decreases by',
+          math: tex`f_0 - f = f_0\,\frac{\Delta\lambda}{\lambda_{\mathrm{obs}}} = \frac{1420 \times ${fmtW(r.dl)}}{${observed(p).toFixed(1)}} = ${fmtA(r.df)}\ ${u('MHz')}`,
+        },
+        {
+          text: `The low-speed approximation $\\Delta f/f \\approx v/c$, with $v$ from (b), gives ${fmtA(r.df__approx)} MHz, which is also accepted. It is slightly larger because $\\Delta f/f_0 = \\Delta\\lambda/\\lambda_0$ is itself an approximation for small shifts: exactly, $\\Delta f/f_0 = \\Delta\\lambda/\\lambda_{\\mathrm{obs}}$.`,
+        },
       ],
-      markscheme: ({ r }) => [{ mark: '$\\Delta f/f = v/c$' }, { mark: tex`$\Delta f = ${fmtA(r.df)}\ ${u('MHz')}$ (a decrease)` }, { note: 'Allow ECF from (b).' }],
+      markscheme: ({ r }) => [
+        { mark: '$f = f_0\\lambda_0/\\lambda_{\\mathrm{obs}}$ (every wavelength stretched by the same factor), or $\\Delta f/f \\approx v/c$' },
+        { mark: tex`$f_0 - f = ${fmtA(r.df)}\ ${u('MHz')}$ (a decrease)` },
+        { note: `Accept ${fmtA(r.df__approx)} MHz, from $\\Delta f/f \\approx v/c$.` },
+        { note: 'Allow ECF from (a) or (b).' },
+      ],
     },
   ],
 });

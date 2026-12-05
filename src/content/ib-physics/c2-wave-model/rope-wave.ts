@@ -101,7 +101,7 @@ export default defineQuestion({
       label: '(d)',
       marks: 3,
       prompt: () => 'On the axes, draw the graph of the displacement $y$ of point P against time $t$ for one period, starting at $t = 0$. Plot the displacement every quarter of a period.',
-      response: { kind: 'graph', axes: ({ p }) => axes(p), expected: ({ p }) => points(p), markBy: 'points' },
+      response: { kind: 'graph', axes: ({ p }) => axes(p), expected: ({ p }) => points(p), markBy: 'points', join: 'none' },
       solution: ({ p, d, r }) => {
         const start = clean(y(p, xP(p), 0));
         const m = startMotion(p);
@@ -114,7 +114,7 @@ export default defineQuestion({
                 ? `P is at a ${start > 0 ? 'crest' : 'trough'}, so it is momentarily at rest and next moves ${start > 0 ? 'down' : 'up'}.`
                 : `To find which way P moves, look at the rope just to its ${towards}, where the wave is coming from: what is there now reaches P a moment later. That part of the rope is ${m > 0 ? 'above' : 'below'} P, so P moves ${m > 0 ? 'up' : 'down'} first.`,
           },
-          { text: `P then moves with simple harmonic motion: a quarter period later it is at the next extreme or back at $y = 0$, and after one period it is where it started.`, graph: { ...axes(p), series: [{ points: Array.from({ length: 81 }, (_, i) => [clean((p.T * i) / 80), clean(y(p, xP(p), (p.T * i) / 80))] as [number, number]) }, { points: points(p), showPoints: true, dashed: true }] } },
+          { text: `P then moves with simple harmonic motion: a quarter period later it is at the next extreme or back at $y = 0$, and after one period it is where it started.`, graph: { ...axes(p), series: [{ points: Array.from({ length: 81 }, (_, i) => [clean((p.T * i) / 80), clean(y(p, xP(p), (p.T * i) / 80))] as [number, number]) }, { points: points(p), markersOnly: true }] } },
         ];
       },
       markscheme: ({ p }) => {

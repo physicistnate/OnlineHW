@@ -10,6 +10,7 @@ import { useEffect, useState } from 'react';
 import { ASSIGNMENT_DEFAULTS } from '../config/site';
 import { DEFAULT_COURSE_ID } from '../content/catalog';
 import { getQuestion, questionsForTopic } from '../content/registry';
+import type { BaseMcqOrder } from '../engine/instance';
 import { readJson, subscribe, writeJson } from './storage';
 
 /** When students can see worked solutions and markschemes (always with their own numbers). */
@@ -51,6 +52,17 @@ export interface Assignment {
   createdAt: string;
   settings: AssignmentSettings;
   builtIn?: boolean;
+  /**
+   * Order of the multiple-choice options on the base (printed) paper. Assignments saved
+   * before the mixed order was introduced have none: they keep the written order, so a
+   * paper printed then still matches a key printed now.
+   */
+  baseMcqOrder?: BaseMcqOrder;
+}
+
+/** The base paper's option order for an assignment (the mixed order when there is none). */
+export function baseMcqOrderOf(a: Assignment | undefined): BaseMcqOrder {
+  return a ? (a.baseMcqOrder ?? 'authored') : 'mixed';
 }
 
 export const SAMPLE_ID = 'sample-a1';
@@ -65,6 +77,7 @@ function sample(): Assignment {
     createdAt: '2026-11-25T00:00:00.000Z',
     settings: { ...DEFAULT_SETTINGS, ...readJson<Partial<AssignmentSettings>>('sample-settings', {}) },
     builtIn: true,
+    baseMcqOrder: 'mixed',
   };
 }
 
@@ -101,6 +114,7 @@ export function createAssignment(title: string, courseId: string, questionIds: s
     items: itemsFor(questionIds),
     createdAt: new Date().toISOString(),
     settings,
+    baseMcqOrder: 'mixed',
   };
   return writeJson('assignments', [...saved(), a]) ? a : null;
 }

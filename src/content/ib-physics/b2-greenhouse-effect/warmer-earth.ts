@@ -7,7 +7,7 @@ const T0 = 288;
 
 export default defineQuestion({
   id: 'ibp-b2-warmer-earth',
-  version: 1,
+  version: 2,
   title: 'What would make the Earth warmer? Albedo, emissivity and the energy balance',
   courses: ['ib-physics-sl'],
   topic: 'ibp.B.2',
@@ -26,13 +26,20 @@ export default defineQuestion({
   compute: (p, c) => {
     const I = ((1 - p.a) * IB.S) / 4;
     const e = c.carry(I, 'I', 3) / (IB.sigma * T0 ** 4);
-    const ec = c.carry(e, 'e', 3);
     const T1 = T0 + p.dT;
-    // The albedo that gives T0 + ΔT with the same emissivity.
-    const a2 = 1 - (4 * ec * IB.sigma * T1 ** 4) / IB.S;
-    // The emissivity that gives T0 + ΔT with the same albedo.
-    const e2 = c.carry(I, 'I', 3) / (IB.sigma * T1 ** 4);
-    return { I, e, T1, a2, e2 };
+    const factor = (T1 / T0) ** 4;
+    // (b) The same emissivity: the absorbed intensity (1 − α)S/4 must rise by (T1/T0)⁴.
+    const a2 = 1 - (1 - p.a) * factor;
+    const da = p.a - a2;
+    // The same decrease worked out through e from (a). The albedo changes so little that
+    // rounding e to 3 s.f. can move the decrease by 10 %, so e must be kept to 4 s.f. here
+    // (a student's own e from (a) still follows through, whatever its precision).
+    const da__e = p.a - (1 - (4 * c.carry(I / (IB.sigma * T0 ** 4), 'e', 4) * IB.sigma * T1 ** 4) / IB.S);
+    // (c) The same albedo: the emissivity must fall by the factor (T0/T1)⁴.
+    const ec = c.carry(e, 'e', 3);
+    const e2 = ec / factor;
+    const de = ec - e2;
+    return { I, e, T1, factor, a2, da, da__e, e2, de };
   },
 
   stem: ({ d }) =>
@@ -53,21 +60,44 @@ export default defineQuestion({
     {
       label: '(b)',
       marks: 2,
-      prompt: ({ d }) => `With the emissivity unchanged, what albedo would make the mean surface temperature ${d.dT} K higher?`,
-      response: { kind: 'numeric', answer: 'a2', symbol: '\\alpha', positive: true },
-      solution: ({ r }) => [
-        { math: tex`\frac{(1 - \alpha)S}{4} = e\sigma T^4 \;\Rightarrow\; \alpha = 1 - \frac{4 \times ${fmtW(r.e)} \times 5.67 \times 10^{-8} \times ${r.T1}^4}{1360} = ${fmtA(r.a2)}` },
-        { text: 'A very small fall in albedo, for example from less ice and snow, is enough.' },
+      prompt: ({ d }) =>
+        `With the emissivity unchanged, by how much would the albedo have to decrease to make the mean surface temperature ${d.dT} K higher? The change is small, so keep at least four significant figures in your working.`,
+      response: { kind: 'numeric', answer: 'da', symbol: "\\alpha - \\alpha'", positive: true },
+      solution: ({ d, r }) => [
+        {
+          text: 'With the same $e$, the emitted intensity $e\\sigma T^4$, and so the absorbed intensity $(1 - \\alpha)S/4$, must rise by the factor',
+          math: tex`\left(\frac{${r.T1}}{${T0}}\right)^4 = ${r.factor.toFixed(6)}`,
+        },
+        { math: tex`1 - \alpha' = (1 - ${d.a}) \times ${r.factor.toFixed(6)} = ${(1 - r.a2).toFixed(6)} \;\Rightarrow\; \alpha' = ${r.a2.toFixed(6)}` },
+        { math: tex`\alpha - \alpha' = ${d.a} - ${r.a2.toFixed(6)} = ${fmtA(r.da)}` },
+        {
+          text: 'A very small fall in albedo, for example from less ice and snow, is enough. Working through $e$ gives the same answer only if $e$ is kept to at least four significant figures: rounding it to three can change the result by several per cent.',
+        },
       ],
-      markscheme: ({ r }) => [{ mark: 'Energy balance at the new temperature with the same $e$' }, { mark: tex`$\alpha = ${fmtA(r.a2)}$` }, { note: 'Allow ECF from (a).' }],
+      markscheme: ({ r }) => [
+        { mark: 'Same $e$: $(1 - \\alpha)$ rises by the factor $(T\'/T)^4$, or energy balance at the new temperature' },
+        { mark: tex`$\alpha - \alpha' = ${fmtA(r.da)}$ (the new albedo is ${r.a2.toFixed(4)})` },
+        { note: 'Allow ECF from (a) when the answer is worked out through $e$.' },
+      ],
     },
     {
       label: '(c)',
       marks: 2,
-      prompt: ({ d }) => `Instead, with the albedo unchanged, what emissivity would make the mean surface temperature ${d.dT} K higher?`,
-      response: { kind: 'numeric', answer: 'e2', symbol: 'e', positive: true },
-      solution: ({ r }) => [{ math: tex`e = \frac{${fmtW(r.I)}}{5.67 \times 10^{-8} \times ${r.T1}^4} = ${fmtA(r.e2)}` }, { text: 'More greenhouse gases lower the effective emissivity: less of the surface’s radiation escapes to space.' }],
-      markscheme: ({ r }) => [{ mark: 'Same absorbed intensity, new temperature' }, { mark: tex`$e = ${fmtA(r.e2)}$` }],
+      prompt: ({ d }) => `Instead, with the albedo unchanged, by how much would the emissivity have to decrease to make the mean surface temperature ${d.dT} K higher?`,
+      response: { kind: 'numeric', answer: 'de', symbol: "e - e'", positive: true },
+      solution: ({ r }) => [
+        {
+          text: 'With the same absorbed intensity, $e\\sigma T^4$ must stay the same, so $e$ must fall by the factor $(T/T\')^4$:',
+          math: tex`e' = ${fmtW(r.e)} \times \left(\frac{${T0}}{${r.T1}}\right)^4 = ${r.e2.toFixed(6)}`,
+        },
+        { math: tex`e - e' = ${fmtW(r.e)} - ${r.e2.toFixed(6)} = ${fmtA(r.de)}` },
+        { text: 'More greenhouse gases lower the effective emissivity: less of the surface’s radiation escapes to space.' },
+      ],
+      markscheme: ({ r }) => [
+        { mark: 'Same absorbed intensity: $e$ falls by the factor $(T/T\')^4$' },
+        { mark: tex`$e - e' = ${fmtA(r.de)}$` },
+        { note: 'Allow ECF from (a).' },
+      ],
     },
     {
       label: '(d)',

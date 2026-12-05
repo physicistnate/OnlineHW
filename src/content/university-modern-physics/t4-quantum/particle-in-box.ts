@@ -88,7 +88,11 @@ export default defineQuestion({
           math: tex`P = \int_0^{L/${p.q}} \frac{2}{L}\sin^2\frac{${p.n}\pi x}{L}\,dx = \left[\frac{x}{L} - \frac{1}{2\pi \cdot ${p.n}}\sin\frac{2\pi \cdot ${p.n}\,x}{L}\right]_0^{L/${p.q}} = \frac{1}{${p.q}} - \frac{\sin(2\pi \cdot ${p.n}/${p.q})}{2\pi \cdot ${p.n}}`,
         },
         { math: tex`P = ${fmtW(1 / (p.q as number))} - (${fmtW(r.sinTerm)}) = ${fmtA(r.P)}` },
-        { text: `A classical particle bouncing back and forth would be found there with probability $1/${p.q}$, the fraction of the length; the quantum probability differs because $|\\psi|^2$ has peaks and nodes.` },
+        r.sinTerm === 0
+          ? {
+              text: `A classical particle bouncing back and forth would be found there with probability $1/${p.q}$, the fraction of the length, and here the quantum probability is the same: the sine term vanishes because $x = L/${p.q}$ is ${(p.n as number) % (p.q as number) === 0 ? 'a node' : 'the middle of a loop'} of $|\\psi|^2$, so by symmetry the interval holds exactly $1/${p.q}$ of the probability. The probability density itself is not uniform: it still has peaks and nodes; only its integral over this interval matches the classical value.`,
+            }
+          : { text: `A classical particle bouncing back and forth would be found there with probability $1/${p.q}$, the fraction of the length; the quantum probability differs because $|\\psi|^2$ has peaks and nodes, and this interval does not hold a whole number of half-loops of it.` },
       ],
       markscheme: ({ r }) => [{ mark: 'Sets up $\\int |\\psi|^2\\,dx$ over the region' }, { mark: 'Integrates $\\sin^2$ correctly' }, { mark: tex`$P = ${fmtA(r.P)}$` }],
     },

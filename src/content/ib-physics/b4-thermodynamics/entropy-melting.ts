@@ -53,11 +53,11 @@ export default defineQuestion({
       label: '(b)',
       marks: 2,
       prompt: () => 'Calculate the total change in entropy of the ice and the room.',
-      response: { kind: 'numeric', answer: 'dStot', symbol: '\\Delta S_{total}', unit: 'J K-1', positive: true },
+      response: { kind: 'numeric', answer: 'dStot', symbol: '\\Delta S_{\\mathrm{total}}', unit: 'J K-1', positive: true },
       solution: ({ r }) => [
-        { text: 'The room gives out the same energy $Q$ at its higher temperature, so its entropy falls by $Q/T_{room}$, less than the ice’s gain:', math: tex`\Delta S_{total} = \frac{Q}{273} - \frac{Q}{T_{room}} = ${fmtW(r.Qm)} \times \left(\frac{1}{273} - \frac{1}{${r.TrK}}\right) = ${fmtA(r.dStot)}\ ${u('J K-1')}` },
+        { text: 'The room gives out the same energy $Q$ at its higher temperature, so its entropy falls by $Q/T_{\\mathrm{room}}$, less than the ice’s gain:', math: tex`\Delta S_{\mathrm{total}} = \frac{Q}{273} - \frac{Q}{T_{\mathrm{room}}} = ${fmtW(r.Qm)} \times \left(\frac{1}{273} - \frac{1}{${r.TrK}}\right) = ${fmtA(r.dStot)}\ ${u('J K-1')}` },
       ],
-      markscheme: ({ r }) => [{ mark: 'Room: $-Q/T_{room}$' }, { mark: tex`$\Delta S_{total} = ${fmtA(r.dStot)}\ ${u('J K-1')}$ (positive)` }],
+      markscheme: ({ r }) => [{ mark: 'Room: $-Q/T_{\\mathrm{room}}$' }, { mark: tex`$\Delta S_{\mathrm{total}} = ${fmtA(r.dStot)}\ ${u('J K-1')}$ (positive)` }],
     },
     {
       label: '(c)',

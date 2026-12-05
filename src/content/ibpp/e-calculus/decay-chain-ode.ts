@@ -22,7 +22,7 @@ const PAIRS: Record<string, { parent: string; daughter: string; then: string; TP
 
 export default defineQuestion({
   id: 'ibpp-e5-decay-chain-ode',
-  version: 1,
+  version: 2,
   title: 'A decay chain: checking a solution of a differential equation',
   courses: ['ibpp-physics-math'],
   level: 'HL',
@@ -44,6 +44,7 @@ export default defineQuestion({
     const lamP = Math.LN2 / pr.TP;
     const lp = c.carry(lamP, 'lamP', 3);
     const ld = c.carry(Math.LN2 / pr.TD, undefined, 3);
+    c.assume(lp > 0 && lp !== ld); // a decay constant is positive; equal constants have no single peak time
     const tMax = Math.log(ld / lp) / (ld - lp);
     const tc = c.carry(tMax, 'tMax', 3);
     const lpS = c.carry(lp / pr.seconds, undefined, 3);
@@ -62,7 +63,7 @@ export default defineQuestion({
       label: '(a)',
       marks: 1,
       prompt: ({ p }) => `Calculate the decay constant $\\lambda_P$ of the parent, in ${PAIRS[p.pair].per}.`,
-      response: { kind: 'numeric', answer: 'lamP', symbol: '\\lambda_P', positive: true },
+      response: { kind: 'numeric', answer: 'lamP', symbol: '\\lambda_P', unit: ({ p }) => `${PAIRS[p.pair].unit}-1`, positive: true },
       solution: ({ p, r }) => [{ math: tex`\lambda_P = \frac{\ln 2}{${PAIRS[p.pair].TP}} = ${fmtA(r.lamP)}\ ${u(`${PAIRS[p.pair].unit}-1`)}` }],
       markscheme: ({ p, r }) => [{ mark: tex`$\lambda_P = ${fmtA(r.lamP)}\ ${u(`${PAIRS[p.pair].unit}-1`)}$` }],
     },
@@ -92,8 +93,8 @@ export default defineQuestion({
     {
       label: '(c)',
       marks: 2,
-      prompt: ({ p }) => `Find the time at which the number of ${PAIRS[p.pair].daughter} nuclei is greatest.`,
-      response: { kind: 'numeric', answer: 'tMax', symbol: 't', positive: true },
+      prompt: ({ p }) => `Find the time at which the number of ${PAIRS[p.pair].daughter} nuclei is greatest, in ${PAIRS[p.pair].words}.`,
+      response: { kind: 'numeric', answer: 'tMax', symbol: 't', unit: ({ p }) => PAIRS[p.pair].unit, positive: true },
       solution: ({ p, r }) => {
         const pr = PAIRS[p.pair];
         return [

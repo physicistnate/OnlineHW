@@ -25,7 +25,7 @@ const nuc = (A: number | string, Z: number | string, sym: string) => `{}^{${A}}_
 
 export default defineQuestion({
   id: 'ibp-e3-decay-equations',
-  version: 1,
+  version: 2,
   title: 'Completing a radioactive decay equation',
   courses: ['ib-physics-sl'],
   topic: 'ibp.E.3',
@@ -56,7 +56,7 @@ export default defineQuestion({
       label: '(a)',
       marks: 1,
       prompt: () => 'State the proton number $Z$ of the daughter nucleus.',
-      response: { kind: 'numeric', answer: 'Zd', symbol: 'Z', positive: true },
+      response: { kind: 'numeric', answer: 'Zd', symbol: 'Z', positive: true, integer: true },
       solution: ({ p, r }) => {
         const x = DECAYS[p.n as string];
         const why =
@@ -73,7 +73,7 @@ export default defineQuestion({
       label: '(b)',
       marks: 1,
       prompt: () => 'Calculate the number of neutrons in the daughter nucleus.',
-      response: { kind: 'numeric', answer: 'Nd', symbol: 'N', positive: true },
+      response: { kind: 'numeric', answer: 'Nd', symbol: 'N', positive: true, integer: true },
       solution: ({ p, r }) => {
         const x = DECAYS[p.n as string];
         return [

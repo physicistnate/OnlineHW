@@ -66,7 +66,7 @@ export default defineQuestion({
     {
       label: '(b)',
       marks: 2,
-      prompt: () => 'Calculate the maximum acceleration of the top floor.',
+      prompt: () => 'Calculate the maximum magnitude of the acceleration of the top floor.',
       response: { kind: 'numeric', answer: 'am', symbol: 'a_{\\max}', unit: 'm s-2', positive: true },
       solution: ({ d, r }) => [{ math: tex`a_{\max} = \omega^2 x_0 = ${fmtW(r.omega)}^2 \times ${d.A} = ${fmtA(r.am)}\ ${u('m s-2')}` }],
       markscheme: ({ r }) => [{ mark: '$a = -\\omega^2 x$ at $x = x_0$' }, { mark: tex`$a_{\max} = ${fmtA(r.am)}\ ${u('m s-2')}$` }, { note: 'Allow ECF from (a).' }],
@@ -97,7 +97,7 @@ export default defineQuestion({
         options: () => [
           { text: 'It is a straight line through the origin with a negative gradient: the acceleration is proportional to the displacement and opposite to it.', correct: true },
           { text: 'The gradient of the line equals $-\\omega$, the angular frequency.' },
-          { text: 'The acceleration is greatest when the displacement is zero.' },
+          { text: 'The size of the acceleration is greatest when the displacement is zero.' },
           { text: 'The line has the same length on both sides of the origin.' },
         ],
       },

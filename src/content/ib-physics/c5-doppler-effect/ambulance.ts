@@ -87,17 +87,20 @@ export default defineQuestion({
       label: '(c)',
       marks: 3,
       prompt: ({ p }) =>
-        `Use your answers to (a) and (b). The pitch changes only while the ambulance is close to the listener. Take the change to happen steadily, from $t = ${p.tp - 1}$ s to $t = ${p.tp + 1}$ s. On the axes, draw the graph of the frequency heard from $t = 0$ to $t = 10$ s by plotting five points: the start and end of the graph, the start and end of the change, and the frequency heard at the moment the ambulance is closest.`,
+        `Use your answers to (a) and (b). The pitch changes only while the ambulance is close to the listener, from $t = ${p.tp - 1}$ s to $t = ${p.tp + 1}$ s. The listener stands so close to the road that the sound emitted at the moment of closest approach reaches them at $t = ${p.tp}$ s. On the axes, sketch the graph of the frequency heard from $t = 0$ to $t = 10$ s by plotting five points: the start and end of the graph, the start and end of the change, and the frequency heard at $t = ${p.tp}$ s. Join the points with straight lines.`,
       response: { kind: 'graph', axes: ({ p }) => axes(p), expected: ({ p }) => points(p), snap: { x: 0.5, y: 1 }, tolerance: { x: 0.25, y: 5 }, markBy: 'points' },
       solution: ({ p, d, r }) => [
         {
           text: `Far from the listener the ambulance moves almost straight towards (then away from) them, so the frequency is steady at ${fmtA(r.f1)} Hz before $t = ${p.tp - 1}$ s and ${fmtA(r.f2)} Hz after $t = ${p.tp + 1}$ s. At the closest point the ambulance moves at right angles to the line joining it to the listener: it is neither approaching nor moving away, so the listener hears the siren’s own frequency, ${d.f} Hz. Only the component of the velocity along the line of sight causes a Doppler shift.`,
           graph: { ...axes(p), series: [{ points: points(p), showPoints: true }] },
         },
+        {
+          text: `The sound heard at any moment was emitted a little earlier, so the frequency heard when the ambulance is exactly alongside is still slightly above ${d.f} Hz; it is the sound emitted at the closest point, arriving at $t = ${d.tp}$ s, that has the siren’s own frequency. The real change is a smooth curve, steepest at $t = ${d.tp}$ s: the two straight lines are a sketch of it. (A single straight line from ${fmtA(r.f1)} Hz to ${fmtA(r.f2)} Hz would pass through ${fmtA((r.f1 + r.f2) / 2)} Hz at $t = ${d.tp}$ s, not ${d.f} Hz.)`,
+        },
       ],
       markscheme: ({ p, d, r }) => [
         { mark: tex`Steady at ${fmtA(r.f1)} Hz until $t = ${p.tp - 1}$ s and at ${fmtA(r.f2)} Hz from $t = ${p.tp + 1}$ s` },
-        { mark: tex`Falling steadily through ${d.f} Hz at $t = ${d.tp}$ s` },
+        { mark: tex`Falling from ${fmtA(r.f1)} Hz to ${fmtA(r.f2)} Hz between $t = ${p.tp - 1}$ s and $t = ${p.tp + 1}$ s, through ${d.f} Hz at $t = ${d.tp}$ s` },
         { mark: 'At the closest point the velocity is at right angles to the line of sight, so there is no shift' },
         { note: 'Online: one mark for every point of the five in the right place, scaled to 3 marks.' },
       ],

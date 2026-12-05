@@ -105,6 +105,7 @@ export default defineQuestion({
         { mark: '$P = kv^3$, or $k = F/v^2$ found from (a)' },
         { mark: '$v_{\\max} = v\\,(P_{\\max}/P)^{1/3}$, or $v_{\\max} = (P_{\\max}/k)^{1/3}$' },
         { mark: tex`$v_{\max} = ${fmtA(r.vmax)}\ ${u('m s-1')}$` },
+        { note: 'Allow ECF from (a) in the method through $k$.' },
       ],
     },
   ],

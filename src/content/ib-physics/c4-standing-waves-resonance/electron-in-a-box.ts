@@ -58,9 +58,9 @@ export default defineQuestion({
       label: '(a)',
       marks: 3,
       prompt: ({ p }) => `On the axes, draw the wavefunction $\\psi$ of the electron from $x = 0$ to $x = ${p.L}$ nm, taking its first maximum as $+1$. Plot $\\psi$ at every node and antinode (${2 * p.n + 1} points), including the walls.`,
-      response: { kind: 'graph', axes: ({ p }) => axes(p), expected: ({ p }) => points(p), markBy: 'points' },
+      response: { kind: 'graph', axes: ({ p }) => axes(p), expected: ({ p }) => points(p), markBy: 'points', join: 'none' },
       solution: ({ p }) => [
-        { text: `The boundary conditions make $\\psi = 0$ at $x = 0$ and $x = L$, so the box holds a whole number of half-wavelengths: $L = n\\lambda/2$. With $n = ${p.n}$ there are ${p.n} loops, with nodes at $x = ${points(p).filter(([, y]) => y === 0).map(([x]) => x).join(',\\ ')}$ nm; neighbouring loops have opposite signs.`, graph: { ...axes(p), series: [{ points: curve(p) }, { points: points(p), showPoints: true, dashed: true }] } },
+        { text: `The boundary conditions make $\\psi = 0$ at $x = 0$ and $x = L$, so the box holds a whole number of half-wavelengths: $L = n\\lambda/2$. With $n = ${p.n}$ there are ${p.n} loops, with nodes at $x = ${points(p).filter(([, y]) => y === 0).map(([x]) => x).join(',\\ ')}$ nm; neighbouring loops have opposite signs.`, graph: { ...axes(p), series: [{ points: curve(p) }, { points: points(p), markersOnly: true }] } },
       ],
       markscheme: ({ p }) => [
         { mark: 'Nodes at both walls' },

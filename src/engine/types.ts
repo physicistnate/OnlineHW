@@ -55,6 +55,8 @@ export interface GraphSeries {
   points: [number, number][];
   dashed?: boolean;
   showPoints?: boolean;
+  /** Markers only, no line (points read from a smooth curve, or measurements). */
+  markersOnly?: boolean;
 }
 
 export interface GraphSpec {
@@ -119,14 +121,17 @@ export type MarkLine = { mark: string; n?: number } | { note: string };
 
 // ---------- Responses (template side) ----------
 
-export interface NumericResponseSpec<R> {
+export interface NumericResponseSpec<C, R> {
   kind: 'numeric';
   /** Key of the compute() result that is the answer. */
   answer: keyof R & string;
   /** LaTeX symbol shown before the box, e.g. "a". */
   symbol?: string;
-  /** Unit shown after the box, compact form, e.g. "m s-2". */
-  unit?: string;
+  /**
+   * Unit shown after the box, compact form, e.g. "m s-2". A function gives each version
+   * its own unit, for a question whose versions use different units (days or hours).
+   */
+  unit?: string | ((c: C) => string);
   /** Widen the accepted range for this answer (on top of the rounding analysis). */
   tolerance?: { rel?: number; abs?: number };
   /**
@@ -134,6 +139,20 @@ export interface NumericResponseSpec<R> {
    * answers are never accepted, including by error carried forward.
    */
   positive?: boolean;
+  /**
+   * The answer is an exact count (a number of neutrons, an order of interference, a
+   * number of collisions): only the whole number itself is accepted (118 or 118.0),
+   * never a rounded neighbour such as 117 or 120, and an answer that is not a whole
+   * number is turned away without using a try. Follow-through uses the nearest whole
+   * number. Leave it off for counts worked out from measurements (9.0 × 10²² electrons).
+   */
+  integer?: boolean;
+  /**
+   * The largest value the quantity can take (1 for a probability or a fraction). Larger
+   * answers are never accepted, including by follow-through, and the accepted range
+   * stops there.
+   */
+  max?: number;
   /**
    * Error carried forward from an earlier answer that is not a number (e.g. a graph
    * the student drew). `value` works out what this answer would be from the
@@ -188,9 +207,16 @@ export interface GraphResponseSpec<C> {
    * Match the markscheme.
    */
   markBy?: 'segments' | 'points';
+  /**
+   * 'none' for points sampled from a smooth curve (a sine wave, a wavefunction, an energy
+   * parabola): the points are shown without straight lines between them, which would
+   * misrepresent the curve. Use it with markBy 'points', and draw the true curve in the
+   * worked solution. Default 'lines' (a graph made of straight sections).
+   */
+  join?: 'lines' | 'none';
 }
 
-export type ResponseSpec<C, R> = NumericResponseSpec<R> | McqResponseSpec<C> | TextResponseSpec | GraphResponseSpec<C>;
+export type ResponseSpec<C, R> = NumericResponseSpec<C, R> | McqResponseSpec<C> | TextResponseSpec | GraphResponseSpec<C>;
 
 export interface PartTemplate<C, R> {
   /** As printed, e.g. "(a)" or "(b)(ii)". */
@@ -286,6 +312,10 @@ export type ResponseInstance =
       symbol?: string;
       unit?: string;
       positive?: boolean;
+      /** An exact count: only the whole number is accepted (see NumericResponseSpec.integer). */
+      integer?: boolean;
+      /** Largest possible value (see NumericResponseSpec.max). */
+      max?: number;
       /** Accepted range for the main method. */
       range: AnswerRange;
       /** Accepted ranges for alternative methods, each checked on its own. */
@@ -301,6 +331,7 @@ export type ResponseInstance =
       tolerance: { x: number; y: number };
       start: [number, number][];
       markBy: 'segments' | 'points';
+      join: 'lines' | 'none';
     };
 
 export interface PartInstance {

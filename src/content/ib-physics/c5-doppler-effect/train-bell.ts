@@ -15,7 +15,7 @@ const heard = (p: P) => ({ f1: (p.f * (100 + p.k)) / 100, f2: (p.f * (100 - p.k)
 
 export default defineQuestion({
   id: 'ibp-c5-train-bell',
-  version: 1,
+  version: 2,
   title: 'A train passing a level-crossing bell',
   courses: ['ib-physics-hl'],
   level: 'HL',
@@ -36,7 +36,9 @@ export default defineQuestion({
     const { f1, f2 } = heard(p);
     const uo = (V * (f1 - f2)) / (f1 + f2);
     const fb = (f1 + f2) / 2;
-    const fh = (p.horn * V) / (V - c.carry(uo, 'uo', 3));
+    const uoc = c.carry(uo, 'uo', 3);
+    c.assume(uoc < V); // the formula needs a source slower than sound
+    const fh = (p.horn * V) / (V - uoc);
     return { uo, fb, fh, rise: fh - p.horn };
   },
 

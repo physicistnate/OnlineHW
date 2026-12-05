@@ -26,7 +26,7 @@ const graph = (p: P): GraphSpec => {
 
 export default defineQuestion({
   id: 'ibp-c1-buoy-graph',
-  version: 1,
+  version: 2,
   title: 'A buoy bobbing on the sea: amplitude, period and angular frequency from a graph',
   courses: ['ib-physics-sl'],
   topic: 'ibp.C.1',
@@ -43,7 +43,7 @@ export default defineQuestion({
   },
 
   compute: (p, c) => {
-    const f = 1 / p.T;
+    const f = 1 / c.carry(p.T, 'T', 3);
     const w = (2 * Math.PI) / c.carry(p.T, 'T', 3);
     const amax = c.carry(w, 'w', 3) ** 2 * c.carry(p.A, 'A', 3);
     return { A: p.A, T: p.T, f, w, amax };
@@ -75,7 +75,7 @@ export default defineQuestion({
       prompt: () => 'Calculate the frequency of the oscillation.',
       response: { kind: 'numeric', answer: 'f', symbol: 'f', unit: 'Hz', positive: true },
       solution: ({ d, r }) => [{ math: tex`f = \frac{1}{T} = \frac{1}{${d.T}} = ${fmtA(r.f)}\ ${u('Hz')}` }],
-      markscheme: ({ r }) => [{ mark: tex`$f = ${fmtA(r.f)}\ ${u('Hz')}$` }],
+      markscheme: ({ r }) => [{ mark: tex`$f = ${fmtA(r.f)}\ ${u('Hz')}$` }, { note: 'Allow ECF from (b).' }],
     },
     {
       label: '(d)',
@@ -91,9 +91,9 @@ export default defineQuestion({
     {
       label: '(e)',
       marks: 2,
-      prompt: () => 'Use $a = -\\omega^2x$ to calculate the greatest acceleration of the buoy.',
+      prompt: () => 'Use $a = -\\omega^2x$ to calculate the greatest magnitude of the acceleration of the buoy.',
       response: { kind: 'numeric', answer: 'amax', symbol: 'a', unit: 'm s-2', positive: true },
-      solution: ({ d, r }) => [{ text: 'The acceleration is greatest where the displacement is greatest:', math: tex`a = \omega^2x_0 = ${fmtW(r.w)}^2 \times ${d.A} = ${fmtA(r.amax)}\ ${u('m s-2')}` }],
+      solution: ({ d, r }) => [{ text: 'The size of the acceleration is greatest where the size of the displacement is greatest, at the top and at the bottom:', math: tex`a = \omega^2x_0 = ${fmtW(r.w)}^2 \times ${d.A} = ${fmtA(r.amax)}\ ${u('m s-2')}` }],
       markscheme: ({ r }) => [{ mark: 'Largest at $x = x_0$' }, { mark: tex`$a = ${fmtA(r.amax)}\ ${u('m s-2')}$` }, { note: 'Allow ECF from (a) and (d).' }],
     },
     {
@@ -105,7 +105,7 @@ export default defineQuestion({
         options: () => [
           { text: 'As it passes through its equilibrium position, $x = 0$, where the gradient of the graph is steepest.', correct: true },
           { text: 'At its highest point, where its displacement is greatest.' },
-          { text: 'At its lowest point, where its acceleration is greatest.' },
+          { text: 'At its lowest point, where its acceleration is greatest in size.' },
           { text: 'It moves at the same speed throughout the oscillation.' },
         ],
       },

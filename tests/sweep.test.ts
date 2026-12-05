@@ -5,7 +5,8 @@
  * clean 0, that alternative methods agree at full precision, that MCQs have one
  * correct and no duplicate options, that graph points sit on the grid, and that a
  * worked solution's displayed working (intermediate values with a guard digit)
- * reproduces its displayed answer, typed the ways a student would type it.
+ * reproduces its displayed answer, typed the ways a student would type it, and that
+ * no LaTeX is left outside $…$ in any text, where it would be printed literally.
  */
 import { describe, expect, it } from 'vitest';
 import { ALL_QUESTIONS } from '../src/content/registry';
@@ -14,7 +15,7 @@ import { buildInstance } from '../src/engine/instance';
 import { checkNumeric, rangesOf } from '../src/engine/grading';
 import { exponentOf, fmtA, roundSig } from '../src/engine/numbers';
 import type { ParamSpecs } from '../src/engine/params';
-import { EXHAUSTIVE_LIMIT, SAMPLE_SIZE, combosToCheck, everyCombo, gridSize, sampleCombos, typedForms } from './helpers';
+import { EXHAUSTIVE_LIMIT, SAMPLE_SIZE, combosToCheck, everyCombo, gridSize, instanceTexts, sampleCombos, texOutsideMaths, typedForms } from './helpers';
 
 /**
  * Finds displayed arithmetic such as "14 + 33.33 = 47.3", "2 \times 100.6 = 201.2",
@@ -119,6 +120,9 @@ describe.each(ALL_QUESTIONS.map((t) => [t.id, t] as const))('%s', (_id, t) => {
       const inst = buildInstance(t, p);
       const report = computeAnswerRanges(t.compute, p, t.style);
       const shown = computeDisplayPath(t.compute, p, t.style);
+      // A number such as 8.18 × 10⁻³ interpolated into a sentence must be inside $…$, or its LaTeX is printed as text.
+      const literal = instanceTexts(inst).flatMap(([where, text]) => texOutsideMaths(text).map((problem) => `${where}: ${problem}`));
+      expect(literal, `${t.id} ${JSON.stringify(p)}: LaTeX outside maths`).toEqual([]);
       for (const part of inst.parts) {
         const r = part.response;
         const at = `${t.id} ${JSON.stringify(p)} ${part.label || 'main'}`;
@@ -135,8 +139,12 @@ describe.each(ALL_QUESTIONS.map((t) => [t.id, t] as const))('%s', (_id, t) => {
             // (which would be shown as "1.11 × 10^-15"): use snapZero() in compute().
             expect(exact === 0 || Math.abs(exact) > 1e-9 * Math.max(Math.abs(lo), Math.abs(hi)), `${at}: answer ${exact} looks like rounding noise around zero`).toBe(true);
             // Alternative methods are other routes to the same quantity: at full precision they must agree.
-            for (const alt of answerRanges(report, r.answer).slice(1)) {
-              expect(Math.abs(alt.exact - exact) <= 1e-9 * Math.max(Math.abs(exact), Math.abs(alt.exact)), `${at}: an alternative method gives ${alt.exact}, not ${exact}`).toBe(true);
+            // An accepted approximation ("<answer>__approx…", such as Δf/f ≈ v/c) may differ, by at most 5 %.
+            expect(answerRanges(report, r.answer).length).toBe(1 + Object.keys(report.ranges).filter((k) => k.startsWith(`${r.answer}__`)).length);
+            for (const [name, alt] of Object.entries(report.ranges).filter(([k]) => k.startsWith(`${r.answer}__`))) {
+              const gap = Math.abs(alt.exact - exact) / Math.max(Math.abs(exact), Math.abs(alt.exact));
+              if (name.startsWith(`${r.answer}__approx`)) expect(gap <= 0.05, `${at}: the approximation ${name} gives ${alt.exact}, more than 5 % from ${exact}`).toBe(true);
+              else expect(gap <= 1e-9, `${at}: the alternative method ${name} gives ${alt.exact}, not ${exact}`).toBe(true);
             }
             // The worked solution shows the answer its displayed working produces; that
             // answer, typed in any of the usual ways, must be accepted by the grader.

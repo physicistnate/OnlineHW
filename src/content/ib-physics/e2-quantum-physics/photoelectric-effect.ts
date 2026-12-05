@@ -33,7 +33,8 @@ export default defineQuestion({
     return { Eph, Ek, v, f0 };
   },
 
-  stem: ({ d }) => `Ultraviolet light of wavelength ${Q(d.nm, 'nm')} shines on a clean metal surface. The work function of the metal is ${Q(d.phi, 'eV')}.`,
+  stem: ({ p, d }) =>
+    `${p.nm < 400 ? 'Ultraviolet' : p.nm < 450 ? 'Violet' : 'Blue'} light of wavelength ${Q(d.nm, 'nm')} shines on a clean metal surface. The work function of the metal is ${Q(d.phi, 'eV')}.`,
 
   parts: [
     {

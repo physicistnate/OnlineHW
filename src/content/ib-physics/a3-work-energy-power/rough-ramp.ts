@@ -46,31 +46,31 @@ export default defineQuestion({
       label: '(a)',
       marks: 2,
       prompt: () => 'Calculate the decrease in the gravitational potential energy of the crate as it slides to the bottom of the ramp.',
-      response: { kind: 'numeric', answer: 'Ep', symbol: '\\Delta E_p', unit: 'J', positive: true },
+      response: { kind: 'numeric', answer: 'Ep', symbol: 'E_{p,\\mathrm{i}} - E_{p,\\mathrm{f}}', unit: 'J', positive: true },
       solution: ({ d, r, g }) => [
         {
           text: 'The crate moves along the ramp, but the gravitational potential energy depends only on the vertical height it falls.',
           math: tex`h = L\sin\theta = ${d.L}\sin ${d.theta}^{\circ} = ${fmtW(r.h)}\ ${u('m')}`,
         },
         {
-          text: 'Then use $\\Delta E_p = mg\\Delta h$.',
-          math: tex`\Delta E_p = mgh = ${d.m} \times ${g} \times ${fmtW(r.h)} = ${fmtWA(r.Ep)}\ ${u('J')}`,
+          text: 'The crate ends $h$ lower, so its potential energy changes by $\\Delta E_p = -mgh$. The decrease asked for is',
+          math: tex`E_{p,\mathrm{initial}} - E_{p,\mathrm{final}} = mgh = ${d.m} \times ${g} \times ${fmtW(r.h)} = ${fmtWA(r.Ep)}\ ${u('J')}`,
         },
       ],
-      markscheme: ({ r }) => [{ mark: 'Vertical height $h = L\\sin\\theta$' }, { mark: tex`$\Delta E_p = ${fmtA(r.Ep)}\ ${u('J')}$` }],
+      markscheme: ({ r }) => [{ mark: 'Vertical height $h = L\\sin\\theta$' }, { mark: tex`$E_{p,\mathrm{initial}} - E_{p,\mathrm{final}} = ${fmtA(r.Ep)}\ ${u('J')}$ (a decrease)` }],
     },
     {
       label: '(b)',
       marks: 1,
       prompt: () => 'Calculate the work done against friction as the crate slides down the ramp.',
-      response: { kind: 'numeric', answer: 'Wf', symbol: 'W_f', unit: 'J', positive: true },
+      response: { kind: 'numeric', answer: 'Wf', symbol: 'W', unit: 'J', positive: true },
       solution: ({ d, r }) => [
         {
-          text: 'Friction acts along the ramp, opposite to the motion, for the whole length of the ramp. This energy is transferred to internal energy of the crate and the ramp: it is "lost" from the mechanical energy.',
-          math: tex`W_f = F_f L = ${d.Ff} \times ${d.L} = ${fmtA(r.Wf)}\ ${u('J')}`,
+          text: `Friction acts along the ramp, opposite to the motion, for the whole length of the ramp, so it does negative work on the crate, $-F_f L = -${fmtA(r.Wf)}$ J. The work done against friction is positive: this energy is transferred to internal energy of the crate and the ramp, “lost” from the mechanical energy.`,
+          math: tex`W = F_f L = ${d.Ff} \times ${d.L} = ${fmtA(r.Wf)}\ ${u('J')}`,
         },
       ],
-      markscheme: ({ r }) => [{ mark: tex`$W_f = ${fmtA(r.Wf)}\ ${u('J')}$` }],
+      markscheme: ({ r }) => [{ mark: tex`$W = ${fmtA(r.Wf)}\ ${u('J')}$ (dissipated; friction itself does $-${fmtA(r.Wf)}$ J)` }],
     },
     {
       label: '(c)',
@@ -80,7 +80,7 @@ export default defineQuestion({
       solution: ({ d, r }) => [
         {
           text: 'Energy is conserved: the gravitational potential energy lost becomes kinetic energy plus the energy transferred by friction.',
-          math: tex`E_k = \Delta E_p - W_f = ${fmtW(r.Ep)} - ${fmtW(r.Wf)} = ${fmtW(r.Ek)}\ ${u('J')}`,
+          math: tex`E_k = (E_{p,\mathrm{initial}} - E_{p,\mathrm{final}}) - W = ${fmtW(r.Ep)} - ${fmtW(r.Wf)} = ${fmtW(r.Ek)}\ ${u('J')}`,
         },
         {
           text: 'Then use $E_k = \\tfrac{1}{2}mv^2$.',

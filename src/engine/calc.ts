@@ -12,7 +12,10 @@
  * Alternative methods: a result named "<answer>__<anything>" (e.g. "t__avg") is
  * another way a student might calculate <answer>. Each method keeps its own range
  * (see answerRanges()); an answer is accepted if it fits any one of them, so the
- * gap between two methods is never accepted.
+ * gap between two methods is never accepted. Methods must agree at full precision,
+ * except an accepted approximation named "<answer>__approx…" (e.g. the low-speed
+ * Doppler formula Δf/f ≈ v/c beside the exact f = f₀λ₀/λ), which may differ by up
+ * to 5 % (tests/sweep.test.ts checks both rules).
  */
 import { CONSTANTS, TOLERANCE, type ConstantName, type Style } from '../config/site';
 import { exactSigFigs, roundSig, workingValue } from './numbers';

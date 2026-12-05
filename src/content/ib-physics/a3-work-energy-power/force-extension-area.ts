@@ -89,7 +89,7 @@ export default defineQuestion({
           math: tex`W = ${fmtW(r.W1)} + ${fmtW(r.W2)} = ${fmtA(r.W)}\ ${u('J')}`,
         },
       ],
-      markscheme: ({ r }) => [{ mark: 'Work = total area under the graph (triangle + trapezium)' }, { mark: tex`$W = ${fmtA(r.W)}\ ${u('J')}$` }],
+      markscheme: ({ r }) => [{ mark: 'Work = total area under the graph (triangle + trapezium)' }, { mark: tex`$W = ${fmtA(r.W)}\ ${u('J')}$` }, { note: 'Allow ECF from (a).' }],
     },
     {
       label: '(c)',

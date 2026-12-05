@@ -64,7 +64,7 @@ export default defineQuestion({
       prompt: () => 'Calculate the gradient of the line, in kPa K⁻¹ (a change of 1 °C is a change of 1 K).',
       response: { kind: 'numeric', answer: 'grad', symbol: '\\text{gradient}', unit: 'kPa K-1', positive: true },
       solution: ({ r }) => [{ text: 'The points lie on a straight line; use the first and last:', math: tex`\text{gradient} = \frac{${r.p100.toFixed(1)} - ${r.p0m.toFixed(1)}}{100 - 0} = ${fmtA(r.grad)}\ ${u('kPa K-1')}` }],
-      markscheme: ({ r }) => [{ mark: 'Two well-separated points on the line' }, { mark: tex`$${fmtA(r.grad)}\ \mathrm{kPa\ per\ {}^{\circ}C}$` }],
+      markscheme: ({ r }) => [{ mark: 'Two well-separated points on the line' }, { mark: tex`$${fmtA(r.grad)}\ ${u('kPa K-1')}$` }],
     },
     {
       label: '(b)',

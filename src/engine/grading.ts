@@ -34,6 +34,15 @@ export interface NumericOptions {
   unit?: string;
   /** Negative answers are never accepted. */
   positive?: boolean;
+  /** An exact count: only the whole number (each range's exact value, rounded) is accepted. */
+  integer?: boolean;
+  /** Answers above this are never accepted (1 for a probability). */
+  max?: number;
+}
+
+/** The marking options of a numeric part instance. */
+export function numericOptions(r: { unit?: string; positive?: boolean; integer?: boolean; max?: number }): NumericOptions {
+  return { unit: r.unit, positive: r.positive, integer: r.integer, max: r.max };
 }
 
 /** All accepted ranges of a numeric part: main method, then alternative methods. */
@@ -49,13 +58,27 @@ export function checkNumeric(input: string, ranges: AnswerRange | AnswerRange[],
   const parsed = parseNumber(input);
   if (!parsed.ok) return { status: 'invalid', message: parsed.error };
   if (parsed.unit) {
-    if (!opts.unit) return { status: 'invalid', message: 'Enter just the number.' };
+    if (!opts.unit) {
+      return { status: 'invalid', message: parsed.unit === '%' ? 'Enter just the number, as a decimal fraction (0.25, not 25 %).' : 'Enter just the number.' };
+    }
     if (!unitMatches(parsed.unit, opts.unit)) {
       return { status: 'invalid', message: `Enter just the number. The unit (${unitPlain(opts.unit)}) is already shown after the box.` };
     }
   }
   if (opts.positive && parsed.value < 0) {
     return { status: 'incorrect', value: parsed.value, hint: 'This quantity cannot be negative.' };
+  }
+  if (opts.max !== undefined && parsed.value > opts.max) {
+    return { status: 'incorrect', value: parsed.value, hint: `This quantity cannot be more than ${opts.max}.` };
+  }
+  if (opts.integer) {
+    // A count is a whole number, and only the exact one is right: no rounding to neighbours.
+    if (!Number.isInteger(parsed.value)) return { status: 'invalid', message: 'This is a count: enter a whole number.' };
+    if (list.some((r) => Math.round(r.exact) === parsed.value)) return { status: 'correct', value: parsed.value };
+    if (parsed.value !== 0 && list.some((r) => Math.round(r.exact) === -parsed.value)) {
+      return { status: 'incorrect', value: parsed.value, hint: 'Check the sign.' };
+    }
+    return { status: 'incorrect', value: parsed.value };
   }
   if (fits(parsed)) return { status: 'correct', value: parsed.value };
 
@@ -151,7 +174,8 @@ function followThrough(
   const spec = part.response;
   const tSpec = template.parts[instance.parts.indexOf(part)]?.response;
   const tolerance = tSpec?.kind === 'numeric' ? tSpec.tolerance : undefined;
-  const opts = { unit: spec.unit, positive: spec.positive };
+  const opts = numericOptions(spec);
+  const clip = (range: AnswerRange): AnswerRange => (spec.max === undefined ? range : { ...range, hi: Math.min(range.hi, spec.max) });
 
   // Earlier answers that may be substituted: name -> { value, label, wrong? }.
   const candidates: { name: string; value: number; label: string; wrong: boolean }[] = [];
@@ -160,9 +184,10 @@ function followThrough(
     if (earlier.response.kind !== 'numeric') continue;
     const r = responses[earlier.id];
     if (!r || r.kind !== 'numeric') continue;
-    const verdict = checkNumeric(r.value, rangesOf(earlier.response), { unit: earlier.response.unit });
+    const verdict = checkNumeric(r.value, rangesOf(earlier.response), { unit: earlier.response.unit, integer: earlier.response.integer });
     if (verdict.status === 'invalid') continue;
     if (earlier.response.positive && verdict.value <= 0) continue; // inadmissible: never carried forward
+    if (earlier.response.max !== undefined && verdict.value > earlier.response.max) continue;
     candidates.push({ name: earlier.response.answer, value: verdict.value, label: earlier.label, wrong: verdict.status === 'incorrect' });
   }
 
@@ -177,7 +202,7 @@ function followThrough(
     let out: { exact: number; range: AnswerRange }[] | null;
     try {
       const report = computeAnswerRanges(template.compute, instance.params, template.style, overrides);
-      out = answerRanges(report, spec.answer).map((raw) => ({ exact: raw.exact, range: padRange(raw, tolerance) }));
+      out = answerRanges(report, spec.answer).map((raw) => ({ exact: raw.exact, range: clip(padRange(raw, tolerance)) }));
     } catch {
       out = null; // a physical assumption failed: no credit from this combination
     }
@@ -192,7 +217,7 @@ function followThrough(
     if (!methods) continue;
     for (let m = 0; m < methods.length; m++) {
       const { exact, range } = methods[m];
-      if (!Number.isFinite(exact) || (spec.positive && exact <= 0)) continue;
+      if (!Number.isFinite(exact) || (spec.positive && exact <= 0) || (spec.max !== undefined && exact > spec.max)) continue;
       if (checkNumeric(input, range, opts).status !== 'correct') continue;
       // Which substituted answers does this method actually depend on?
       const used = candidates.filter((_, i) => {
@@ -218,8 +243,8 @@ function followThrough(
   // Follow-through from a non-numeric earlier answer, such as a drawn graph.
   if (tSpec?.kind === 'numeric' && tSpec.followThrough) {
     const v = tSpec.followThrough.value(responses);
-    const admissible = v !== undefined && Number.isFinite(v) && v !== 0 && !(spec.positive && v < 0);
-    if (admissible && checkNumeric(input, padRange({ exact: v, min: v, max: v }, tolerance), opts).status === 'correct') {
+    const admissible = v !== undefined && Number.isFinite(v) && v !== 0 && !(spec.positive && v < 0) && !(spec.max !== undefined && v > spec.max);
+    if (admissible && checkNumeric(input, clip(padRange({ exact: v, min: v, max: v }, tolerance)), opts).status === 'correct') {
       return { status: 'correct', score: part.marks, max: part.marks, ecf: true, message: `Correct, using ${tSpec.followThrough.from} (error carried forward).` };
     }
   }
@@ -254,10 +279,11 @@ export function gradePart(
   switch (spec.kind) {
     case 'numeric': {
       if (response.kind !== 'numeric') break;
-      const verdict = checkNumeric(response.value, rangesOf(spec), { unit: spec.unit, positive: spec.positive });
+      const verdict = checkNumeric(response.value, rangesOf(spec), numericOptions(spec));
       if (verdict.status === 'invalid') return { status: 'invalid', score: 0, max, message: verdict.message };
       if (verdict.status === 'correct') return { status: 'correct', score: max, max };
       if (spec.positive && verdict.value < 0) return { status: 'incorrect', score: 0, max, message: verdict.hint };
+      if (spec.max !== undefined && verdict.value > spec.max) return { status: 'incorrect', score: 0, max, message: verdict.hint };
       const ft = followThrough(template, instance, part as PartInstance & { response: { kind: 'numeric' } }, responses, response.value);
       return ft ?? { status: 'incorrect', score: 0, max, message: verdict.hint };
     }

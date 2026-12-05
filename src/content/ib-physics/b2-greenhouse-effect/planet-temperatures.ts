@@ -81,8 +81,16 @@ export default defineQuestion({
       },
       solution: ({ p, r }) =>
         BODIES[p.body].greenhouse
-          ? [{ text: `The effective radiating temperature at the mean distance, about ${Math.round(r.Tmean)} K, is hundreds of kelvin below the measured mean surface temperature, ${BODIES[p.body].T} K. Venus’s thick carbon dioxide atmosphere traps outgoing infrared radiation: a runaway greenhouse effect.` }]
-          : [{ text: `The effective radiating temperature at the mean distance, about ${Math.round(r.Tmean)} K, is close to the measured mean surface temperature, ${BODIES[p.body].T} K: ${BODIES[p.body].name} has little or no atmosphere to absorb the infrared radiation from its surface. (The temperature in (b) changes with the distance from the Sun, which is why the comparison uses the mean distance.)` }],
+          ? [
+              { text: `The effective radiating temperature at the mean distance, about ${Math.round(r.Tmean)} K, is hundreds of kelvin below the measured mean surface temperature, ${BODIES[p.body].T} K. Venus’s thick carbon dioxide atmosphere traps outgoing infrared radiation: a runaway greenhouse effect.` },
+              { text: 'Uneven heating of the surface could not explain this: without an atmosphere, the energy balance fixes the average of $T^4$, and the average of $T$ itself can then only be lower than the effective radiating temperature, never higher.' },
+            ]
+          : [
+              { text: `The effective radiating temperature at the mean distance, about ${Math.round(r.Tmean)} K, is close to the measured mean surface temperature, ${BODIES[p.body].T} K: ${BODIES[p.body].name} has little or no atmosphere to absorb the infrared radiation from its surface. (The temperature in (b) changes with the distance from the Sun, which is why the comparison uses the mean distance.)` },
+              ...(p.body === 'moon'
+                ? [{ text: 'The Moon’s measured mean is in fact about 20 K lower than the estimate. With no atmosphere to carry heat around, and a day a month long, its surface ranges from about 390 K at noon to about 100 K at night. The energy balance fixes the average of $T^4$, not of $T$, and for such an uneven surface the average temperature is well below the fourth root of the average of $T^4$. That is the opposite of a greenhouse effect, which makes the surface warmer than the estimate, as on Venus.' }]
+                : []),
+            ],
       markscheme: ({ p }) => [{ note: BODIES[p.body].greenhouse ? 'Strong greenhouse effect.' : 'Little or no greenhouse effect.' }],
     },
     {

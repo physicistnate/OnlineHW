@@ -8,7 +8,7 @@ const SAFE = 100;
 
 export default defineQuestion({
   id: 'ibpp-d5-tidal-gradient',
-  version: 1,
+  version: 2,
   title: 'Tidal stretching near a black hole: the derivative of g and the tangent-line estimate',
   courses: ['ibpp-physics-math'],
   topic: 'ibp.D.1',
@@ -30,7 +30,7 @@ export default defineQuestion({
     const r = p.r0 * 1e3;
     const g = (IB.G * Mkg) / r ** 2;
     const grad = (-2 * IB.G * Mkg) / r ** 3;
-    const dg = -c.carry(grad, 'grad', 3) * p.h;
+    const dg = Math.abs(c.carry(grad, 'grad', 3)) * p.h; // |dg/dr| h, whatever sign (b) was given
     const rSafe = Math.cbrt((2 * IB.G * Mkg * p.h) / SAFE) / 1e3;
     return { Mkg, g, grad, dg, rSafe };
   },

@@ -61,10 +61,10 @@ export default defineQuestion({
     {
       label: '(d)',
       marks: 2,
-      prompt: () => 'Calculate the maximum acceleration of the tip of a prong.',
+      prompt: () => 'Calculate the maximum magnitude of the acceleration of the tip of a prong.',
       response: { kind: 'numeric', answer: 'amax', symbol: 'a_{\\max}', unit: 'm s-2', positive: true },
       solution: ({ d, r }) => [
-        { text: 'The acceleration $a = -\\omega^2 x$ is greatest at the maximum displacement:', math: tex`a_{\max} = \omega^2 x_0 = ${fmtW(r.omega)}^2 \times ${d.A} \times 10^{-3} = ${fmtA(r.amax)}\ ${u('m s-2')}` },
+        { text: 'The size of the acceleration $a = -\\omega^2 x$ is greatest at the maximum displacement:', math: tex`a_{\max} = \omega^2 x_0 = ${fmtW(r.omega)}^2 \times ${d.A} \times 10^{-3} = ${fmtA(r.amax)}\ ${u('m s-2')}` },
         { text: `That is about ${fmt(r.amax / 9.81, 2)} times the acceleration of free fall: a small amplitude at a high frequency still needs a very large force, because the acceleration grows with $\\omega^2$.` },
       ],
       markscheme: ({ r }) => [{ mark: '$a_{\\max} = \\omega^2 x_0$' }, { mark: tex`$a_{\max} = ${fmtA(r.amax)}\ ${u('m s-2')}$` }, { note: 'Allow ECF from (b).' }],
@@ -94,7 +94,7 @@ export default defineQuestion({
         kind: 'mcq',
         options: () => [
           { text: 'At the equilibrium position, where its speed is greatest', correct: true },
-          { text: 'At its maximum displacement, where its acceleration is greatest' },
+          { text: 'At its maximum displacement, where its acceleration is greatest in size' },
           { text: 'Halfway between the equilibrium position and its maximum displacement' },
           { text: 'Everywhere equally, because its total energy is constant' },
         ],

@@ -6,7 +6,7 @@ const DEG = Math.PI / 180;
 
 export default defineQuestion({
   id: 'ibp-c3-ripple-tank-refraction',
-  version: 1,
+  version: 2,
   title: 'Refraction of water waves at a change of depth',
   courses: ['ib-physics-sl'],
   topic: 'ibp.C.3',
@@ -27,7 +27,9 @@ export default defineQuestion({
   compute: (p, c) => {
     const v1 = p.f * p.l1; // cm s⁻¹
     const v2 = p.f * p.l2;
-    const th2 = Math.asin((Math.sin(p.th1 * DEG) * c.carry(v2, 'v2', 3)) / c.carry(v1, 'v1', 3)) / DEG;
+    const sin2 = (Math.sin(p.th1 * DEG) * c.carry(v2, 'v2', 3)) / c.carry(v1, 'v1', 3);
+    c.assume(sin2 > 0 && sin2 <= 1); // carried speeds must give a real angle of refraction
+    const th2 = Math.asin(sin2) / DEG;
     return { v1, v2, th2 };
   },
 

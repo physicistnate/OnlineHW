@@ -26,7 +26,7 @@ const electrons = (qs: number[]) => qs.map((q) => Math.round(q / 1.6));
 
 export default defineQuestion({
   id: 'ibpp-d4-millikan-statistics',
-  version: 1,
+  version: 2,
   title: 'Is charge quantized? The statistics of Millikan’s oil drops',
   courses: ['ibpp-physics-math'],
   topic: 'ibp.D.2',
@@ -67,7 +67,7 @@ export default defineQuestion({
       label: '(a)',
       marks: 1,
       prompt: ({ p }) => `Taking $e \\approx 1.60 \\times 10^{-19}$ C as a first estimate, find the number of excess electrons on drop ${DROPS[SETS[p.set].indexOf(Math.max(...SETS[p.set]))]}, the drop with the largest magnitude of charge.`,
-      response: { kind: 'numeric', answer: 'nMax', symbol: 'n', positive: true },
+      response: { kind: 'numeric', answer: 'nMax', symbol: 'n', positive: true, integer: true },
       solution: ({ r }) => [{ math: tex`\frac{${r.qMax.toFixed(2)}}{1.60} = ${fmtW(r.qMax / 1.6)} \approx ${r.nMax}` }, { text: 'The number of electrons must be a whole number.' }],
       markscheme: ({ r }) => [{ mark: tex`$n = ${r.nMax}$` }],
     },

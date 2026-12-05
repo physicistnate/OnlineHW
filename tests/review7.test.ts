@@ -12,9 +12,10 @@ import { workIdFor } from '../src/store/progress';
 describe('revised questions keep their earlier revisions', () => {
   const revised = ['ibp-e5-hr-diagram', 'ump-t5-isotope-generator', 'ump-t7-kelvin-helmholtz', 'ibp-e2-compton-scattering'];
 
-  it('each revised question is at version 2, and version 1 is archived for old assignments', () => {
+  it('each revised question is past version 1, and version 1 is archived for old assignments', () => {
     for (const id of revised) {
-      expect(getQuestion(id)!.version, id).toBe(2);
+      // Version 2 here; Kelvin–Helmholtz has since reached version 3 (review 11 archived version 2).
+      expect(getQuestion(id)!.version, id).toBeGreaterThanOrEqual(2);
       const old = resolveQuestion(id, 1)!;
       expect(old.exact, id).toBe(true);
       expect(old.template.version, id).toBe(1);
@@ -59,7 +60,7 @@ describe('HR question wording', () => {
         expect(text, `${set} ${order}`).toMatch(/\\sqrt\{\\dfrac\{L\}\{L_\\odot\}\}/);
         expect(text, `${set} ${order}`).not.toMatch(/\bcool\b/);
         // The keyed star is the one with the largest radius listed in the explanation.
-        const radii = [...text.matchAll(/([A-D]) ([\d.]+)/g)].map((m) => ({ letter: m[1], R: Number(m[2]) }));
+        const radii = [...text.matchAll(/([A-D]) \$?([\d.]+)/g)].map((m) => ({ letter: m[1], R: Number(m[2]) }));
         const largest = radii.reduce((a, b) => (b.R > a.R ? b : a));
         const keyed = d.response.kind === 'mcq' ? d.response.options.find((o) => o.correct)!.text!.slice(-1) : '';
         expect(keyed, `${set} ${order}`).toBe(largest.letter);

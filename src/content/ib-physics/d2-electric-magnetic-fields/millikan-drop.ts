@@ -14,7 +14,7 @@ const voltage = (p: P) => Number(((p.m * 1e-15 * 9.81 * p.d * 1e-3) / (p.n * IB.
 
 export default defineQuestion({
   id: 'ibp-d2-millikan-drop',
-  version: 1,
+  version: 2,
   title: 'Millikan’s oil drop: a charge held still between parallel plates',
   courses: ['ib-physics-sl'],
   topic: 'ibp.D.2',
@@ -55,19 +55,20 @@ export default defineQuestion({
     {
       label: '(b)',
       marks: 2,
-      prompt: () => 'Calculate the charge on the drop.',
-      response: { kind: 'numeric', answer: 'q', symbol: 'q', unit: 'C', positive: true },
+      prompt: () => 'Calculate the magnitude of the charge on the drop.',
+      response: { kind: 'numeric', answer: 'q', symbol: '|q|', unit: 'C', positive: true },
       solution: ({ d, r, g }) => [
-        { text: 'The drop is stationary, so the electric force balances its weight:', math: tex`qE = mg \;\Rightarrow\; q = \frac{mg}{E} = \frac{${d.m} \times 10^{-15} \times ${g}}{${fmtW(r.E)}} = ${fmtA(r.q)}\ ${u('C')}` },
+        { text: 'The drop is stationary, so the electric force balances its weight:', math: tex`|q|E = mg \;\Rightarrow\; |q| = \frac{mg}{E} = \frac{${d.m} \times 10^{-15} \times ${g}}{${fmtW(r.E)}} = ${fmtA(r.q)}\ ${u('C')}` },
+        { text: tex`The drop gained electrons, so its charge is negative: $q = -${fmtA(r.q)}\ ${u('C')}$.` },
       ],
-      markscheme: ({ r }) => [{ mark: '$qE = mg$' }, { mark: tex`$q = ${fmtA(r.q)}\ ${u('C')}$` }, { note: 'Allow ECF from (a).' }],
+      markscheme: ({ r }) => [{ mark: '$|q|E = mg$' }, { mark: tex`$|q| = ${fmtA(r.q)}\ ${u('C')}$ (the charge is negative)` }, { note: 'Allow ECF from (a).' }],
     },
     {
       label: '(c)',
       marks: 1,
       prompt: () => 'How many electrons has the drop gained?',
-      response: { kind: 'numeric', answer: 'n', symbol: 'n', positive: true },
-      solution: ({ r }) => [{ math: tex`n = \frac{q}{e} = \frac{${fmtW(r.q)}}{1.60 \times 10^{-19}} \approx ${r.n}` }, { text: 'The answer must be a whole number: charge is quantized.' }],
+      response: { kind: 'numeric', answer: 'n', symbol: 'n', positive: true, integer: true },
+      solution: ({ r }) => [{ math: tex`n = \frac{|q|}{e} = \frac{${fmtW(r.q)}}{1.60 \times 10^{-19}} \approx ${r.n}` }, { text: 'The answer must be a whole number: charge is quantized.' }],
       markscheme: ({ r }) => [{ mark: tex`$${r.n}$ electrons` }],
     },
     {

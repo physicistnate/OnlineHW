@@ -62,7 +62,7 @@ export default defineQuestion({
       prompt: ({ d }) => `Treating the element as a point source that radiates equally in all directions, calculate the intensity of its radiation ${Q(d.dist, 'm')} away.`,
       response: { kind: 'numeric', answer: 'b', symbol: 'b', unit: 'W m-2', positive: true },
       solution: ({ d, r }) => [{ text: 'The power spreads over a sphere of radius $d$:', math: tex`b = \frac{P}{4\pi d^2} = \frac{${fmtW(r.P)}}{4\pi \times ${d.dist}^2} = ${fmtA(r.b)}\ ${u('W m-2')}` }],
-      markscheme: ({ r }) => [{ mark: '$b = L/4\\pi d^2$' }, { mark: tex`$b = ${fmtA(r.b)}\ ${u('W m-2')}$` }, { note: 'Allow ECF from (b).' }],
+      markscheme: ({ r }) => [{ mark: '$b = P/4\\pi d^2$' }, { mark: tex`$b = ${fmtA(r.b)}\ ${u('W m-2')}$` }, { note: 'Allow ECF from (b).' }],
     },
     {
       label: '(d)',

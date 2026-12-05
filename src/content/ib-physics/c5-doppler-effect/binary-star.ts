@@ -31,6 +31,13 @@ const curveA = (p: P): [number, number][] =>
     return [Number(t.toFixed(4)), Number((p.a * Math.sin((2 * Math.PI * t) / p.P)).toFixed(4)) || 0] as [number, number];
   });
 
+/** Star B's shift, −b sin(2πt/P): a sine curve like A's, opposite in sign, for the worked solution. */
+const curveB = (p: P): [number, number][] =>
+  Array.from({ length: 121 }, (_, i) => {
+    const t = (p.P * i) / 120;
+    return [Number(t.toFixed(4)), Number((-bAmp(p) * Math.sin((2 * Math.PI * t) / p.P)).toFixed(4)) || 0] as [number, number];
+  });
+
 /** Star B's shift: opposite in sign to A's, at every quarter period. */
 const pointsB = (p: P): [number, number][] =>
   [0, 1, 2, 3, 4].map((k) => [(k * p.P) / 4, [0, -bAmp(p), 0, bAmp(p), 0][k] || 0] as [number, number]);
@@ -89,11 +96,11 @@ export default defineQuestion({
       label: '(c)',
       marks: 3,
       prompt: ({ d }) => `The same line in the spectrum of star B is also shifted. On the axes, which show star A’s graph, draw the graph of the shift for star B by plotting its value at $t = 0$ and every quarter of an orbit until $t = ${d.P}$ days (five points).`,
-      response: { kind: 'graph', axes: ({ p }) => ({ ...axes(p), series: [{ points: curveA(p) }] }), expected: ({ p }) => pointsB(p), markBy: 'points' },
+      response: { kind: 'graph', axes: ({ p }) => ({ ...axes(p), series: [{ points: curveA(p) }] }), expected: ({ p }) => pointsB(p), markBy: 'points', join: 'none' },
       solution: ({ p, d }) => [
         {
-          text: `The stars are always on opposite sides of the centre of mass, moving in opposite directions: when A moves away from the Earth, B moves towards it. So B’s shift always has the opposite sign to A’s, and its size is ${d.q} times A’s, since B’s speed is ${d.q} times A’s and $\\Delta\\lambda \\propto v$. Its peaks are at $\\pm${fmtA(bAmp(p))} \\times 10^{-2}$ nm.`,
-          graph: { ...axes(p), series: [{ points: curveA(p) }, { points: pointsB(p), showPoints: true, dashed: true }] },
+          text: `The stars are always on opposite sides of the centre of mass, moving in opposite directions: when A moves away from the Earth, B moves towards it. So B’s shift always has the opposite sign to A’s, and its size is ${d.q} times A’s, since B’s speed is ${d.q} times A’s and $\\Delta\\lambda \\propto v$. Its peaks are at $\\pm${fmtA(bAmp(p))} \\times 10^{-2}$ nm. Like A’s, B’s shift varies sinusoidally (the dashed curve), so between the five points the graph is a smooth curve, not straight lines.`,
+          graph: { ...axes(p), series: [{ points: curveA(p) }, { points: curveB(p), dashed: true }, { points: pointsB(p), markersOnly: true }] },
         },
       ],
       markscheme: ({ p }) => [

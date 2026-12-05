@@ -27,12 +27,20 @@ const data = (p: P) => {
   });
 };
 
+/**
+ * The six measurements as points, and a smooth curve of the model through them and the
+ * origin. The origin is not a measurement (no row of the table), so it has no marker.
+ */
 const graph = (p: P): GraphSpec => {
   const { V0, I0 } = LAMPS[p.lamp];
+  const curve = Array.from({ length: 61 }, (_, i) => {
+    const V = (V0 * i) / 60;
+    return [Number(V.toFixed(4)), Number((I0 * (V / V0) ** 0.6).toFixed(4))] as [number, number];
+  });
   return {
     x: { label: 'V / V', min: 0, max: V0, major: V0 / 6, minor: V0 / 12 },
     y: { label: 'I / A', min: 0, max: I0 > 0.3 ? 0.6 : 0.3, major: I0 > 0.3 ? 0.1 : 0.05, minor: I0 > 0.3 ? 0.05 : 0.025 },
-    series: [{ points: [[0, 0] as [number, number], ...data(p).map((m) => [m.V, m.I] as [number, number])], showPoints: true }],
+    series: [{ points: curve }, { points: data(p).map((m) => [m.V, m.I] as [number, number]), markersOnly: true }],
   };
 };
 
@@ -67,7 +75,7 @@ export default defineQuestion({
     `A student measures the current $I$ in a filament lamp for different potential differences $V$ across it, up to the lamp’s rated value:\n${dataTable(
       ['V\\ /\\ \\mathrm{V}', 'I\\ /\\ \\mathrm{A}'],
       data(p).map((m) => [m.V, m.I < 0.1 ? m.I.toFixed(3) : m.I.toFixed(2)]),
-    )}The graph shows the measurements.`,
+    )}The graph shows the six measurements, with a smooth curve drawn through them and the origin.`,
   figure: ({ p }) => graph(p),
 
   parts: [

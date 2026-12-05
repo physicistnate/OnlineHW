@@ -61,7 +61,7 @@ export default defineQuestion({
       solution: ({ d, r }) => [
         { text: 'No thermal energy is transferred, so by the first law the work done on the gas equals the increase in its internal energy, $\\tfrac{3}{2}nR\\Delta T = \\tfrac{3}{2}\\Delta(pV)$:', math: tex`W = \tfrac{3}{2}(p_2V_2 - p_1V_1) = \tfrac{3}{2} \times (${fmtW(r.p2)} \times 10^{3} \times ${fmtW(r.V2)} \times 10^{-6} - ${d.p1} \times 10^{3} \times ${d.V1} \times 10^{-6}) = ${fmtA(r.Won)}\ ${u('J')}` },
       ],
-      markscheme: ({ r }) => [{ mark: '$Q = 0$, so $W_{on} = \\Delta U = \\tfrac{3}{2}\\Delta(pV)$' }, { mark: tex`$W = ${fmtA(r.Won)}\ ${u('J')}$` }, { note: 'Allow ECF from (a).' }],
+      markscheme: ({ r }) => [{ mark: '$Q = 0$, so $W_{\\mathrm{on}} = \\Delta U = \\tfrac{3}{2}\\Delta(pV)$' }, { mark: tex`$W = ${fmtA(r.Won)}\ ${u('J')}$` }, { note: 'Allow ECF from (a).' }],
     },
     {
       label: '(d)',

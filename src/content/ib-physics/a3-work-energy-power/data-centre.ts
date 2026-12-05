@@ -7,7 +7,7 @@ const HOME = 10400;
 
 export default defineQuestion({
   id: 'ibp-a3-data-centre',
-  version: 1,
+  version: 2,
   title: 'An AI data centre compared with the homes of whole cities',
   courses: ['ib-physics-sl'],
   topic: 'ibp.A.3',
@@ -92,29 +92,34 @@ export default defineQuestion({
         {
           math: tex`\frac{${fmtW(r.N)}}{${d.H}} = ${fmtA(r.cities)}`,
         },
-        { text: 'One building uses as much electrical energy as the homes of several whole cities.' },
+        {
+          text: `One building uses as much electrical energy as ${r.cities < 0.95 ? `about ${Math.round(100 * r.cities)} % of the homes in a city of this size` : r.cities < 1.5 ? 'the homes of about one whole city of this size' : `the homes of about ${Math.round(r.cities)} cities of this size`}.`,
+        },
       ],
       markscheme: ({ r }) => [{ mark: tex`$${fmtA(r.cities)}$ cities` }, { note: 'Allow ECF from (c).' }],
     },
     {
       label: '(e)',
       marks: 1,
-      prompt: () => 'Which change would reduce the PUE of the data centre?',
+      prompt: () => 'The computers keep using the same power. Which change would reduce the PUE of the data centre?',
       response: {
         kind: 'mcq',
         options: () => [
           { text: 'Using a more efficient cooling system for the same computers', correct: true },
-          { text: 'Adding more computers, with the same cooling power for each computer' },
           { text: 'Running the computers for more hours each day' },
-          { text: 'Replacing the computers with faster ones that need more power' },
+          { text: 'Moving the data centre to a hotter climate, so that the cooling system has to work harder' },
+          { text: 'Fitting power supplies that waste more energy as heat' },
         ],
       },
       solution: () => [
         {
-          text: 'PUE = total power ÷ power used by the computers. It is reduced only if less extra power is needed for each watt the computers use, for example with more efficient cooling. The other changes alter the total power, but not the extra power needed for each watt used by the computers. A PUE of 1 would mean that all the power reaches the computers.',
+          text: 'PUE = total power ÷ power used by the computers. With the computers’ power fixed, the PUE falls only if the extra power falls, as it does with more efficient cooling. Running for more hours changes the energy used, not the power, so it does not change the PUE; a hotter climate or more wasteful power supplies increase the extra power, and so the PUE. A PUE of 1 would mean that all the power reaches the computers.',
+        },
+        {
+          text: 'If the computers’ power changed too, the PUE could change either way: with a fixed 20 MW of extra power, increasing the computers’ power from 100 MW to 120 MW lowers the PUE from 1.20 to 1.17.',
         },
       ],
-      markscheme: () => [{ note: 'Less power for cooling and power supplies for each watt used by the computers.' }],
+      markscheme: () => [{ note: 'Less power for cooling and power supplies, with the computers’ power unchanged.' }],
     },
   ],
 });

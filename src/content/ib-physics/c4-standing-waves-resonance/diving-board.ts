@@ -10,16 +10,27 @@ interface P {
 
 const A0 = 8; // cm
 
-/** x = A₀ r^(t/T) cos(2πt/T): each peak is r = A₁/A₀ times the one before. */
-const figure = (p: P): GraphSpec => {
+/**
+ * A damped oscillation released from rest: x = A₀ e^(−γt) (cos ωt + (γ/ω) sin ωt), with
+ * e^(−γT) = r = A₁/A₀. Its velocity is zero exactly at t = 0, T/2, T, …, where x = ±A₀ r^(t/T),
+ * so the turning points read from the graph are real turning points (A₀ r^(t/T) cos ωt alone
+ * would still be moving at t = T).
+ */
+const displacement = (p: P, t: number) => {
   const r = p.A1 / A0;
+  const g = -Math.log(r) / p.T; // γ
+  const w = (2 * Math.PI) / p.T; // ω
+  return A0 * Math.exp(-g * t) * (Math.cos(w * t) + (g / w) * Math.sin(w * t));
+};
+
+const figure = (p: P): GraphSpec => {
   const n = 192;
   return {
     x: { label: 't / s', min: 0, max: 4 * p.T, major: p.T / 2, minor: p.T / 4 },
     y: { label: 'x / cm', min: -8, max: 8, major: 2, minor: 1 },
     series: [{ points: Array.from({ length: n + 1 }, (_, i) => {
       const t = (4 * p.T * i) / n;
-      return [Number(t.toFixed(4)), Number((A0 * r ** (t / p.T) * Math.cos((2 * Math.PI * t) / p.T)).toFixed(4))] as [number, number];
+      return [Number(t.toFixed(4)), Number(displacement(p, t).toFixed(4))] as [number, number];
     }) }],
   };
 };
@@ -67,7 +78,7 @@ export default defineQuestion({
       marks: 1,
       prompt: ({ d }) => `State the displacement of the end of the board at $t = ${d.T}$ s, one period after the start.`,
       response: { kind: 'numeric', answer: 'A1', symbol: 'x', unit: 'cm', positive: true },
-      solution: ({ d }) => [{ text: `At $t = ${d.T}$ s the board is at the top of its second oscillation, $x = ${d.A1}$ cm, down from ${A0} cm at the start.` }],
+      solution: ({ d }) => [{ text: `At $t = ${d.T}$ s the board is momentarily at rest at the top of its second oscillation, $x = ${d.A1}$ cm, down from ${A0} cm at the start.` }],
       markscheme: ({ d }) => [{ mark: `$x = ${d.A1}$ cm` }],
     },
     {

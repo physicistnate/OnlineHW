@@ -1,7 +1,7 @@
 ===============================================================================
  RICE EDUCATION · ONLINE HW SYSTEM
  Project guide: files, functionality, answer tolerance, next steps
- Phase 1 (question engine, first questions, assignments) · last updated 2026-11-26
+ Phase 1 (question engine, first questions, assignments) · last updated 2026-12-05
 ===============================================================================
 
 CONTENTS
@@ -215,8 +215,10 @@ Site (dark theme, works on phones):
 Question types implemented (all marked by the computer):
   Calculation       Typed number; checked with the rounding tolerance (section 4).
   Multiple choice   IB Paper 1A style, including "which row is correct" tables.
-                    Options are shuffled per student (base version keeps the
-                    printed order).
+                    Options are shuffled per student. The base version (the
+                    printed paper) has its own fixed order for each question,
+                    so the correct answers are spread over A–D; options in a
+                    natural order (ordered: true) keep it (section 4).
   Graph reading     A randomized graph is part of the question.
   Sankey diagrams   Drawn to scale on a counting grid (one square = a stated
                     power), with a key; read off and calculated from (A.3).
@@ -232,7 +234,10 @@ Question types implemented (all marked by the computer):
                     or keyboard arrows). Marked segment by segment, or point
                     by point where the markscheme gives a mark for each point
                     (the drone's straight acceleration line: one mark for
-                    each end).
+                    each end). Points on a smooth curve (a sine wave, a
+                    wavefunction, an energy parabola) are not joined with
+                    straight lines; the worked solution draws the true curve
+                    through them.
   Written answers   Not online for now: every online part is marked by the
                     computer (the tests enforce this). Written "explain"
                     questions exist as paper-only extensions on some
@@ -1126,7 +1131,11 @@ The system then re-runs the whole calculation many times:
     can come from t = (v − u)/a or from distance ÷ average speed, each with
     its own rounding. Each method keeps its own range and an answer must fit
     one of them: the gap between two methods is never accepted. (The tests
-    check that every method gives the same answer at full precision.)
+    check that every method gives the same answer at full precision. The one
+    exception is an accepted approximation, named "<answer>__approx…", such
+    as the low-speed Doppler formula Δf/f ≈ v/c beside the exact
+    f = f₀λ₀/λ for a galaxy's redshift: it may differ from the exact method
+    by up to 5%.)
   For each method, the smallest and largest results form the range. A small
   extra allowance of 0.5% of the exact answer is added to each end, to cover
   calculator and rounding quirks that a single path cannot capture. Rounding
@@ -1176,9 +1185,16 @@ one, in any common form ("4 m/s", "4 m s^-1", "4 m s⁻¹", "4 m·s⁻¹"); any 
 unit ("13.8 km" when metres are expected) is refused with a message, so a
 wrong unit is never silently ignored. Answer boxes in AP and university
 questions show units with a slash (m/s, N/m); "4 m/s" and "4 m s-1" both
-match them. A percentage may be typed with or without the % sign. Malformed entries such as "0.48e",
+match them. Where the answer box shows %, a percentage may be typed with or
+without the % sign. Where the question asks for a decimal fraction (an
+efficiency of 0.9375), "93.75%" is refused with a message asking for the
+decimal fraction. Malformed entries such as "0.48e",
 "0.48x2", "0.48m+999" or "0.48x10^(0}" are refused, as are the ambiguous
 "1,500" and fractions such as 1/3, each with a message explaining why.
+Every answer with a unit shows it after the box, and that unit may be typed
+with the number. Where versions of a question use
+different units (a half-life in days for one nuclide, hours for another),
+each version's box and prompt show its own.
 
 ZERO ANSWERS AND SCIENTIFIC NOTATION
   - An answer of zero (e.g. the displacement of a ball caught where it was
@@ -1192,6 +1208,29 @@ ZERO ANSWERS AND SCIENTIFIC NOTATION
     exactly as it is used. Answers are shown in scientific notation outside
     0.01 to 99 999, and the tests check that each answer is accepted when
     typed in every format listed above.
+
+EXACT COUNTS, PROBABILITIES AND MAGNITUDES
+  - Some answers are whole numbers by definition: numbers of neutrons or
+    nucleons, atomic numbers, orders of interference, numbers of fringes,
+    the number of collisions that slow a neutron, the number of electrons
+    on an oil drop. Such a part has integer: true, and only the whole
+    number itself is accepted: 118 or 118.0 neutrons for gold-197, never
+    117, 119 or 120 (all within 2%). An answer that is not a whole number
+    (119.5) is refused with "This is a count: enter a whole number", without
+    using a try. Follow-through uses the nearest whole number to the
+    re-worked result. The markscheme panel says "accepts only the whole
+    number 118". Counts worked out from measurements (9.0 × 10²² electrons
+    through a wire, an expected number of decays) keep the usual range.
+  - Where the smallest whole number is asked for (collisions needed to
+    reach a target energy), the answer is the first one that reaches it,
+    E(n) ≤ target < E(n − 1); the tests check this for every version.
+  - A probability or a fraction has max: 1. The accepted range stops at 1,
+    so 1.01 is wrong for a probability of 1, by follow-through too.
+  - A question that wants the size of a quantity says so (the decrease in
+    albedo, the decrease in a galaxy's radio frequency, the magnitude |q| of
+    a drop's charge) and marks the box positive: true, so zero and changes
+    in the wrong direction are rejected. One that wants a signed value
+    states the sign convention.
 
 ERROR CARRIED FORWARD (ECF), METHOD BY METHOD
 When a later part is marked wrong, the system re-runs the calculation (with
@@ -1213,7 +1252,20 @@ marked correct by ECF from (a).
     component the question defines as positive) are never carried forward.
   - Each question can state its physical assumptions in compute() with
     c.assume(...), e.g. a positive time of flight; a re-worked calculation
-    that breaks one earns no credit.
+    that breaks one earns no credit. Guard every formula with a limited
+    domain wherever a carried value enters it: an arcsine or arccosine (a
+    cosine W/Fd above 1), a division (a zero gradient), a logarithm, the
+    moving-source Doppler formula (a source faster than sound). A student's
+    value outside the domain then earns no follow-through instead of an
+    answer of NaN.
+  - Where a later step uses only the size of an earlier answer (a time
+    |U|/L from a negative energy U, or Δg ≈ |dg/dr| h), compute() takes the
+    absolute value of the carried answer, so a sign slip in the earlier part
+    is not punished twice.
+  - Every note that promises follow-through ("Allow ECF from (a)", "Follow
+    through from (a)", "Allow credit for an answer consistent with (a)") is
+    backed by a named carry: tests/followthrough.test.ts changes each answer
+    a note names and checks that the later answer follows it.
   - A question can also define ECF from a non-numeric answer, such as the
     area under a graph the student drew. A graph left at, or moved back to,
     its starting layout counts as no answer, and "Reset points" clears it.
@@ -1257,7 +1309,19 @@ WORKED EXAMPLES (base versions)
   (20 − 4.0)/0.5 = 32, gets (a) wrong and (b) correct by ECF.
 
 OTHER ANSWER TYPES
-  Multiple choice   exact choice.
+  Multiple choice   exact choice. A choice is saved as the option itself
+                    (keys o0, o1, … in the order the options are written),
+                    never as its letter, so it still resolves however the
+                    options are ordered. Each student gets their own order.
+                    The base version (the printed paper, the same for
+                    everyone) has a fixed mixed order for each question,
+                    seeded by its id, so the correct letters are spread over
+                    A–D. Assignments saved before this order existed keep the
+                    written order, so a paper printed then still matches a key
+                    printed now. Options in a natural order (ordered: true)
+                    are never shuffled. Explanations name an option by what it
+                    says ("the nuclide with A = 14 and Z = 6"), never by its
+                    position, which differs between papers.
   Graph drawing     marked line segment by line segment, like the markscheme:
                     a segment earns its mark when both of its ends are on the
                     correct vertices (within half a grid square) and nothing
@@ -1267,6 +1331,12 @@ OTHER ANSWER TYPES
                     question can instead mark point by point (markBy:
                     'points'), when its markscheme gives a mark for each
                     point: one correct end of a straight line earns 1 of 2.
+                    For points on a smooth curve (join: 'none', always with
+                    markBy: 'points') the student's points are not joined,
+                    the instructions say so, and the worked solution draws
+                    the true curve with the marked points as markers
+                    (markersOnly: true). Graphs made of straight sections are
+                    "joined from left to right".
 
 SETTINGS (src/config/site.ts)
   TOLERANCE.carrySigFigs  [3, 2]   rounding levels tried for carried values
@@ -1427,8 +1497,11 @@ src/engine: the question engine (no user interface code)
                             and IB marks, per question and per assignment.
   instance.ts               Builds one student's version of a question: draws
                             the numbers (or takes given ones), runs the
-                            tolerance engine, shuffles options, sets up graph
-                            inputs, fills in text.
+                            tolerance engine, orders the options (shuffled per
+                            student; the base version's fixed mixed order, or
+                            the written order for older assignments), resolves
+                            per-version units, clips bounded answers, sets up
+                            graph inputs, fills in text.
   units.ts                  Writes units IB-style in LaTeX ("m s-2" → m s⁻²),
                             checks units typed by students, Q() for quantities
                             in sentences, tex`` for LaTeX, knowns() for the
@@ -1595,8 +1668,10 @@ src/content: questions and the syllabus they are tagged with
                             the mathematics side; index.ts sets the order)
     helpers.ts              GDC-style statistics: mean, median, population standard
                             deviation, regression line and r, normal and
-                            binomial probabilities, and data and distribution
-                            tables for question text.
+                            binomial probabilities (normalBetween() keeps 3 s.f.
+                            far into a tail, e.g. 7 standard deviations, using
+                            the complementary error function), and data and
+                            distribution tables for question text.
     a-stats/                Theme A with Topic 4: free-fall-regression,
                             reaction-time-normal, wind-turbine-expected-power,
                             launcher-variance, random-launch-angle.
@@ -1630,9 +1705,11 @@ src/components: reusable pieces of the interface
                             with the bands' labels in a key below.
   HRDiagram.tsx             Hertzsprung–Russell diagrams on logarithmic axes,
                             with shaded regions and lettered stars.
-  Graph.tsx                 SVG graph paper: axes, gridlines, labels, lines,
-                            draggable snapping points for graph answers, and a
-                            read-only view of a locked answer.
+  Graph.tsx                 SVG graph paper: axes, gridlines that never pass
+                            the end of an axis (steps()), labels, lines and
+                            marker-only series, draggable snapping points for
+                            graph answers (joined only on straight-line graphs),
+                            and a read-only view of a locked answer.
   QuestionView.tsx          A whole interactive question: stem, figure, parts,
                             answer inputs, Check buttons, feedback, tries left,
                             locking, class grade and IB marks (in assignments),
@@ -1701,7 +1778,8 @@ src/store: saved data (browser storage now, Supabase in Phase 3)
                             (key repaired-builds:r6-v3) decides every version-1
                             item of these questions again, including items an
                             earlier pass stamped with build r6.
-  assignments.ts            Saved assignments (question versions and settings),
+  assignments.ts            Saved assignments (question versions, settings and
+                            the base paper's option order, baseMcqOrderOf()),
                             the built-in sample assignment, due-date and
                             answer-key checks.
   progress.ts               Each student's saved responses, latest results,
@@ -1740,14 +1818,17 @@ tests (run with: npm test)
                             (a seeded sample of 3,000 plus the extremes for
                             grids over 20,000, without building the whole
                             grid): valid answers and options, alternative
-                            methods that agree, no rounding noise around zero,
-                            displayed arithmetic that adds up, and each worked
-                            solution's own displayed answer accepted.
+                            methods that agree (an accepted approximation
+                            within 5%), no rounding noise around zero,
+                            displayed arithmetic that adds up, each worked
+                            solution's own displayed answer accepted, and no
+                            LaTeX left outside $…$ in any text.
   latex-text.test.ts        For EVERY question and archived revision (base and
                             12 students): no control characters or bare
                             command words where a backslash was lost (\times
-                            printed as "imes"), and every piece of wrapped
-                            display maths typesets.
+                            printed as "imes"), no LaTeX outside $…$ in plain
+                            text (8.18\times 10^{-3} printed literally), and
+                            every piece of wrapped display maths typesets.
   source-escapes.test.ts    No lone backslash in an ordinary string in the
                             source (write \\ or use tex`…` / String.raw).
   tolerance.test.ts         The acceptance rule (including the 2% minimum),
@@ -1771,8 +1852,9 @@ tests (run with: npm test)
   review5.test.ts           Review 5 and round 6: follow-through in the fixed
                             questions, key names by style, papers that mix
                             courses, and editing a saved assignment.
-  followthrough.test.ts     For EVERY question: each "Allow ECF from (x)"
-                            note is backed by the calculation, and no method
+  followthrough.test.ts     For EVERY question: each note promising
+                            follow-through from (x), in any style's wording, is
+                            backed by the calculation, and no method
                             mixes an earlier answer with one derived from it.
   review7.test.ts           Review 7: archived revisions for old assignments,
                             the HR question's wording in every version, and
@@ -1813,8 +1895,20 @@ tests (run with: npm test)
                             course named on HL papers of shared questions.
   numbers.test.ts           Reading and formatting numbers (including answers
                             padded with zeros); random generator.
-  helpers.ts                Shared test tools: typed forms of numbers, and the
-                            sweep over combinations of given data.
+  helpers.ts                Shared test tools: typed forms of numbers, the
+                            sweep over combinations of given data, every text
+                            of an instance (instanceTexts) and the check for
+                            LaTeX outside $…$ (texOutsideMaths).
+  review11.test.ts          Review 11: exact counts and probabilities (118
+                            neutrons, 1.01 rejected for a probability of 1),
+                            each counterexample of both reviews (the 8 J
+                            distractor, the galaxy's measured shift, the oil
+                            drop's sign, warming in the right direction, nine
+                            collisions, the slit envelope, translational
+                            energy, the normal tail), the spread of answer
+                            letters on base papers, smooth curves, signs in
+                            working, units in answer boxes, follow-through
+                            from the dot products, and the archived revisions.
   browser/*.cjs             Browser checks of the built site (they need
                             Playwright; run npm run build and npm run preview,
                             then node tests/browser/<file>). They cover the
@@ -1839,7 +1933,17 @@ tests (run with: npm test)
                             e2e_round9.cjs Theme D and the IB++ Theme D
                             problems in the bank, the 2% minimum in the
                             markscheme panel and when checking answers, and
-                            maths that stays inside its box. Run the
+                            maths that stays inside its box; e2e_theme_b.cjs
+                            and e2e_theme_c.cjs every Theme B and Theme C
+                            question, their graphs and follow-through;
+                            e2e_round11.cjs exact counts, decimal fractions
+                            and units in answer boxes, graph instructions on
+                            time and position plots, smooth curves on screen
+                            and on paper, numbers typeset in sentences, answer
+                            letters on base and student papers (older
+                            assignments keep the written order, saved choices
+                            still resolve), the filament lamp's markers and
+                            the skydiver's time axis. Run the
                             browser checks from a scratch folder: some of them
                             save screenshots and PDFs in the current folder.
 
@@ -1866,22 +1970,35 @@ Adding a question
      name of the earlier part's answer to enable ECF. Use c.g for g. State
      assumptions with c.assume(...). If the solution shows a second method,
      return it as "<answer>__<name>" (e.g. t__avg) so its rounding is
-     accepted too; it must give the same answer at full precision. For an
-     answer that should be exactly zero, use snapZero().
+     accepted too; it must give the same answer at full precision (an
+     accepted approximation is named "<answer>__approx…" and may differ by
+     up to 5%). For an answer that should be exactly zero, use snapZero().
+     Guard formulas with a limited domain (arcsine, division, logarithm)
+     with c.assume(...) wherever a carried value enters them, and take
+     Math.abs() of a carried answer when only its size is used next.
   5. Write the stem and parts: prompt, marks, response type (numeric, multiple
      choice or graph; no written answers for now), worked solution steps
      ({ text, math }) and markscheme lines ({ mark } or { note }). State the
      sign convention ("take upwards as positive"). Show values that are
      substituted into later steps with fmtW() and final answers with fmtA();
      the solution then displays exactly what its working gives. Mark times,
-     distances and speeds with positive: true. For ECF from a drawn graph or
+     distances and speeds with positive: true, exact counts with integer:
+     true, and probabilities and fractions with max: 1. Give every answer
+     with a dimension its unit (unit can be a function of the version's
+     values when versions use different units). For points sampled from a
+     smooth curve use join: 'none' with markBy: 'points', and draw the true
+     curve in the solution. Write multiple-choice explanations that name the
+     option, never its position ("the first option"), since options are
+     reordered. Inside a sentence, put any number written with LaTeX (a
+     power of ten) inside $…$. For ECF from a drawn graph or
      other non-numeric answer, add followThrough. A written "explain" question
      can be added as a paper-only extension ({ prompt, marks, lines,
      markscheme }); it is printed only when the teacher asks for it.
   6. Add the question to the topic's index.ts, then run: npm test
      The tests report LaTeX errors, impossible numbers, ranges that are too
      wide or do not end on max, given data shown differently from the value
-     used, methods that disagree, rounding noise around zero, duplicate MCQ
+     used, methods that disagree, rounding noise around zero, LaTeX left
+     outside $…$, duplicate MCQ
      options, graph points off the grid, written-answer parts, displayed
      sums, products, squares and simple fractions that do not add up, and any
      worked solution whose own answer would be marked wrong.
@@ -1899,22 +2016,39 @@ Adding an IB++ question
   keeps three SL and two HL questions; change that test when a pairing grows.
 
 Revising a question that has already been assigned
-  Anything that changes its numbers or answers (ranges, formulas, parts):
+  Anything that changes how an existing answer is marked: its numbers
+  (ranges, choices, constraints, formulas), its correct answers, the meaning
+  or key of a multiple-choice option, its parts or marks, or the answers it
+  accepts (a unit, an exact count, a largest value, a new c.assume() guard,
+  a new or removed follow-through):
   1. Copy the current file into src/content/archive/, change its imports from
      '../../../engine/...' to '../../engine/...', and add it to the list in
      src/content/archive/index.ts.
   2. Edit the original and increase its version.
   Assignments made earlier keep the archived version; new assignments get the
   new one, and students' saved work is kept per version, so answers to old
-  parts never appear on new ones. (Wording-only fixes that change no numbers
-  or answers can be made in place without a new version.) Never change a
-  question's numbers, parts or marks without raising its version: build
-  59f80b0 did, for four questions, and needed a repair (store/migrate.ts).
+  parts never appear on new ones. Fixes that change no numbers, answers or
+  marking are made in place without a new version: wording, a clearer
+  correct option with the same key, a figure, a markscheme line that changes
+  no marks. Never change a question's numbers, parts or marks without
+  raising its version: build 59f80b0 did, for four questions, and needed a
+  repair (store/migrate.ts). An archived revision is otherwise left as it
+  was; the one exception is a display fix that changes nothing a student
+  typed or was marked on (LaTeX printed as text), noted at the top of its
+  file.
   Archived so far: version 1 of the HR diagram, isotope generator,
   Kelvin–Helmholtz and Compton scattering questions as first published and as
-  build 59f80b0 had them (build 'r6'), and version 1 of the IB++ valley and
+  build 59f80b0 had them (build 'r6'); version 1 of the IB++ valley and
   cut-string questions (before review 8 removed variants where the block
-  passed the crest or the wall crossed the orbit).
+  passed the crest or the wall crossed the orbit); and the 29 revisions
+  replaced in review 11, whose answers, accepted inputs, units or
+  follow-through changed (galaxy redshift, moderator, gold-197's neutrons,
+  the dot products, warmer Earth, the selector's normal tail and others:
+  the list is in archive/index.ts). Kelvin–Helmholtz and the cut-string
+  question are now at version 3.
+  Old assignments keep their numbers, so an assignment made with version 1
+  of the valley or cut-string question that drew one of the impossible
+  variants needs an erratum or the teacher's review.
 
 
 -------------------------------------------------------------------------------
@@ -2094,3 +2228,12 @@ written answers with optional AI marking, and more).
     understandings; the numbering is ours, because the IB lists them as bullets.
   - The organization name is set to "Rice Education" (SITE.orgName in
     src/config/site.ts).
+  - Efficiencies and other fractions are asked for as decimal fractions:
+    "93.75%" in such a box is refused with a message rather than converted.
+    Questions that want a percentage show % after the box.
+  - The galaxy-redshift question accepts the low-speed approximation
+    Δf/f ≈ v/c as well as the exact f = f₀λ₀/λ (within 5% of each other in
+    every version).
+  - Base papers mix the order of multiple-choice options (review 11), so
+    the correct answers are spread over A–D. Assignments saved earlier keep
+    the written order so their printed papers still match.

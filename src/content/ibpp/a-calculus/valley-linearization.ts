@@ -88,19 +88,25 @@ export default defineQuestion({
     {
       label: '(d)',
       marks: 2,
-      prompt: () => 'Calculate the least speed the block must have at the bottom of the valley to get over the hill.',
+      prompt: () =>
+        'If the block passes the bottom of the valley faster than a certain critical speed, it goes over the hill; if it is slower, it turns back. Calculate this critical speed.',
       response: { kind: 'numeric', answer: 'vMin', symbol: 'v', unit: 'm s-1', positive: true },
       solution: ({ d, r, g }) => [
         { text: 'The height of the hilltop:', math: tex`h(${fmtW(r.xTop)}) = ${d.a} \times ${fmtW(r.xTop)}^2 \times e^{-${fmtW(r.xTop)}/${d.b}} = ${fmtW(r.H)}\ ${u('m')}` },
-        { text: 'The block must have at least enough kinetic energy at the bottom to reach this height:', math: tex`v = \sqrt{2gh} = \sqrt{2 \times ${g} \times ${fmtW(r.H)}} = ${fmtA(r.vMin)}\ ${u('m s-1')}` },
+        { text: 'At the critical speed, the kinetic energy at the bottom is just enough to reach this height:', math: tex`\tfrac{1}{2}mv^2 = mgh \;\Rightarrow\; v = \sqrt{2gh} = \sqrt{2 \times ${g} \times ${fmtW(r.H)}} = ${fmtA(r.vMin)}\ ${u('m s-1')}` },
+        { text: 'Any faster and the block still has some speed at the crest, so it goes over; any slower and it stops below the crest and slides back. At exactly this speed it would slow down more and more as it approached the crest, where the track is level, and never quite reach it: there is no least speed that gets the block over, only this critical speed between the two kinds of motion.' },
       ],
-      markscheme: ({ r }) => [{ mark: '$\\tfrac{1}{2}mv^2 = mgh$ with $h$ the height of the hilltop' }, { mark: tex`$v = ${fmtA(r.vMin)}\ ${u('m s-1')}$` }, { note: 'Allow ECF from (b).' }],
+      markscheme: ({ r }) => [
+        { mark: '$\\tfrac{1}{2}mv^2 = mgh$ with $h$ the height of the hilltop' },
+        { mark: tex`$v = ${fmtA(r.vMin)}\ ${u('m s-1')}$` },
+        { note: 'Allow ECF from (b). Accept answers that call this the least speed needed to get over the hill.' },
+      ],
     },
     {
       label: '(e)',
       marks: 2,
-      prompt: () =>
-        'Near the bottom of the valley, the gravitational potential energy of the block is approximately $\\tfrac{1}{2}kx^2$, like the elastic potential energy of a spring that obeys Hooke’s law. Use the Maclaurin series of $e^{-x/b}$ to find $k$.',
+      prompt: ({ d }) =>
+        `Near the bottom of the valley, the gravitational potential energy of the block is approximately $\\tfrac{1}{2}kx^2$, like the elastic potential energy of a spring that obeys Hooke’s law. Use the Maclaurin series of $e^{-x/${d.b}}$ to find $k$.`,
       response: { kind: 'numeric', answer: 'k', symbol: 'k', unit: 'N m-1', positive: true },
       solution: ({ d, r, g }) => [
         { text: 'For small $x$,', math: tex`e^{-x/${d.b}} = 1 - \frac{x}{${d.b}} + \dots \;\Rightarrow\; h(x) = ${d.a}x^2 - \frac{${d.a}x^3}{${d.b}} + \dots \approx ${d.a}x^2` },

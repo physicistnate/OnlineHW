@@ -3,6 +3,9 @@ import { fmtA, fmtW } from '../../../engine/numbers';
 import { Q, tex, unitTex as u } from '../../../engine/units';
 import { IB } from '../constants';
 
+/** Radius of an alpha particle from R = R₀A^(1/3), m. */
+const R_ALPHA = 1.2e-15 * Math.cbrt(4);
+
 const TARGETS: Record<string, { name: string; sym: string; Z: number; A: number }> = {
   Au: { name: 'gold', sym: 'Au', Z: 79, A: 197 },
   Ag: { name: 'silver', sym: 'Ag', Z: 47, A: 107 },
@@ -61,7 +64,7 @@ export default defineQuestion({
         },
       ],
       markscheme: ({ r }) => [
-        { mark: 'Kinetic energy converted to MeV → J' },
+        { mark: 'Kinetic energy converted from MeV to J' },
         { mark: '$E_k = k(2e)(Ze)/d$' },
         { mark: tex`$d = ${fmtA(r.d)}\ ${u('m')}$` },
       ],
@@ -73,7 +76,9 @@ export default defineQuestion({
       response: { kind: 'numeric', answer: 'R', symbol: 'R', unit: 'm', positive: true },
       solution: ({ r }) => [
         { math: tex`R = 1.20 \times 10^{-15} \times ${r.A}^{1/3} = ${fmtA(r.R)}\ ${u('m')}` },
-        { text: 'The alpha particle stays well outside the nucleus, so only the electric force acts: Rutherford’s analysis applies.' },
+        r.d > r.R + R_ALPHA
+          ? { text: `The calculated distance, which treats both nuclei as point charges, is more than the radius of the nucleus plus the radius of the alpha particle itself (about ${(R_ALPHA * 1e15).toFixed(1)} fm). The surfaces stay apart, so only the electric force acts and Rutherford’s analysis applies.` }
+          : { text: `The calculated distance treats both nuclei as point charges. It is only ${((r.d - r.R) * 1e15).toFixed(2)} fm more than the radius of the nucleus, less than the radius of the alpha particle itself (about ${(R_ALPHA * 1e15).toFixed(1)} fm): the two nuclei would touch, so the strong force could act and the point-charge Coulomb prediction is not reliable. (For gold at 5.0 MeV, by contrast, the alpha particle stops about 45 fm from the centre, far outside the nucleus.)` },
       ],
       markscheme: ({ r }) => [{ mark: tex`$R = ${fmtA(r.R)}\ ${u('m')}$` }],
     },

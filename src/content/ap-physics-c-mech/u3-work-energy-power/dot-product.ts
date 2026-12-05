@@ -14,7 +14,7 @@ const dirD = (x: number, y: number) => (Math.atan2(y, x) * 180) / Math.PI;
 
 export default defineQuestion({
   id: 'apcm-u3-dot-product',
-  version: 1,
+  version: 2,
   title: 'Work as a dot product: which part of a force does work',
   courses: ['ap-physics-c-mech'],
   topic: 'apcm.3',
@@ -42,14 +42,17 @@ export default defineQuestion({
     const W = p.Fx * p.dx + p.Fy * p.dy;
     const Fmag = Math.hypot(p.Fx, p.Fy);
     const dmag = Math.hypot(p.dx, p.dy);
-    // Students keep 3 s.f. of the magnitudes: the angle is sensitive to them.
-    const cos = W / (c.carry(Fmag, undefined, 3) * c.carry(dmag, undefined, 3));
+    // Follow-through from the student's own W in (a); students keep 3 s.f. of the
+    // magnitudes, since the angle is sensitive to them.
+    const Wc = c.carry(W, 'W');
+    const cos = Wc / (c.carry(Fmag, undefined, 3) * c.carry(dmag, undefined, 3));
+    c.assume(Math.abs(cos) <= 1); // no angle for a work larger than Fd
     const theta = acosD(cos);
     // Or from the direction of each vector.
     let diff = Math.abs(dirD(p.Fx, p.Fy) - dirD(p.dx, p.dy));
     if (diff > 180) diff = 360 - diff;
     const theta__directions = diff;
-    const Fpar = W / c.carry(dmag, undefined, 3);
+    const Fpar = Wc / c.carry(dmag, undefined, 3);
     return { W, Fmag, dmag, cos, theta, theta__directions, Fpar };
   },
 
@@ -103,7 +106,7 @@ export default defineQuestion({
           math: tex`F_{\parallel} = \frac{W}{d} = \frac{${fmtW(r.W)}}{${fmtW(r.dmag)}} = ${fmtA(r.Fpar)}\ ${u('N')}`,
         },
       ],
-      markscheme: ({ r }) => [{ mark: tex`$F_{\parallel} = ${fmtA(r.Fpar)}\ ${u('N')}$` }, { note: 'The sign shows whether the component is along or against the displacement.' }],
+      markscheme: ({ r }) => [{ mark: tex`$F_{\parallel} = ${fmtA(r.Fpar)}\ ${u('N')}$` }, { note: 'Allow credit for an answer consistent with (a). The sign shows whether the component is along or against the displacement.' }],
     },
     {
       label: '(d)',

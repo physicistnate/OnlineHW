@@ -116,10 +116,10 @@ export default defineQuestion({
       response: {
         kind: 'mcq',
         options: ({ r }) => [
-          { text: `If the source had no activity at all, about ${fmtA(100 * r.pBg)}% of one-minute counts would still be this high, from background radiation alone.`, correct: true },
-          { text: `There is a probability of about ${fmtA(r.pBg)} that every nucleus in the source has decayed.` },
-          { text: `About ${fmtA(100 * r.pBg)}% of the radioactive nuclei in the source have not yet decayed.` },
-          { text: `The background count rate has fallen by about ${fmtA(100 * r.pBg)}% since the start.` },
+          { text: `If the source had no activity at all, about $${fmtA(100 * r.pBg)}$% of one-minute counts would still be this high, from background radiation alone.`, correct: true },
+          { text: `There is a probability of about $${fmtA(r.pBg)}$ that every nucleus in the source has decayed.` },
+          { text: `About $${fmtA(100 * r.pBg)}$% of the radioactive nuclei in the source have not yet decayed.` },
+          { text: `The background count rate has fallen by about $${fmtA(100 * r.pBg)}$% since the start.` },
         ],
       },
       solution: () => [

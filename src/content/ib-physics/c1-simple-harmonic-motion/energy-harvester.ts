@@ -106,9 +106,9 @@ export default defineQuestion({
       label: '(d)',
       marks: 3,
       prompt: ({ d }) => `On the axes, draw the graph of the kinetic energy $E_\\mathrm{k}$ of the mass against its displacement $x$. Plot $E_\\mathrm{k}$ at $x = -${d.x0}$, $-${Number(d.x0) / 2}$, $0$, $${Number(d.x0) / 2}$ and $${d.x0}$ cm.`,
-      response: { kind: 'graph', axes: () => axes(), expected: ({ p }) => points(p), markBy: 'points' },
+      response: { kind: 'graph', axes: () => axes(), expected: ({ p }) => points(p), markBy: 'points', join: 'none' },
       solution: ({ p, d }) => [
-        { text: `The kinetic energy is $E_\\mathrm{k} = E_\\mathrm{T} - E_\\mathrm{p} = \\tfrac{1}{2}m\\omega^2(x_0^2 - x^2)$: zero at $x = \\pm${d.x0}$ cm, the full ${d.ET} mJ at $x = 0$, and $\\tfrac{3}{4}$ of it, ${0.75 * p.ET} mJ, at half the amplitude. The curve is the potential-energy curve turned upside down.`, graph: { ...axes(), series: [{ points: figure(p).series![0].points.map(([x, y]) => [x, Number((p.ET - y).toFixed(4))] as [number, number]) }, { points: points(p), showPoints: true, dashed: true }] } },
+        { text: `The kinetic energy is $E_\\mathrm{k} = E_\\mathrm{T} - E_\\mathrm{p} = \\tfrac{1}{2}m\\omega^2(x_0^2 - x^2)$: zero at $x = \\pm${d.x0}$ cm, the full ${d.ET} mJ at $x = 0$, and $\\tfrac{3}{4}$ of it, ${0.75 * p.ET} mJ, at half the amplitude. The curve is the potential-energy curve turned upside down.`, graph: { ...axes(), series: [{ points: figure(p).series![0].points.map(([x, y]) => [x, Number((p.ET - y).toFixed(4))] as [number, number]) }, { points: points(p), markersOnly: true }] } },
       ],
       markscheme: ({ p, d }) => [
         { mark: `$E_\\mathrm{k} = 0$ at $x = \\pm${d.x0}$ cm` },

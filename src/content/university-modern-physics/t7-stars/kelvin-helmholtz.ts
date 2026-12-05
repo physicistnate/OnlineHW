@@ -9,7 +9,7 @@ const luminosityOf = (M: number) => roundSig(M ** 3.5, 2);
 
 export default defineQuestion({
   id: 'ump-t7-kelvin-helmholtz',
-  version: 2,
+  version: 3,
   title: 'What powers a star? Gravity versus fusion',
   courses: ['university-modern-physics'],
   topic: 'ump.7',
@@ -29,7 +29,7 @@ export default defineQuestion({
     const R = radiusOf(p.M) * UMP.Rsun;
     const L = luminosityOf(p.M) * UMP.Lsun;
     const U = (-0.6 * UMP.G * M ** 2) / R; // J
-    const tKH = -c.carry(U, 'U') / L / UMP.year; // years
+    const tKH = Math.abs(c.carry(U, 'U')) / L / UMP.year; // years: |U|/L, whatever sign (a) was given
     const tNuc = (0.1 * 0.007 * M * UMP.c ** 2) / L / UMP.year; // years
     const ratio = tNuc / c.carry(tKH, 'tKH');
     return { M, R, L, U, tKH, tNuc, ratio };
@@ -53,7 +53,7 @@ export default defineQuestion({
         { math: tex`M = ${d.M} \times 1.989 \times 10^{30} = ${fmtW(Number(d.M) * 1.989e30)}\ ${u('kg')} \quad\text{and}\quad R = ${radiusOf(p.M)} \times 6.957 \times 10^{8} = ${fmtW(radiusOf(p.M) * 6.957e8)}\ ${u('m')}` },
         { math: tex`U = -\frac{3 \times 6.674 \times 10^{-11} \times (${fmtW(Number(d.M) * 1.989e30)})^2}{5 \times ${fmtW(radiusOf(p.M) * 6.957e8)}} = ${fmtA(r.U)}\ ${u('J')}` },
       ],
-      markscheme: ({ r }) => [{ mark: 'Substitutes $M$ and $R$ in kilograms and metres' }, { mark: tex`$U = ${fmtA(r.U)}\ ${u('J')}$` }],
+      markscheme: ({ r }) => [{ mark: 'Substitutes $M$ and $R$ in kilograms and meters' }, { mark: tex`$U = ${fmtA(r.U)}\ ${u('J')}$` }],
     },
     {
       label: '(b)',

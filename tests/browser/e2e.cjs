@@ -79,9 +79,12 @@ function expect(cond, msg) {
   expect(stemAlex !== stemSam, 'different students get different numbers');
   expect(stemAlex === stemAlex2, 'same student gets the same numbers again');
 
-  log('Preview: MCQ (base, correct is C)');
-  await go('#/q/ibp-a1-free-fall-mcq');
-  await page.locator('label.mcq-row').nth(2).click();
+  // Base papers mix the option order (review 11), so the key is read from the markscheme.
+  log('Preview: MCQ (base paper, answer letter from the markscheme)');
+  await go('#/q/ibp-a1-free-fall-mcq?ms=1');
+  const keyLetter = (await page.locator('.markscheme').first().innerText()).match(/Answer: ([A-D])/)?.[1] ?? '';
+  expect('ABCD'.includes(keyLetter) && keyLetter !== '', `the markscheme names the answer letter (${keyLetter})`);
+  await page.locator('label.mcq-row').nth('ABCD'.indexOf(keyLetter)).click();
   await page.getByRole('button', { name: 'Check' }).click();
   expect((await page.locator('.feedback').innerText()).includes('Correct'), 'MCQ correct option marked correct');
 

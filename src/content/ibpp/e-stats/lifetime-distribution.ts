@@ -29,7 +29,7 @@ const times = (p: P) => {
 
 export default defineQuestion({
   id: 'ibpp-e4-lifetime-distribution',
-  version: 1,
+  version: 2,
   title: 'How long does a nucleus live? The exponential distribution',
   courses: ['ibpp-physics-math'],
   level: 'HL',
@@ -73,7 +73,7 @@ export default defineQuestion({
       label: '(a)',
       marks: 1,
       prompt: ({ p }) => `Calculate the decay constant $\\lambda$, in ${nuclide(p).per}.`,
-      response: { kind: 'numeric', answer: 'lam', symbol: '\\lambda', positive: true },
+      response: { kind: 'numeric', answer: 'lam', symbol: '\\lambda', unit: ({ p }) => `${nuclide(p).unit}-1`, positive: true },
       solution: ({ p, r }) => [{ math: tex`\lambda = \frac{\ln 2}{T_{1/2}} = \frac{\ln 2}{${nuclide(p).shown}} = ${fmtA(r.lam)}\ ${u(`${nuclide(p).unit}-1`)}` }],
       markscheme: ({ p, r }) => [{ mark: tex`$\lambda = ${fmtA(r.lam)}\ ${u(`${nuclide(p).unit}-1`)}$` }],
     },
@@ -113,7 +113,7 @@ export default defineQuestion({
       label: '(d)',
       marks: 2,
       prompt: ({ p }) => `Find the mean lifetime $E(T)$ of the nuclei, in ${nuclide(p).words}.`,
-      response: { kind: 'numeric', answer: 'mean', symbol: 'E(T)', positive: true },
+      response: { kind: 'numeric', answer: 'mean', symbol: 'E(T)', unit: ({ p }) => nuclide(p).unit, positive: true },
       solution: ({ p, r }) => [
         { text: 'Integrate by parts, with $u = t$ and $\\dfrac{dv}{dt} = \\lambda e^{-\\lambda t}$:', math: tex`E(T) = \int_0^{\infty} t\,\lambda e^{-\lambda t}\,dt = \left[-te^{-\lambda t}\right]_0^{\infty} + \int_0^{\infty} e^{-\lambda t}\,dt = 0 + \frac{1}{\lambda}` },
         { math: tex`E(T) = \frac{1}{${fmtW(r.lam)}} = ${fmtA(r.mean)}\ ${u(nuclide(p).unit)}` },

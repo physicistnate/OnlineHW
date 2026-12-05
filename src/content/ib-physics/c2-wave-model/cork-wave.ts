@@ -88,13 +88,13 @@ export default defineQuestion({
       marks: 3,
       prompt: () =>
         'On the axes, draw the shape of the water surface at $t = 0$, from the cork at $x = 0$ to one wavelength away. Plot the displacement $y$ every quarter of a wavelength. (Hint: the wave moves in the positive $x$ direction, so the water a distance $x$ from the cork is now doing what the cork did a time $x/v$ ago.)',
-      response: { kind: 'graph', axes: ({ p }) => axes(p), expected: ({ p }) => points(p), markBy: 'points' },
+      response: { kind: 'graph', axes: ({ p }) => axes(p), expected: ({ p }) => points(p), markBy: 'points', join: 'none' },
       solution: ({ p, d, r }) => {
         const pts = points(p);
         return [
           { text: `At $t = 0$ the cork is ${STARTS[p.start].words}, so $y = ${pts[0][1]}$ cm at $x = 0$.` },
           { text: `The water a quarter of a wavelength away ($x = ${pts[1][0]}$ cm) is a quarter of a period behind the cork: it is doing now what the cork did at $t = -T/4$, which is what the cork does again at $t = 3T/4$ (read from the graph: $y = ${pts[1][1]}$ cm). In the same way, the water at $x = \\lambda/2$ is where the cork is at $t = T/2$, and at $x = 3\\lambda/4$ where the cork is at $t = T/4$.` },
-          { text: `So the surface reads $${pts.map(([, yy]) => yy).join(',\\ ')}$ cm at $x = ${pts.map(([xx]) => xx).join(',\\ ')}$ cm: a sine curve of amplitude ${d.A} cm and wavelength ${fmtA(r.lam)} cm.`, graph: { ...axes(p), series: [{ points: Array.from({ length: 81 }, (_, i) => [clean((p.lam * i) / 80), clean(surface(p, (p.lam * i) / 80))] as [number, number]) }, { points: pts, showPoints: true, dashed: true }] } },
+          { text: `So the surface reads $${pts.map(([, yy]) => yy).join(',\\ ')}$ cm at $x = ${pts.map(([xx]) => xx).join(',\\ ')}$ cm: a sine curve of amplitude ${d.A} cm and wavelength ${fmtA(r.lam)} cm.`, graph: { ...axes(p), series: [{ points: Array.from({ length: 81 }, (_, i) => [clean((p.lam * i) / 80), clean(surface(p, (p.lam * i) / 80))] as [number, number]) }, { points: pts, markersOnly: true }] } },
         ];
       },
       markscheme: ({ p }) => {

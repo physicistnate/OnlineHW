@@ -54,7 +54,7 @@ export default defineQuestion({
       response: { kind: 'numeric', answer: 'dl', symbol: '\\Delta\\lambda', unit: 'pm', positive: true },
       solution: ({ d, r }) => [
         {
-          math: tex`\Delta\lambda = \frac{h}{m_ec}(1 - \cos\theta) = \frac{6.63 \times 10^{-34}}{9.11 \times 10^{-31} \times 3.00 \times 10^{8}}(1 - \cos ${d.theta}^{\circ}) = ${fmtA(r.dl)}\ ${u('pm')}`,
+          math: tex`\Delta\lambda = \frac{h}{m_ec}(1 - \cos\theta) = \frac{6.63 \times 10^{-34}}{9.11 \times 10^{-31} \times 3.00 \times 10^{8}}(1 - \cos ${d.theta}^{\circ}) = ${fmtW(r.dl * 1e-12)}\ ${u('m')} = ${fmtA(r.dl)}\ ${u('pm')}`,
         },
       ],
       markscheme: ({ r }) => [{ mark: 'Use of the Compton equation' }, { mark: tex`$\Delta\lambda = ${fmtA(r.dl)}\ ${u('pm')}$` }],

@@ -94,7 +94,7 @@ export default defineQuestion({
         { math: tex`\tau = \frac{1}{\lambda} = \frac{1}{${fmtW(r.lam)}}\ ${u('s')} = ${fmtA(r.tau)}\ ${u('min')}` },
         { text: 'The mean life is $T_{1/2}/\\ln 2$, about 1.44 half-lives: a few nuclei survive for a very long time.' },
       ],
-      markscheme: ({ r }) => [{ mark: 'Integration by parts giving $\\tau = 1/\\lambda$' }, { mark: tex`$\tau = ${fmtA(r.tau)}\ ${u('min')}$` }],
+      markscheme: ({ r }) => [{ mark: 'Integration by parts giving $\\tau = 1/\\lambda$' }, { mark: tex`$\tau = ${fmtA(r.tau)}\ ${u('min')}$` }, { note: 'Allow follow-through from (a).' }],
     },
   ],
 });

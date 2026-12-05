@@ -65,7 +65,7 @@ export default defineQuestion({
           text: 'From the quantization condition, $v = \\dfrac{n\\hbar}{m_e r}$.',
           math: tex`v = \frac{${p.ni} \times 1.055 \times 10^{-34}}{9.109 \times 10^{-31} \times ${fmtW(r.r)} \times 10^{-9}} = ${fmtA(r.v)}\ ${u('m/s')}`,
         },
-        { text: `That is ${fmtA(r.v / UMP.c)} of the speed of light, so ignoring relativity is reasonable.` },
+        { text: `That is $${fmtA(r.v / UMP.c)}$ of the speed of light, so ignoring relativity is reasonable.` },
       ],
       markscheme: ({ r }) => [{ mark: '$mvr = n\\hbar$ rearranged for $v$' }, { mark: tex`$v = ${fmtA(r.v)}\ ${u('m/s')}$` }, { note: 'Allow follow-through from (a).' }],
     },

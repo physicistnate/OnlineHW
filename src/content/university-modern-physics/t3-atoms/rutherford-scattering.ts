@@ -75,15 +75,17 @@ export default defineQuestion({
       marks: 3,
       prompt: () => 'In fact the nucleus recoils. For the same head-on collision, find the distance of closest approach when the nucleus is free to move (it starts at rest).',
       response: { kind: 'numeric', answer: 'rmin', symbol: 'r_{\\min}', unit: 'fm', positive: true },
-      solution: ({ p, r }) => {
+      solution: ({ d, p, r }) => {
         const x = TARGETS[p.tgt as string];
         return [
           {
             text: 'At closest approach the two particles move with the same velocity, so momentum conservation leaves only part of the kinetic energy available: the kinetic energy in the center-of-mass frame.',
-            math: tex`K_{\text{cm}} = K\,\frac{M}{M + m} = ${p.K} \times \frac{${x.A}}{${x.A} + ${M_ALPHA.toFixed(2)}} = ${fmtW(r.Kcm)}\ ${u('MeV')}`,
+            math: tex`K_{\text{cm}} = K\,\frac{M}{M + m} = ${d.K} \times \frac{${x.A}}{${x.A} + ${M_ALPHA.toFixed(2)}} = ${fmtW(r.Kcm)}\ ${u('MeV')}`,
           },
           { math: tex`r_{\min} = \frac{2Z\,ke^2}{K_{\text{cm}}} = \frac{2 \times ${x.Z} \times 1.440}{${fmtW(r.Kcm)}} = ${fmtA(r.rmin)}\ ${u('fm')}` },
-          { text: 'The correction matters most for light targets: the alpha particle gets closer to a heavy nucleus.' },
+          {
+            text: `The recoil makes the distance larger by the factor $(M + m)/M$, ${(((x.A + M_ALPHA) / x.A - 1) * 100).toFixed(1)}% here. For a given charge the correction is largest for a light nucleus. Across real elements the charge changes too: at 5.0 MeV the alpha particle gets to about 46 fm from a gold nucleus but to about 8.6 fm from an aluminum nucleus, because aluminum’s charge is so much smaller.`,
+          },
         ];
       },
       markscheme: ({ r }) => [{ mark: 'Common velocity at closest approach (momentum conservation)' }, { mark: tex`$K_{\text{cm}} = KM/(M + m) = ${fmtA(r.Kcm)}\ ${u('MeV')}$` }, { mark: tex`$r_{\min} = ${fmtA(r.rmin)}\ ${u('fm')}$` }],
@@ -95,13 +97,13 @@ export default defineQuestion({
         `Another alpha particle with the same kinetic energy has impact parameter $b = ${d.b}\\ \\mathrm{fm}$. For a fixed nucleus, the scattering angle $\\theta$ satisfies $\\cot\\dfrac{\\theta}{2} = \\dfrac{2b}{d_0}$. Find $\\theta$.`,
       response: { kind: 'numeric', answer: 'theta', symbol: '\\theta', unit: 'deg', positive: true },
       solution: ({ d, r }) => [{ math: tex`\theta = 2\arctan\left(\frac{d_0}{2b}\right) = 2\arctan\left(\frac{${fmtW(r.d0)}}{2 \times ${d.b}}\right) = ${fmtA(r.theta)}^{\circ}` }],
-      markscheme: ({ r }) => [{ mark: tex`$\theta = ${fmtA(r.theta)}^{\circ}$` }, { note: 'Allow follow-through from (a).' }],
+      markscheme: ({ r }) => [{ mark: '$\\theta = 2\\arctan(d_0/2b)$, with $d_0$ from (a)' }, { mark: tex`$\theta = ${fmtA(r.theta)}^{\circ}$` }, { note: 'Allow follow-through from (a).' }],
     },
     {
       label: '(d)',
       marks: 1,
       prompt: () =>
-        'The foil is replaced by a foil with the same number of nuclei per unit area but half the atomic number. By what factor does the number of alpha particles scattered into a given small angular range around a given angle change?',
+        'In a different experiment, a tin foil ($Z = 50$) is replaced by a manganese foil ($Z = 25$) with the same number of nuclei per unit area, and alpha particles of the same energy are used. Treating the nuclei as fixed, by what factor does the number of alpha particles scattered into a given small angular range around a given angle change?',
       response: {
         kind: 'mcq',
         options: () => [
@@ -113,7 +115,7 @@ export default defineQuestion({
       },
       solution: () => [
         {
-          text: 'The Rutherford cross-section is proportional to $(kq_1q_2/4K)^2$, so to $Z^2$: halving $Z$ quarters the scattering into any given angle. Geiger and Marsden confirmed this $Z^2$ dependence, which helped to show that $Z$ is the charge of the nucleus.',
+          text: 'For a fixed nucleus the Rutherford cross-section is proportional to $(kq_1q_2/4K)^2$, so to $Z^2$: halving $Z$, from 50 to 25, quarters the scattering into any given angle. (Recoil, which differs for the two nuclei, changes this only slightly.) Geiger and Marsden confirmed this $Z^2$ dependence, which helped to show that $Z$ is the charge of the nucleus.',
         },
       ],
       markscheme: () => [{ note: 'Cross-section ∝ Z².' }],

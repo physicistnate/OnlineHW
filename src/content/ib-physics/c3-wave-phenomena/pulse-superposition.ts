@@ -71,7 +71,8 @@ export default defineQuestion({
     {
       label: '(b)',
       marks: 3,
-      prompt: ({ p, d }) => `On the axes, draw the shape of the rope at $t = ${d.t}$ s. Plot the displacement at $x = ${xs(p).join('$, $')}$ m.`,
+      prompt: ({ p, d }) =>
+        `On the axes, draw the shape of the rope at $t = ${d.t}$ s. Plot the displacement of the rope at $x = ${xs(p).join('$, $')}$ m and join the points with straight lines. Outside this range the rope is undisturbed.`,
       response: { kind: 'graph', axes: () => axes(), expected: ({ p }) => points(p), markBy: 'points' },
       solution: ({ p, d }) => {
         const xa = peakA(p.t);
@@ -80,17 +81,26 @@ export default defineQuestion({
         return [
           { text: `In ${d.t} s each pulse moves ${d.t} m, so the peak of A is at $x = ${xa}$ m and the peak of B at $x = ${xb}$ m. Where the pulses overlap, the displacement of the rope is the sum of the displacements of the two pulses (the principle of superposition).` },
           {
-            text: `Adding the two pulses point by point: ${pts.map(([x, y]) => `$y(${x}) = ${fmtA(pulseA(p, x, p.t))} + (${fmtA(pulseB(p, x, p.t))}) = ${y}$ cm`).join('; ')}. The rope is straight between these points.`,
-            graph: { ...axes(), series: [{ points: [[0, 0], ...pts, [14, 0]] as [number, number][] }, { points: pts, showPoints: true, dashed: true }] },
+            text: `Adding the two pulses point by point: ${pts.map(([x, y]) => `$y(${x}) = ${fmtA(pulseA(p, x, p.t))} + (${fmtA(pulseB(p, x, p.t))}) = ${y}$ cm`).join('; ')}. The rope is straight between these points (the dashed lines show the two pulses separately, as working).`,
+            graph: {
+              ...axes(),
+              series: [
+                { points: [[0, 0], ...pts, [14, 0]] as [number, number][] },
+                { points: [[peakA(p.t) - 2, 0], [peakA(p.t), p.hA], [peakA(p.t) + 2, 0]], dashed: true },
+                { points: [[peakB(p.t) - 1, 0], [peakB(p.t), p.hB], [peakB(p.t) + 1, 0]], dashed: true },
+                { points: pts, markersOnly: true },
+              ],
+            },
           },
         ];
       },
       markscheme: ({ p }) => {
         const pts = points(p);
         return [
-          { mark: `Peaks at $x = ${peakA(p.t)}$ m (A) and $x = ${peakB(p.t)}$ m (B)` },
-          { mark: `Displacements added where the pulses overlap: ${pts.map(([x, y]) => `${y} cm at ${x} m`).join(', ')}` },
-          { mark: 'Zero outside the pulses; straight lines between the plotted points' },
+          { mark: 'Displacements of the two pulses added where they overlap: the resultant is drawn, not the separate pulses' },
+          { mark: `Resultant displacements ${pts.map(([x, y]) => `${y} cm at ${x} m`).join(', ')}` },
+          { mark: `Straight lines between neighbouring points, with $y = 0$ at $x = ${pts[0][0]}$ m and $x = ${pts[pts.length - 1][0]}$ m` },
+          { note: `The separate pulses (peaks at $x = ${peakA(p.t)}$ m and $x = ${peakB(p.t)}$ m) may be shown as working, but earn no marks on their own.` },
           { note: 'Online: one mark for every point of the five in the right place, scaled to 3 marks.' },
         ];
       },

@@ -8,7 +8,7 @@ const Q_PP = 26.7;
 
 export default defineQuestion({
   id: 'ibp-e5-star-fusion',
-  version: 1,
+  version: 2,
   title: 'The fusion that powers a star',
   courses: ['ib-physics-sl'],
   topic: 'ibp.E.5',
@@ -60,13 +60,13 @@ export default defineQuestion({
     {
       label: '(c)',
       marks: 1,
-      prompt: () => 'The mass of a proton is $1.673 \\times 10^{-27}$ kg. Calculate the mass of hydrogen that is fused into helium each second.',
-      response: { kind: 'numeric', answer: 'H', symbol: 'm', unit: 'kg', positive: true },
+      prompt: () => 'The mass of a proton is $1.673 \\times 10^{-27}$ kg. Calculate the rate at which hydrogen is fused into helium, in kilograms per second.',
+      response: { kind: 'numeric', answer: 'H', symbol: '\\Delta m_{\\mathrm{H}}/\\Delta t', unit: 'kg s-1', positive: true },
       solution: ({ r }) => [
-        { math: tex`m = 4 \times ${fmtW(r.rate)} \times 1.673 \times 10^{-27} = ${fmtA(r.H)}\ ${u('kg')}` },
+        { text: 'Each helium nucleus formed uses four protons:', math: tex`\frac{\Delta m_{\mathrm{H}}}{\Delta t} = 4 \times ${fmtW(r.rate)}\ ${u('s-1')} \times 1.673 \times 10^{-27}\ ${u('kg')} = ${fmtA(r.H)}\ ${u('kg s-1')}` },
         { text: 'Hundreds of millions of tonnes of hydrogen fuse every second, yet less than 1% of this mass is converted to radiated energy, the mass found in (a).' },
       ],
-      markscheme: ({ r }) => [{ mark: tex`$${fmtA(r.H)}\ ${u('kg')}$` }, { note: 'Allow ECF from (b).' }],
+      markscheme: ({ r }) => [{ mark: tex`$${fmtA(r.H)}\ ${u('kg s-1')}$` }, { note: 'Allow ECF from (b).' }],
     },
     {
       label: '(d)',

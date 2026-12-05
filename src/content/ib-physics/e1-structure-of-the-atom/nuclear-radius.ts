@@ -78,6 +78,7 @@ export default defineQuestion({
         { mark: 'Mass $\\approx A \\times 1.66 \\times 10^{-27}$ kg' },
         { mark: 'Volume $\\tfrac{4}{3}\\pi R^3$' },
         { mark: tex`$\rho \approx ${fmtA(r.rho)}\ ${u('kg m-3')}$` },
+        { note: 'Allow ECF from (a).' },
       ],
     },
     {

@@ -15,7 +15,7 @@ import { Tex } from '../components/Tex';
 import { instantiate } from '../engine/instance';
 import { unitTex } from '../engine/units';
 import type { AnyTemplate, PartInstance, QuestionInstance } from '../engine/types';
-import { getAssignment } from '../store/assignments';
+import { baseMcqOrderOf, getAssignment } from '../store/assignments';
 import { assignmentTemplates, studentInstance } from '../store/studentData';
 import { marksLabel } from './BankPage';
 
@@ -43,7 +43,8 @@ export function PrintPage({ query }: { query: URLSearchParams }) {
           .filter(Boolean)
           .map((id) => getQuestion(id))
           .filter((t): t is AnyTemplate => t !== undefined);
-    return templates.map((t) => ({ template: t, instance: student ? studentInstance(t, student, assignmentKey, false) : instantiate(t, null) }));
+    const order = baseMcqOrderOf(assignment);
+    return templates.map((t) => ({ template: t, instance: student ? studentInstance(t, student, assignmentKey, false) : instantiate(t, null, order) }));
   }, [assignment?.id, ids, student, assignmentKey]);
 
   const extMarks = (inst: QuestionInstance) => (withExtensions ? inst.extensions.reduce((s, x) => s + x.marks, 0) : 0);

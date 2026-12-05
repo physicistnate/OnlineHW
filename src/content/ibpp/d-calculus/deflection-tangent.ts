@@ -48,7 +48,7 @@ export default defineQuestion({
   },
 
   stem: ({ d }) =>
-    `Electrons moving at $${d.v} \\times 10^{7}\\ \\mathrm{m\\,s^{-1}}$ enter the space between two parallel plates, midway between them and moving parallel to them. The plates are ${Q(d.L, 'cm')} long and ${Q(d.d, 'cm')} apart, with a potential difference of ${Q(d.V, 'V')} between them. Take $x$ as the distance travelled along the plates and $y$ as the deflection towards the positive plate. Between the plates the electrons follow the parabola $$y = kx^2, \\qquad k = \\frac{eE}{2m_ev^2}$$ where $E$ is the field between the plates, $e = 1.60 \\times 10^{-19}$ C and $m_e = 9.11 \\times 10^{-31}$ kg.`,
+    `Electrons moving at $${d.v} \\times 10^{7}\\ \\mathrm{m\\,s^{-1}}$ enter the space between two parallel plates, midway between them and moving parallel to them. The plates have length $L = ${d.L}\\ \\mathrm{cm}$ and are ${Q(d.d, 'cm')} apart, with a potential difference of ${Q(d.V, 'V')} between them. Take $x$ as the distance travelled along the plates and $y$ as the deflection towards the positive plate. Between the plates the electrons follow the parabola $$y = kx^2, \\qquad k = \\frac{eE}{2m_ev^2}$$ where $E$ is the field between the plates, $e = 1.60 \\times 10^{-19}$ C and $m_e = 9.11 \\times 10^{-31}$ kg.`,
 
   parts: [
     {

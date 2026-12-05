@@ -2,6 +2,8 @@
  * Archived revision 1 of ibp-e5-hr-diagram as build 59f80b0 published it (review 6). That build
  * changed this question without raising its version, so work saved then is stored under
  * version 1 too; build 'r6' tells the two apart (see store/migrate.ts). Do not edit.
+ * (Review 11 changed only how the radii in the (d) solution are typeset: inside $…$, so
+ * 8.41 × 10⁻³ no longer prints as raw LaTeX. Its numbers and answers are as published.)
  */
 import { defineQuestion } from '../../engine/define';
 import { fmtA } from '../../engine/numbers';
@@ -161,7 +163,7 @@ export default defineQuestion({
       solution: ({ p }) => {
         const stars = SETS[p.set as string];
         const roles = ORDERS[p.order as string];
-        const list = roles.map((role, i) => `${LETTERS[i]} ${fmtA(radius(stars[role]))}`).join(', ');
+        const list = roles.map((role, i) => `${LETTERS[i]} $${fmtA(radius(stars[role]))}$`).join(', ');
         const largest = roles.reduce((a, b) => (radius(stars[b]) > radius(stars[a]) ? b : a));
         return [
           {

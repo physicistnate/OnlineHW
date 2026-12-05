@@ -108,7 +108,7 @@ export default defineQuestion({
         { math: String.raw`\frac{d}{dx}\Big((1 + x)e^{-x}\Big) = e^{-x} - (1 + x)e^{-x} = -xe^{-x} < 0 \text{ for } x > 0` },
         { text: 'The function starts at 1 when $x = 0$ and decreases from then on, so the plasma always weakens the field, more and more with distance.' },
       ],
-      markscheme: () => [{ note: 'Decreasing from 1: derivative −xe^{−x} < 0.' }],
+      markscheme: () => [{ note: 'Decreasing from 1: derivative $-xe^{-x} < 0$.' }],
     },
     {
       label: '(e)',

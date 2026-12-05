@@ -17,7 +17,7 @@ const DISCS: Record<string, { name: string; angle: number }> = {
 
 export default defineQuestion({
   id: 'ibp-c3-grating-disc',
-  version: 1,
+  version: 2,
   title: 'Diffraction gratings: a spectrometer and the tracks on a disc',
   courses: ['ib-physics-hl'],
   level: 'HL',
@@ -38,6 +38,7 @@ export default defineQuestion({
     const lam = LASERS[p.laser].nm / 1000; // μm
     const d = 1000 / p.N; // μm
     const dc = c.carry(d, 'd', 3);
+    c.assume(2 * lam <= dc); // a second order exists only if 2λ ≤ d
     const th2 = Math.asin((2 * lam) / dc) / DEG;
     const ratio = dc / lam;
     const nmax = Math.floor(ratio);
@@ -69,7 +70,7 @@ export default defineQuestion({
       label: '(c)',
       marks: 2,
       prompt: () => 'Determine the highest order of maximum that can be observed.',
-      response: { kind: 'numeric', answer: 'nmax', symbol: 'n', unit: '', positive: true },
+      response: { kind: 'numeric', answer: 'nmax', symbol: 'n', unit: '', positive: true, integer: true },
       solution: ({ p, r }) => [
         { text: 'The angle cannot exceed 90°, so $\\sin\\theta \\le 1$ and $n \\le d/\\lambda$:', math: tex`\frac{d}{\lambda} = \frac{${fmtW(r.d)}}{${LASERS[p.laser].nm / 1000}} = ${fmtW(r.ratio)}` },
         { text: `$n$ must be a whole number, so the highest order is $n = ${r.nmax}$.` },
@@ -79,9 +80,15 @@ export default defineQuestion({
     {
       label: '(d)',
       marks: 2,
-      prompt: ({ p }) => `The closely spaced tracks on ${DISCS[p.disc].name} also act as a grating. When light from a laser pointer of wavelength ${Q(650, 'nm')} reflects from the disc, the first-order maximum is at ${Q(DISCS[p.disc].angle, 'deg')} to the straight-through (reflected) direction. Calculate the spacing of the tracks, in μm.`,
+      prompt: ({ p }) =>
+        `The closely spaced tracks on ${DISCS[p.disc].name} also act as a grating. Light from a laser pointer of wavelength ${Q(650, 'nm')} is shone along the normal to the surface of the disc. The first-order maximum of the light diffracted back from the tracks is at ${Q(DISCS[p.disc].angle, 'deg')} to the normal. Calculate the spacing of the tracks, in μm.`,
       response: { kind: 'numeric', answer: 'track', symbol: 'd', unit: 'μm', positive: true },
-      solution: ({ p, r }) => [{ math: tex`d = \frac{n\lambda}{\sin\theta} = \frac{1 \times 0.650}{\sin ${DISCS[p.disc].angle}^{\circ}} = ${fmtA(r.track)}\ ${u('μm')}` }],
+      solution: ({ p, r }) => [
+        {
+          text: 'With the light arriving along the normal, the grating equation is the same as for normal incidence on a transmission grating, with $\\theta$ measured from the normal:',
+          math: tex`d = \frac{n\lambda}{\sin\theta} = \frac{1 \times 0.650}{\sin ${DISCS[p.disc].angle}^{\circ}} = ${fmtA(r.track)}\ ${u('μm')}`,
+        },
+      ],
       markscheme: ({ r }) => [{ mark: '$d = \\lambda/\\sin\\theta$' }, { mark: tex`$d = ${fmtA(r.track)}\ ${u('μm')}$` }],
     },
     {

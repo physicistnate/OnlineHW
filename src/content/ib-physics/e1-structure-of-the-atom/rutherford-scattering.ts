@@ -25,7 +25,7 @@ const nuc = (A: number, Z: number, sym: string) => `{}^{${A}}_{${Z}}\\mathrm{${s
 
 export default defineQuestion({
   id: 'ibp-e1-rutherford-scattering',
-  version: 1,
+  version: 2,
   title: 'The Geiger–Marsden experiment and nuclear notation',
   courses: ['ib-physics-sl'],
   topic: 'ibp.E.1',
@@ -95,7 +95,7 @@ export default defineQuestion({
         const x = NUCLIDES[p.n as string];
         return `State the number of neutrons in a nucleus of $${nuc(x.A, x.Z, x.sym)}$.`;
       },
-      response: { kind: 'numeric', answer: 'N', symbol: 'N', positive: true },
+      response: { kind: 'numeric', answer: 'N', symbol: 'N', positive: true, integer: true },
       solution: ({ p, r }) => {
         const x = NUCLIDES[p.n as string];
         return [
@@ -125,11 +125,14 @@ export default defineQuestion({
           ];
         },
       },
-      solution: () => [
-        {
-          text: 'Isotopes of an element have the same proton number (so they are the same element) but different numbers of neutrons, so a different nucleon number. Only the first option has the same proton number.',
-        },
-      ],
+      solution: ({ p }) => {
+        const x = NUCLIDES[p.n as string];
+        return [
+          {
+            text: `Isotopes of an element have the same proton number (so they are the same element) but different numbers of neutrons, so a different nucleon number. Only $${nuc(x.A + 2, x.Z, x.sym)}$ has the same proton number, ${x.Z}.`,
+          },
+        ];
+      },
       markscheme: () => [{ note: 'Same Z, different A.' }],
     },
   ],

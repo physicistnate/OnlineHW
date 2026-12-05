@@ -12,8 +12,9 @@ const M = { l: 60, r: 18, t: 14, b: 52 };
 const PW = W - M.l - M.r;
 const PH = H - M.t - M.b;
 
-function steps(axis: AxisSpec, step: number): number[] {
-  const n = Math.round((axis.max - axis.min) / step);
+/** Grid lines from the start of the axis, every `step`, never beyond its end (0 to 15 in 2s stops at 14). */
+export function steps(axis: AxisSpec, step: number): number[] {
+  const n = Math.floor((axis.max - axis.min) / step + 1e-6);
   return Array.from({ length: n + 1 }, (_, i) => Number((axis.min + i * step).toFixed(6)));
 }
 
@@ -29,11 +30,13 @@ interface GraphProps {
   snap?: { x: number; y: number };
   /** Colour the draggable points to show which are correct. */
   pointStatus?: boolean[];
+  /** Join the student's points with straight lines (false for points on a smooth curve). */
+  joinPoints?: boolean;
   className?: string;
   title?: string;
 }
 
-export function Graph({ spec, points, onPointsChange, snap, pointStatus, className, title }: GraphProps) {
+export function Graph({ spec, points, onPointsChange, snap, pointStatus, joinPoints = true, className, title }: GraphProps) {
   const { x, y } = spec;
   const svgRef = useRef<SVGSVGElement>(null);
   const [dragging, setDragging] = useState<number | null>(null);
@@ -149,15 +152,15 @@ export function Graph({ spec, points, onPointsChange, snap, pointStatus, classNa
 
         {(spec.series ?? []).map((s, i) => (
           <g key={`s${i}`}>
-            <polyline className={`g-line${s.dashed ? ' g-dashed' : ''}`} points={s.points.map(([a, b]) => `${sx(a)},${sy(b)}`).join(' ')} />
-            {s.showPoints && s.points.map(([a, b], j) => <circle key={j} className="g-point" cx={sx(a)} cy={sy(b)} r={4} />)}
+            {!s.markersOnly && <polyline className={`g-line${s.dashed ? ' g-dashed' : ''}`} points={s.points.map(([a, b]) => `${sx(a)},${sy(b)}`).join(' ')} />}
+            {(s.showPoints || s.markersOnly) && s.points.map(([a, b], j) => <circle key={j} className="g-point" cx={sx(a)} cy={sy(b)} r={4} />)}
           </g>
         ))}
 
         {points && !interactive && (
           // A student's answer shown read-only (e.g. after the due date or once correct).
           <>
-            <polyline className="g-line g-student" points={sorted.map(([a, b]) => `${sx(a)},${sy(b)}`).join(' ')} />
+            {joinPoints && <polyline className="g-line g-student" points={sorted.map(([a, b]) => `${sx(a)},${sy(b)}`).join(' ')} />}
             {points.map((pt, i) => {
               const status = pointStatus?.[i];
               return (
@@ -175,7 +178,7 @@ export function Graph({ spec, points, onPointsChange, snap, pointStatus, classNa
 
         {interactive && (
           <>
-            <polyline className="g-line g-student" points={sorted.map(([a, b]) => `${sx(a)},${sy(b)}`).join(' ')} />
+            {joinPoints && <polyline className="g-line g-student" points={sorted.map(([a, b]) => `${sx(a)},${sy(b)}`).join(' ')} />}
             {points.map((pt, i) => {
               const status = pointStatus?.[i];
               return (

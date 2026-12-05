@@ -2,9 +2,12 @@ import { defineQuestion } from '../../../engine/define';
 import { fmtA, fmtW, fmtWA } from '../../../engine/numbers';
 import { Q, tex, unitTex as u } from '../../../engine/units';
 
+/** Work done by F = A + Bx² from x = 0 to x = L. */
+const work = (p: { A: number; B: number; L: number }) => p.A * p.L + (p.B * p.L ** 3) / 3;
+
 export default defineQuestion({
   id: 'apcm-u3-variable-force',
-  version: 1,
+  version: 2,
   title: 'Work done by a force that varies with position',
   courses: ['ap-physics-c-mech'],
   topic: 'apcm.3',
@@ -20,13 +23,20 @@ export default defineQuestion({
     L: { min: 1, max: 4, step: 0.5, base: 2, dp: 1 },
     m: { min: 0.5, max: 4, step: 0.5, base: 1.5, dp: 1 },
   },
+  // ½F(L)L, the area of a triangle, equals the work when A = BL²/3 (A = 2 N, B = 1.5 N/m²,
+  // L = 2 m gives 8 J both ways). Keep at least 2 % away from that case, so the distractor in
+  // (d) never gives the right number either.
+  constraint: (p) => Math.abs(0.5 * (p.A + p.B * p.L ** 2) * p.L - work(p)) > 0.02 * work(p),
 
   compute: (p, c) => {
-    const W = p.A * p.L + (p.B * p.L ** 3) / 3;
+    const W = work(p);
     const v = Math.sqrt((2 * c.carry(W, 'W')) / p.m);
     const FL = p.A + p.B * p.L ** 2;
     const P = c.carry(FL) * c.carry(v, 'v');
-    return { W, v, FL, P };
+    // The two "force × distance" distractors in (d), for comparison.
+    const FLL = FL * p.L;
+    const half = 0.5 * FL * p.L;
+    return { W, v, FL, P, FLL, half };
   },
 
   stem: ({ d }) =>
@@ -77,7 +87,8 @@ export default defineQuestion({
     {
       label: '(d)',
       marks: 1,
-      prompt: ({ d }) => `Which of the following is equal to the work done by the force from $x = 0$ to $x = ${d.L}\\ \\mathrm{m}$?`,
+      prompt: ({ d }) =>
+        `Here $L = ${d.L}\\ \\mathrm{m}$. Which of the following gives the work done by the force from $x = 0$ to $x = L$ for every choice of the positive constants $A$, $B$ and $L$?`,
       response: {
         kind: 'mcq',
         options: () => [
@@ -87,12 +98,18 @@ export default defineQuestion({
           { text: '$\\tfrac{1}{2}F(L)\\,L$, half the force at $x = L$ multiplied by the distance' },
         ],
       },
-      solution: () => [
+      solution: ({ r }) => [
         {
-          text: 'The integral $\\int_0^L F\\,dx$ is the area under the $F$–$x$ graph. $F(L)\\,L$ would be correct only for a constant force (here it is too large, because the force increases). $\\tfrac{1}{2}F(L)\\,L$ would be correct only for a force proportional to $x$, such as a spring force.',
+          text: 'The work done by a force that varies with position is $\\int_0^L F\\,dx$, the area under the $F$–$x$ graph, whatever the values of $A$, $B$ and $L$.',
+        },
+        {
+          text: '$F(L)\\,L$ treats the force as constant at its final value; it is too large here, because the force increases with $x$. $\\tfrac{1}{2}F(L)\\,L$ is the area of a triangle: it gives the work for a force that rises in proportion to $x$ from zero, such as a spring force, but for $F = A + Bx^2$ it equals the work only in the special case $A = BL^2/3$. The slope $dF/dx$ is not an energy at all: its unit is N/m.',
+        },
+        {
+          text: tex`With these values, $F(L)\,L = ${fmtA(r.FLL)}\ ${u('J')}$ and $\tfrac{1}{2}F(L)\,L = ${fmtA(r.half)}\ ${u('J')}$, while the work is $W = ${fmtA(r.W)}\ ${u('J')}$.`,
         },
       ],
-      markscheme: () => [{ note: 'Work is the area under the F–x graph.' }],
+      markscheme: () => [{ note: 'Work is the area under the F–x graph, the integral of F dx, for every A, B and L.' }],
     },
   ],
   extensions: [

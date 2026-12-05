@@ -30,7 +30,7 @@ function fit(noise: string) {
 
 export default defineQuestion({
   id: 'ibpp-e4-balmer-regression',
-  version: 1,
+  version: 2,
   title: 'The Balmer series: the Rydberg constant from a regression line',
   courses: ['ibpp-physics-math'],
   topic: 'ibp.E.1',
@@ -58,6 +58,7 @@ export default defineQuestion({
     const ac = c.carry(a, undefined, 3);
     const bxP = bc * xP;
     const invLam = c.carry(ac + bxP, undefined, 4);
+    c.assume(invLam > 0); // a gradient carried from (b) could make 1/λ negative
     const lamP = 1000 / invLam;
     return { lam, EJ, E, a, b, R, bxP, invLam, lamP };
   },
@@ -95,7 +96,7 @@ export default defineQuestion({
     {
       label: '(c)',
       marks: 1,
-      prompt: () => 'Hence determine the Rydberg constant $R$, in m⁻¹.',
+      prompt: () => 'Hence determine the Rydberg constant $R$, in $\\mathrm{m^{-1}}$.',
       response: { kind: 'numeric', answer: 'R', symbol: 'R', unit: 'm-1', positive: true, tolerance: { rel: 0.01 } },
       solution: ({ r }) => [
         { text: 'Expanding the bracket, $\\dfrac{1}{\\lambda} = \\dfrac{R}{4} - R\\cdot\\dfrac{1}{n^2}$: a straight line with gradient $-R$.' },
@@ -123,16 +124,16 @@ export default defineQuestion({
       response: {
         kind: 'mcq',
         options: () => [
-          { text: '$\\dfrac{1}{\\lambda}$ in the limit $n \\to \\infty$: $\\dfrac{1}{a}$ is the shortest wavelength in the series, from a free electron falling to $n = 2$.', correct: true },
+          { text: '$\\dfrac{1}{\\lambda}$ in the limit $n \\to \\infty$: $\\dfrac{1}{a}$ is the series limit, the wavelength that the lines approach as $n$ increases.', correct: true },
           { text: '$\\dfrac{1}{\\lambda}$ for the line from $n = 1$, the longest wavelength in the series.' },
           { text: 'The random error in the measured wavelengths.' },
           { text: 'The wavelength of the brightest line in the series.' },
         ],
       },
       solution: ({ r }) => [
-        { text: `At the intercept $\\dfrac{1}{n^2} = 0$, that is, $n \\to \\infty$. Then $\\dfrac{1}{\\lambda} = \\dfrac{R}{4}$, so the series limit is $\\lambda = \\dfrac{1}{${fmtW(r.a)}}\\ \\mu\\mathrm{m} = ${fmtA(1000 / r.a)}\\ \\mathrm{nm}$: the lines crowd together towards this wavelength.` },
+        { text: `At the intercept $\\dfrac{1}{n^2} = 0$, that is, $n \\to \\infty$. Then $\\dfrac{1}{\\lambda} = \\dfrac{R}{4}$, so the series limit is $\\lambda = \\dfrac{1}{${fmtW(r.a)}}\\ \\mu\\mathrm{m} = ${fmtA(1000 / r.a)}\\ \\mathrm{nm}$. Every line, from any finite $n$, has a slightly longer wavelength: the lines crowd together towards this limit without reaching it. (Light at exactly this wavelength would come from a free electron with zero kinetic energy far from the nucleus being captured into $n = 2$.)` },
       ],
-      markscheme: () => [{ note: 'n → ∞: the series limit (shortest wavelength).' }],
+      markscheme: () => [{ note: 'n → ∞: the series limit, which the lines approach but no line reaches.' }],
     },
   ],
 });

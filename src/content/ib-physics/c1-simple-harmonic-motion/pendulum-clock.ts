@@ -52,7 +52,7 @@ export default defineQuestion({
       prompt: ({ p }) => `The clock is taken to ${BODIES[p.body].name}. Calculate the period of the pendulum there.`,
       response: { kind: 'numeric', answer: 'T2', symbol: 'T', unit: 's', positive: true },
       solution: ({ p, r }) => [{ math: tex`T = 2\pi\sqrt{\frac{${fmtW(r.L)}}{${BODIES[p.body].g}}} = ${fmtA(r.T2)}\ ${u('s')}` }],
-      markscheme: ({ r }) => [{ mark: tex`$T = ${fmtA(r.T2)}\ ${u('s')}$` }, { note: 'Allow ECF from (a).' }],
+      markscheme: ({ r }) => [{ mark: '$T = 2\\pi\\sqrt{l/g}$ with the length from (a) and the new value of $g$' }, { mark: tex`$T = ${fmtA(r.T2)}\ ${u('s')}$` }, { note: 'Allow ECF from (a).' }],
     },
     {
       label: '(c)',
@@ -60,9 +60,9 @@ export default defineQuestion({
       prompt: ({ p, d }) => `On ${BODIES[p.body].name}, the clock still counts each swing as ${Q(d.T, 's')}. By how many minutes does it fall behind in ${d.h} ${p.h === 1 ? 'hour' : 'hours'} of real time?`,
       response: { kind: 'numeric', answer: 'lag', symbol: '\\Delta t', unit: 'min', positive: true },
       solution: ({ d, r }) => [
-        { text: `In ${d.h} × 60 minutes of real time the pendulum makes fewer swings, each counted as ${d.T} s, so the clock shows only a fraction $T_{Earth}/T$ of the real time:`, math: tex`\Delta t = ${Number(d.h) * 60} \times \left(1 - \frac{${d.T}}{${fmtW(r.T2)}}\right) = ${fmtA(r.lag)}\ \text{min}` },
+        { text: `In ${d.h} × 60 minutes of real time the pendulum makes fewer swings, each counted as ${d.T} s, so the clock shows only a fraction $T_{\\mathrm{Earth}}/T$ of the real time:`, math: tex`\Delta t = ${Number(d.h) * 60} \times \left(1 - \frac{${d.T}}{${fmtW(r.T2)}}\right) = ${fmtA(r.lag)}\ \text{min}` },
       ],
-      markscheme: ({ r }) => [{ mark: 'Time shown = real time × $T_{Earth}/T$' }, { mark: tex`$${fmtA(r.lag)}$ min` }, { note: 'Allow ECF from (b).' }],
+      markscheme: ({ r }) => [{ mark: 'Time shown = real time × $T_{\\mathrm{Earth}}/T$' }, { mark: tex`$${fmtA(r.lag)}$ min` }, { note: 'Allow ECF from (b).' }],
     },
     {
       label: '(d)',

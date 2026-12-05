@@ -105,11 +105,11 @@ export default defineQuestion({
     {
       label: '(d)',
       marks: 1,
-      prompt: () => 'Why must the fuel be heated to a temperature of about $10^{8}$ K for fusion to happen?',
+      prompt: () => 'Fusion reactors heat their fuel to about $10^{8}$ K. Why does heating the fuel increase the rate of fusion reactions?',
       response: {
         kind: 'mcq',
         options: () => [
-          { text: 'The nuclei need very high kinetic energies to overcome their electrostatic repulsion and come close enough for the strong force to act.', correct: true },
+          { text: 'More of the nuclei move fast enough to approach each other closely, against their electrostatic repulsion, so that the strong force can act.', correct: true },
           { text: 'The high temperature splits the nuclei into protons and neutrons, which then recombine.' },
           { text: 'The high temperature makes the nuclei radioactive.' },
           { text: 'Electrons can only be removed from the atoms at this temperature.' },
@@ -117,10 +117,10 @@ export default defineQuestion({
       },
       solution: () => [
         {
-          text: 'Nuclei are positively charged and repel each other. Only at very high temperatures (and, for enough collisions, high densities) are they moving fast enough to get within the short range of the strong nuclear force. In stars, gravity provides the temperature and density.',
+          text: 'Nuclei are positively charged and repel each other. Even at $10^{8}$ K their average kinetic energy, $\\tfrac{3}{2}k_BT \\approx 13$ keV, is far below the electrostatic barrier, a few hundred keV for light nuclei. Fusion happens because the fastest nuclei, in the high-energy tail of the distribution of speeds, get close, and quantum tunnelling lets some of them through the barrier before they reach its top. Heating raises the number of nuclei that are fast enough, so the reaction rate rises steeply with temperature; a high density makes such encounters more frequent too. In stars, gravity provides the temperature and density.',
         },
       ],
-      markscheme: () => [{ note: 'Overcome electrostatic (Coulomb) repulsion.' }],
+      markscheme: () => [{ note: 'More nuclei with enough kinetic energy to approach closely against the electrostatic (Coulomb) repulsion; tunnelling allows fusion below the top of the barrier.' }],
     },
   ],
 });

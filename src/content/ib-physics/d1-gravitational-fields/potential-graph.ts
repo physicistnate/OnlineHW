@@ -80,23 +80,29 @@ export default defineQuestion({
     {
       label: '(b)',
       marks: 2,
-      prompt: ({ p }) => `Use the tangent to determine the gravitational field strength at $r = ${p.r1} \\times 10^{6}$ m.`,
-      response: { kind: 'numeric', answer: 'g', symbol: 'g', unit: 'N kg-1', positive: true },
+      prompt: ({ p }) => `Use the tangent to determine the magnitude of the gravitational field strength at $r = ${p.r1} \\times 10^{6}$ m.`,
+      response: { kind: 'numeric', answer: 'g', symbol: '|g|', unit: 'N kg-1', positive: true },
       solution: ({ p, r }) => [
         { text: 'The field strength is minus the potential gradient, $g = -\\dfrac{\\Delta V}{\\Delta r}$. The tangent runs from $(0, ' + `${2 * p.V1})$ to $(${2 * p.r1}, 0)$:`, math: tex`\frac{\Delta V}{\Delta r} = \frac{0 - (${2 * p.V1}) \times 10^{6}}{(${2 * p.r1} - 0) \times 10^{6}} = ${fmtW(r.g)}\ ${u('J kg-1 m-1')} \;\Rightarrow\; |g| = ${fmtA(r.g)}\ ${u('N kg-1')}` },
-        { text: 'The gradient is positive, so the field points towards smaller $r$: towards the planet.' },
+        { text: tex`The gradient is positive, so the radial component of the field, $g_r = -\Delta V/\Delta r = -${fmtA(r.g)}\ ${u('N kg-1')}$, is negative: the field points towards smaller $r$, towards the planet.` },
       ],
-      markscheme: ({ r }) => [{ mark: 'Gradient of the tangent, with both scales (10⁶)' }, { mark: tex`$g = ${fmtA(r.g)}\ ${u('N kg-1')}$` }],
+      markscheme: ({ r }) => [{ mark: 'Gradient of the tangent, with both scales (10⁶)' }, { mark: tex`$|g| = ${fmtA(r.g)}\ ${u('N kg-1')}$, directed towards the planet` }],
     },
     {
       label: '(c)',
       marks: 2,
-      prompt: ({ p, d }) => `Calculate the work done in moving a probe of mass ${Q(d.m, 'kg')} from $r = ${p.r1} \\times 10^{6}$ m to $r = ${2 * p.r1} \\times 10^{6}$ m.`,
+      prompt: ({ p, d }) =>
+        `A rocket engine moves a probe of mass ${Q(d.m, 'kg')} at constant speed from $r = ${p.r1} \\times 10^{6}$ m to $r = ${2 * p.r1} \\times 10^{6}$ m. Calculate the work done on the probe by the engine.`,
       response: { kind: 'numeric', answer: 'W', symbol: 'W', unit: 'J', positive: true },
       solution: ({ p, d, r }) => [
-        { text: `From the graph, $V = ${p.V1}\\ \\mathrm{MJ\\,kg^{-1}}$ at $r = ${p.r1} \\times 10^{6}$ m and $V = ${p.V1 / 2}\\ \\mathrm{MJ\\,kg^{-1}}$ at $r = ${2 * p.r1} \\times 10^{6}$ m.`, math: tex`W = m\,\Delta V = ${d.m} \times (${p.V1 / 2} - (${p.V1})) \times 10^{6} = ${fmtA(r.W)}\ ${u('J')}` },
+        { text: `From the graph, $V = ${p.V1}\\ \\mathrm{MJ\\,kg^{-1}}$ at $r = ${p.r1} \\times 10^{6}$ m and $V = ${p.V1 / 2}\\ \\mathrm{MJ\\,kg^{-1}}$ at $r = ${2 * p.r1} \\times 10^{6}$ m.` },
+        {
+          text: 'At constant speed the kinetic energy does not change, so the work done by the engine equals the increase in the gravitational potential energy:',
+          math: tex`W = m\,\Delta V = ${d.m} \times (${p.V1 / 2} - (${p.V1})) \times 10^{6} = ${fmtA(r.W)}\ ${u('J')}`,
+        },
+        { text: tex`Gravity does the same amount of negative work, $-${fmtA(r.W)}\ ${u('J')}$: the total work done on the probe is zero.` },
       ],
-      markscheme: ({ r }) => [{ mark: '$W = m\\Delta V$ with both potentials read from the graph' }, { mark: tex`$W = ${fmtA(r.W)}\ ${u('J')}$` }],
+      markscheme: ({ r }) => [{ mark: '$W = m\\Delta V$ with both potentials read from the graph (constant speed: no change in kinetic energy)' }, { mark: tex`$W = ${fmtA(r.W)}\ ${u('J')}$, positive` }],
     },
     {
       label: '(d)',

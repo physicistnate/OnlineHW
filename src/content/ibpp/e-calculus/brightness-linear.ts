@@ -25,7 +25,7 @@ const step = (p: P) => Number(((p.pct / 100) * d0(p)).toFixed(4));
 
 export default defineQuestion({
   id: 'ibpp-e5-brightness-linear',
-  version: 1,
+  version: 2,
   title: 'How fast does sunlight fade? Apparent brightness and a linear approximation',
   courses: ['ibpp-physics-math'],
   topic: 'ibp.E.5',
@@ -74,12 +74,12 @@ export default defineQuestion({
       label: '(b)',
       marks: 2,
       prompt: ({ p }) =>
-        `With $d$ in AU, the apparent brightness is $b(d) = \\dfrac{K}{d^2}$, where $K$ is a constant. Find $\\dfrac{db}{dd}$ at the probe’s position, $d = ${d0(p).toFixed(2)}$ AU, in W m⁻² per AU.`,
-      response: { kind: 'numeric', answer: 'slope', symbol: '\\dfrac{db}{dd}' },
+        `With $d$ in AU, the apparent brightness is $b(d) = \\dfrac{K}{d^2}$, where $K$ is a constant. Find $\\dfrac{db}{dd}$ at the probe’s position, $d = ${d0(p).toFixed(2)}$ AU, in $\\mathrm{W\\,m^{-2}}$ per AU.`,
+      response: { kind: 'numeric', answer: 'slope', symbol: '\\dfrac{db}{dd}', unit: 'W m-2 AU-1' },
       solution: ({ p, r }) => [
-        { text: 'From (a), $K = b\\,d^2$. Differentiating $Kd^{-2}$:', math: tex`\frac{db}{dd} = -2Kd^{-3} = -\frac{2b}{d} = -\frac{2 \times ${fmtW(r.b0)}}{${d0(p).toFixed(2)}} = ${fmtA(r.slope)}\ \text{W m}^{-2}\text{ per AU}` },
+        { text: 'From (a), $K = b\\,d^2$. Differentiating $Kd^{-2}$:', math: tex`\frac{db}{dd} = -2Kd^{-3} = -\frac{2b}{d} = -\frac{2 \times ${fmtW(r.b0)}}{${d0(p).toFixed(2)}} = ${fmtA(r.slope)}\ ${u('W m-2 AU-1')}` },
       ],
-      markscheme: ({ r }) => [{ mark: '$\\dfrac{db}{dd} = -2Kd^{-3}$' }, { mark: tex`$${fmtA(r.slope)}$ W m⁻² per AU` }, { note: 'Allow ECF from (a).' }],
+      markscheme: ({ r }) => [{ mark: '$\\dfrac{db}{dd} = -2Kd^{-3}$' }, { mark: tex`$${fmtA(r.slope)}\ ${u('W m-2 AU-1')}$` }, { note: 'Allow ECF from (a).' }],
     },
     {
       label: '(c)',

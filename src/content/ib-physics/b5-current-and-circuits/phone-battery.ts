@@ -44,9 +44,11 @@ export default defineQuestion({
     {
       label: '(b)',
       marks: 1,
-      prompt: () => 'Calculate the number of electrons that flow round the circuit as the battery discharges completely.',
+      prompt: () => 'Calculate the number of electrons that pass a point in a metal wire of the external circuit as the battery discharges completely.',
       response: { kind: 'numeric', answer: 'N', symbol: 'N', positive: true },
-      solution: ({ r }) => [{ math: tex`N = \frac{Q}{e} = \frac{${fmtW(r.q)}}{1.60 \times 10^{-19}} = ${fmtA(r.N)}` }],
+      solution: ({ r }) => [
+        { text: 'In the metal wires outside the battery the charge is carried by electrons, each with charge $e$. (Inside the battery, ions carry the charge through the electrolyte.)', math: tex`N = \frac{Q}{e} = \frac{${fmtW(r.q)}}{1.60 \times 10^{-19}} = ${fmtA(r.N)}` },
+      ],
       markscheme: ({ r }) => [{ mark: tex`$N = ${fmtA(r.N)}$` }, { note: 'Allow ECF from (a).' }],
     },
     {

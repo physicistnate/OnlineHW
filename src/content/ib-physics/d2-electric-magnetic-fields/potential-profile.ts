@@ -84,9 +84,12 @@ export default defineQuestion({
       prompt: ({ p }) => `An alpha particle (charge $+2e$) starts at rest at $x = 0$ and moves to $x = ${p.x1 + p.w + p.x3}$ cm. Calculate the kinetic energy it gains.`,
       response: { kind: 'numeric', answer: 'Ek', symbol: 'E_k', unit: 'J', positive: true },
       solution: ({ p, r }) => [
-        { text: 'The work done by the field depends only on the start and end potentials, not on the path or on the regions in between:', math: tex`E_k = q\,\Delta V = 2 \times 1.60 \times 10^{-19} \times ${p.V0} = ${fmtA(r.Ek)}\ ${u('J')}` },
+        {
+          text: `The work done by the field depends only on the start and end potentials, not on the path or on the regions in between. The particle moves from $V = ${p.V0}$ V to $V = 0$, so $\\Delta V = -${p.V0}$ V, and the field does positive work on the positive charge:`,
+          math: tex`E_k = -q\,\Delta V = q(V_{\text{initial}} - V_{\text{final}}) = 2 \times 1.60 \times 10^{-19} \times (${p.V0} - 0) = ${fmtA(r.Ek)}\ ${u('J')}`,
+        },
       ],
-      markscheme: ({ r }) => [{ mark: '$W = q\\Delta V$ with $\\Delta V$ from the first to the last point' }, { mark: tex`$E_k = ${fmtA(r.Ek)}\ ${u('J')}$` }],
+      markscheme: ({ r }) => [{ mark: '$E_k = q(V_{\\text{initial}} - V_{\\text{final}})$: the positive charge moves to a lower potential' }, { mark: tex`$E_k = ${fmtA(r.Ek)}\ ${u('J')}$` }],
     },
     {
       label: '(d)',

@@ -20,7 +20,7 @@ const acosD = (x: number) => (Math.acos(x) * 180) / Math.PI;
 
 export default defineQuestion({
   id: 'up1-t3-dot-product-3d',
-  version: 1,
+  version: 2,
   title: 'Work in three dimensions: dot product and perpendicular component',
   courses: ['university-physics-1'],
   topic: 'up1.3',
@@ -49,11 +49,16 @@ export default defineQuestion({
     const W = p.Fx * p.dx + p.Fy * p.dy + p.Fz * p.dz;
     const Fmag = Math.hypot(p.Fx, p.Fy, p.Fz);
     const dmag = Math.hypot(p.dx, p.dy, p.dz);
-    // Students keep 3 s.f. of the magnitudes: the angle and the perpendicular part are sensitive to them.
-    const cos = W / (c.carry(Fmag, undefined, 3) * c.carry(dmag, undefined, 3));
+    // Follow-through from the student's own W in (a); students keep 3 s.f. of the
+    // magnitudes, since the angle and the perpendicular part are sensitive to them.
+    const Wc = c.carry(W, 'W');
+    const cos = Wc / (c.carry(Fmag, undefined, 3) * c.carry(dmag, undefined, 3));
+    c.assume(Math.abs(cos) <= 1); // no angle for a work larger than Fd
     const theta = acosD(cos);
-    const Fpar = W / c.carry(dmag, undefined, 3);
-    const Fperp = Math.sqrt(c.carry(Fmag, undefined, 3) ** 2 - c.carry(Fpar, undefined, 3) ** 2);
+    const Fpar = Wc / c.carry(dmag, undefined, 3);
+    const FparC = c.carry(Fpar, undefined, 3);
+    c.assume(c.carry(Fmag, undefined, 3) ** 2 >= FparC ** 2);
+    const Fperp = Math.sqrt(c.carry(Fmag, undefined, 3) ** 2 - FparC ** 2);
     // Or |F × d| / |d|.
     const cx = p.Fy * p.dz - p.Fz * p.dy;
     const cy = p.Fz * p.dx - p.Fx * p.dz;
@@ -107,7 +112,7 @@ export default defineQuestion({
         },
         { text: 'Equivalently, $F_{\\perp} = |\\vec{F}\\times\\Delta\\vec{r}|/|\\Delta\\vec{r}|$.' },
       ],
-      markscheme: ({ r }) => [{ mark: '$F_{\\parallel} = W/|\\Delta\\vec{r}|$, or the cross product' }, { mark: tex`$F_{\perp} = ${fmtA(r.Fperp)}\ ${u('N')}$` }],
+      markscheme: ({ r }) => [{ mark: '$F_{\\parallel} = W/|\\Delta\\vec{r}|$, or the cross product' }, { mark: tex`$F_{\perp} = ${fmtA(r.Fperp)}\ ${u('N')}$` }, { note: 'Follow through from (a) when $F_{\\parallel}$ comes from $W$.' }],
     },
     {
       label: '(d)',

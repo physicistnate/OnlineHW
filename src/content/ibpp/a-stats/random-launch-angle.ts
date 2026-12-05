@@ -6,7 +6,7 @@ const RAD = Math.PI / 180;
 
 export default defineQuestion({
   id: 'ibpp-a4-random-launch-angle',
-  version: 1,
+  version: 2,
   title: 'A launcher with a random angle: a continuous random variable',
   courses: ['ibpp-physics-math'],
   topic: 'ibp.A.1',
@@ -53,7 +53,7 @@ export default defineQuestion({
       label: '(b)',
       marks: 1,
       prompt: () => 'Find $P(\\Theta < 40°)$.',
-      response: { kind: 'numeric', answer: 'p40', symbol: 'P', positive: true },
+      response: { kind: 'numeric', answer: 'p40', symbol: 'P', positive: true, max: 1 },
       solution: ({ d, r }) => [{ text: `The density is $\\dfrac{1}{${r.width}}$ per degree, so the probability is the area of a rectangle:`, math: tex`P(\Theta < 40^{\circ}) = \frac{40 - ${d.lo}}{${r.width}} = ${fmtA(r.p40)}` }],
       markscheme: ({ r }) => [{ mark: tex`$${fmtA(r.p40)}$` }],
     },
@@ -61,10 +61,11 @@ export default defineQuestion({
       label: '(c)',
       marks: 2,
       prompt: ({ d }) => `Find the probability that the range is more than ${Math.round(Number(d.k) * 100)}% of the greatest possible range for this speed.`,
-      response: { kind: 'numeric', answer: 'pFar', symbol: 'P', positive: true },
+      response: { kind: 'numeric', answer: 'pFar', symbol: 'P', positive: true, max: 1 },
       solution: ({ d, r }) => [
         { text: `The greatest range is at 45°, where $\\sin 2\\theta = 1$. So the condition is $\\sin 2\\theta > ${d.k}$:`, math: tex`2\theta > \arcsin ${d.k} = ${fmtW(2 * r.t1)}^{\circ} \text{ and } 2\theta < 180^{\circ} - ${fmtW(2 * r.t1)}^{\circ} \;\Rightarrow\; ${fmtW(r.t1)}^{\circ} < \theta < ${fmtW(90 - r.t1)}^{\circ}` },
         { text: `Within the launcher’s range of angles this is from ${fmtW(r.a)}° to ${fmtW(r.b)}°:`, math: tex`P = \frac{${fmtW(r.b)} - ${fmtW(r.a)}}{${r.width}} = ${fmtA(r.pFar)}` },
+        ...(r.pFar >= 1 - 1e-9 ? [{ text: 'Every angle the launcher can give satisfies the condition, so the event is certain. A probability can never be more than 1.' }] : []),
       ],
       markscheme: ({ r }) => [{ mark: 'Interval of angles from $\\sin 2\\theta > k$, symmetric about 45°' }, { mark: tex`$P = ${fmtA(r.pFar)}$` }],
     },
@@ -89,14 +90,18 @@ export default defineQuestion({
       response: {
         kind: 'mcq',
         options: () => [
-          { text: 'The range is greatest near 45° and smaller on both sides, so averaging over the angles gives less than the range near the middle.', correct: true },
+          { text: '$R(\\theta)$ curves downwards (it is concave) all the way across the interval, so the mean of $R$ is less than $R$ at the mean angle.', correct: true },
           { text: 'Balls launched at larger angles travel faster.' },
           { text: 'The probability density is greatest at the ends of the interval.' },
           { text: 'Air resistance reduces the range of every ball.' },
         ],
       },
-      solution: () => [{ text: '$\\sin 2\\theta$ curves downwards on both sides of its maximum, so the average of $R$ over the interval is less than $R$ at the middle angle.' }],
-      markscheme: () => [{ note: 'R(θ) is concave near 45°: the average of R is less than R at the average angle.' }],
+      solution: ({ d }) => [
+        {
+          text: `$R'' = -\\dfrac{4v^2}{g}\\sin 2\\theta < 0$ for every angle from ${d.lo}° to ${d.hi}°, so $R$ is concave on the whole interval. For a concave function the mean of the values is less than the value at the mean (Jensen’s inequality): $E(R(\\Theta)) < R(E(\\Theta))$. Knowing only that $R$ peaks at 45° is not enough, since the mean angle need not be 45°.`,
+        },
+      ],
+      markscheme: () => [{ note: 'R(θ) is concave on the whole interval (R″ < 0), so the mean of R is less than R at the mean angle.' }],
     },
   ],
 });

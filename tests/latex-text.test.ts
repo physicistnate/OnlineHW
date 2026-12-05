@@ -1,7 +1,7 @@
 /**
  * Every piece of question text, for current and archived questions (base and many
- * student versions): no control characters, and no LaTeX command that lost its
- * backslash. A nested template string inside tex`...` is not raw, so "\times" there
+ * student versions): no control characters, no LaTeX command that lost its
+ * backslash, and no LaTeX outside $…$ (printed literally). A nested template string inside tex`...` is not raw, so "\times" there
  * becomes a tab followed by "imes", and "\sqrt" becomes "sqrt": KaTeX renders both
  * without an error ("4imes0.5"), so the KaTeX check in templates.test.ts cannot see them.
  */
@@ -13,6 +13,7 @@ import { ALL_QUESTIONS } from '../src/content/registry';
 import { instantiate, seedFor } from '../src/engine/instance';
 import { splitMath } from '../src/engine/markup';
 import type { AnyTemplate, QuestionInstance } from '../src/engine/types';
+import { texOutsideMaths } from './helpers';
 
 /** Command names long or distinctive enough never to be plain letters in maths. */
 const COMMANDS = [
@@ -32,7 +33,7 @@ function mathOnly(math: string): string {
 /** Problems in one string: control characters anywhere (newlines are allowed in text), and bare command names in maths. */
 export function latexTextProblems(text: string | undefined, isMath = false): string[] {
   if (!text) return [];
-  const out: string[] = [];
+  const out: string[] = isMath ? [] : texOutsideMaths(text);
   const control = isMath ? /[\u0000-\u001F]/ : /[\u0000-\u0009\u000B-\u001F]/;
   const c = text.match(control);
   if (c) out.push(`control character U+${c[0].charCodeAt(0).toString(16).padStart(4, '0')} near "${text.slice(Math.max(0, c.index! - 15), c.index! + 15)}"`);
@@ -82,6 +83,12 @@ describe('the checker', () => {
     expect(latexTextProblems('$v = \\sqrt{2gh}$, and the text says "times" out loud.')).toEqual([]);
     expect(latexTextProblems('$\\text{per time} = 3$')).toEqual([]);
     expect(latexTextProblems('A table:\n$$x$$')).toEqual([]);
+  });
+
+  it('finds LaTeX left outside $…$, where it would be printed as text (review 11)', () => {
+    expect(latexTextProblems('That is 4.87\\times 10^{-3} of the speed of light.')).toHaveLength(1);
+    expect(latexTextProblems('That is $4.87\\times 10^{-3}$ of the speed of light.')).toEqual([]);
+    expect(latexTextProblems('derivative −xe^{−x} < 0')).toHaveLength(1);
   });
 });
 

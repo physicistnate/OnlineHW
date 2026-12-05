@@ -1,14 +1,14 @@
 import { defineQuestion } from '../../../engine/define';
 import { fmtA } from '../../../engine/numbers';
 import { Q, tex, unitTex as u } from '../../../engine/units';
-import { normalCdf } from '../helpers';
+import { normalBetween } from '../helpers';
 
 /** z for the upper 10 % of a normal distribution. */
 const Z90 = 1.2815516;
 
 export default defineQuestion({
   id: 'ibpp-d4-selector-normal',
-  version: 1,
+  version: 2,
   title: 'A velocity selector and normally distributed speeds',
   courses: ['ibpp-physics-math'],
   topic: 'ibp.D.3',
@@ -33,7 +33,7 @@ export default defineQuestion({
     const sigma = p.sigma * 1e4;
     const w = p.w * 1e3;
     const vc = c.carry(v, 'v', 3);
-    const frac = normalCdf(vc + w, mu, sigma) - normalCdf(vc - w, mu, sigma);
+    const frac = normalBetween(vc - w, vc + w, mu, sigma);
     const v90 = mu + Z90 * sigma;
     const E90 = v90 * p.B;
     return { v, frac, v90, E90 };

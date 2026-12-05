@@ -46,9 +46,9 @@ export default defineQuestion({
     {
       label: '(a)',
       marks: 1,
-      prompt: () => 'Calculate the efficiency of a Carnot engine working between these two temperatures.',
-      response: { kind: 'numeric', answer: 'carnot', symbol: '\\eta_{Carnot}', positive: true },
-      solution: ({ r }) => [{ text: 'With the temperatures in kelvin:', math: tex`\eta_{Carnot} = 1 - \frac{T_c}{T_h} = \frac{${r.ThK} - ${r.TcK}}{${r.ThK}} = ${fmtA(r.carnot)}` }],
+      prompt: () => 'Calculate the efficiency of a Carnot engine working between these two temperatures, as a decimal fraction.',
+      response: { kind: 'numeric', answer: 'carnot', symbol: '\\eta_{\\mathrm{Carnot}}', positive: true },
+      solution: ({ r }) => [{ text: 'With the temperatures in kelvin:', math: tex`\eta_{\mathrm{Carnot}} = 1 - \frac{T_c}{T_h} = \frac{${r.ThK} - ${r.TcK}}{${r.ThK}} = ${fmtA(r.carnot)}` }],
       markscheme: ({ r }) => [{ mark: tex`$\eta = ${fmtA(r.carnot)}$ (kelvin temperatures)` }],
     },
     {
@@ -57,8 +57,8 @@ export default defineQuestion({
       prompt: () => 'Calculate the rate at which thermal energy is given out to the river, in MW.',
       response: { kind: 'numeric', answer: 'Pout', symbol: 'P', unit: 'MW', positive: true },
       solution: ({ d, r }) => [
-        { math: tex`P_{in} = \frac{P}{\eta} = \frac{${d.P}}{${d.eta}} = ${fmtW(r.Pin)}\ ${u('MW')}` },
-        { math: tex`P_{river} = P_{in} - P = ${fmtW(r.Pin)} - ${d.P} = ${fmtA(r.Pout)}\ ${u('MW')}` },
+        { math: tex`P_{\mathrm{in}} = \frac{P}{\eta} = \frac{${d.P}}{${d.eta}} = ${fmtW(r.Pin)}\ ${u('MW')}` },
+        { math: tex`P_{\mathrm{river}} = P_{\mathrm{in}} - P = ${fmtW(r.Pin)} - ${d.P} = ${fmtA(r.Pout)}\ ${u('MW')}` },
       ],
       markscheme: ({ r }) => [{ mark: 'Input power $P/\\eta$' }, { mark: tex`$${fmtA(r.Pout)}\ ${u('MW')}$` }],
     },
@@ -68,7 +68,7 @@ export default defineQuestion({
       prompt: () => 'Calculate the rate at which the total entropy of the steam source and the river increases, in W K⁻¹.',
       response: { kind: 'numeric', answer: 'dS', symbol: '\\dfrac{\\Delta S}{\\Delta t}', unit: 'W K-1', positive: true },
       solution: ({ r }) => [
-        { text: 'Each second the hot reservoir loses entropy $P_{in}/T_h$ and the river gains $P_{river}/T_c$ ($\\Delta S = \\Delta Q/T$):', math: tex`\frac{\Delta S}{\Delta t} = \frac{${fmtW(r.Pout)} \times 10^{6}}{${r.TcK}} - \frac{${fmtW(r.Pin)} \times 10^{6}}{${r.ThK}} = ${fmtA(r.dS)}\ ${u('W K-1')}` },
+        { text: 'Each second the hot reservoir loses entropy $P_{\\mathrm{in}}/T_h$ and the river gains $P_{\\mathrm{river}}/T_c$ ($\\Delta S = \\Delta Q/T$):', math: tex`\frac{\Delta S}{\Delta t} = \frac{${fmtW(r.Pout)} \times 10^{6}}{${r.TcK}} - \frac{${fmtW(r.Pin)} \times 10^{6}}{${r.ThK}} = ${fmtA(r.dS)}\ ${u('W K-1')}` },
         { text: 'The heat input can equally be found from the first law, as the electrical output plus the waste heat. The total entropy increases, as the second law requires.' },
       ],
       markscheme: ({ r }) => [

@@ -30,9 +30,13 @@ function exactWith(t: AnyTemplate, overrides: Record<string, number>): Results |
 /** Values a student might have written instead of `x` (tried in order until one is admissible). */
 const wrongValues = (x: number) => (x === 0 ? [1, -1] : [1.1, 0.9, 1.3, 0.7].map((f) => x * f));
 
-/** The earlier answers a note promises follow-through from: "(a)", "(a) and (b)", "(a)(ii)", "(a) or (b)". */
+/**
+ * The earlier answers a note promises follow-through from: "(a)", "(a) and (b)", "(a)(ii)",
+ * "(a) or (b)", in each style's wording ("Allow ECF from", "Allow follow-through from",
+ * "Follow through from", "Allow credit for an answer consistent with").
+ */
 function promisedFrom(note: string): { labels: string[]; any: boolean } | null {
-  const m = note.match(/Allow (?:ECF|follow-through) from ([^.]*)/);
+  const m = note.match(/(?:Allow (?:ECF|follow-through) from|Follow through from|Allow credit for an answer consistent with) ([^.]*)/);
   if (!m || /graph/.test(m[1])) return null; // follow-through from a drawn graph is checked elsewhere
   const labels = [...m[1].matchAll(/\([a-z]\)(?:\([ivx]+\))?/g)].map((x) => x[0]);
   return labels.length ? { labels, any: /\bor\b/.test(m[1]) } : null;

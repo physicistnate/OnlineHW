@@ -42,9 +42,40 @@ function erf(x: number): number {
   return s * y;
 }
 
-/** P(X < x) for X ~ N(μ, σ²). */
+/** P(X < x) for X ~ N(μ, σ²). Accurate to about 10⁻⁷: use normalBetween() far out in a tail. */
 export function normalCdf(x: number, mu: number, sigma: number): number {
   return 0.5 * (1 + erf((x - mu) / (sigma * Math.SQRT2)));
+}
+
+/**
+ * The complementary error function erfc x = 1 − erf x, with a relative error below
+ * about 2 × 10⁻⁷ for every x (the Chebyshev fit in Numerical Recipes, "erfcc"). It
+ * stays accurate far out in the tail, where 1 − erf x would lose every digit.
+ */
+function erfc(x: number): number {
+  const z = Math.abs(x);
+  const t = 1 / (1 + 0.5 * z);
+  const r =
+    t *
+    Math.exp(
+      -z * z - 1.26551223 +
+        t * (1.00002368 + t * (0.37409196 + t * (0.09678418 + t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))),
+    );
+  return x >= 0 ? r : 2 - r;
+}
+
+/**
+ * P(a < X < b) for X ~ N(μ, σ²), to about 7 significant figures even far out in a
+ * tail: for a = μ − 7.25σ and b = μ − 6.75σ it gives 7.18387 × 10⁻¹², where a
+ * difference of two values of normalCdf would give 7.22 × 10⁻¹². The two values
+ * subtracted are always taken from the tail the interval lies in, so both are small.
+ */
+export function normalBetween(a: number, b: number, mu: number, sigma: number): number {
+  const za = (a - mu) / (sigma * Math.SQRT2);
+  const zb = (b - mu) / (sigma * Math.SQRT2);
+  if (za >= 0) return 0.5 * (erfc(za) - erfc(zb)); // above the mean
+  if (zb <= 0) return 0.5 * (erfc(-zb) - erfc(-za)); // below the mean
+  return 1 - 0.5 * (erfc(-za) + erfc(zb)); // either side of the mean
 }
 
 export function choose(n: number, k: number): number {

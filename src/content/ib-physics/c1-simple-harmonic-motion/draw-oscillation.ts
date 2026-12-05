@@ -23,6 +23,9 @@ const axes = (p: P): GraphSpec => ({
   y: { label: 'x / cm', min: -6, max: 6, major: 2, minor: 1 },
 });
 
+/** A time in seconds as printed: 3 × 0.8/4 is 0.6, not 0.6000000000000001. */
+const sec = (t: number) => String(Number(t.toFixed(3)));
+
 /** A smooth cosine through the same points, for the worked solution. */
 const curve = (p: P): [number, number][] =>
   Array.from({ length: 81 }, (_, i) => {
@@ -61,9 +64,9 @@ export default defineQuestion({
       label: '(a)',
       marks: 3,
       prompt: ({ d }) => `On the axes, draw the graph of the displacement $x$ of the mass against time $t$ for one complete oscillation, from $t = 0$ to $t = ${d.T}$ s. Plot the displacement every quarter of a period.`,
-      response: { kind: 'graph', axes: ({ p }) => axes(p), expected: ({ p }) => points(p), markBy: 'points' },
+      response: { kind: 'graph', axes: ({ p }) => axes(p), expected: ({ p }) => points(p), markBy: 'points', join: 'none' },
       solution: ({ p, d }) => [
-        { text: `At $t = 0$ the mass is at its highest point, $x = +${d.A}$ cm. A quarter of a period later it passes through equilibrium, at half a period it is at $x = -${d.A}$ cm, then back through equilibrium and up to $+${d.A}$ cm after one period. The graph is a cosine curve.`, graph: { ...axes(p), series: [{ points: curve(p) }, { points: points(p), showPoints: true, dashed: true }] } },
+        { text: `At $t = 0$ the mass is at its highest point, $x = +${d.A}$ cm. A quarter of a period later it passes through equilibrium, at half a period it is at $x = -${d.A}$ cm, then back through equilibrium and up to $+${d.A}$ cm after one period. The graph is a cosine curve.`, graph: { ...axes(p), series: [{ points: curve(p) }, { points: points(p), markersOnly: true }] } },
       ],
       markscheme: ({ d }) => [
         { mark: `Starts at $x = +${d.A}$ cm at $t = 0$` },
@@ -83,19 +86,23 @@ export default defineQuestion({
     {
       label: '(c)',
       marks: 1,
-      prompt: () => 'At which times in the first period is the acceleration of the mass greatest?',
+      prompt: () => 'At which times in the first period is the magnitude of the acceleration of the mass greatest?',
       response: {
         kind: 'mcq',
         ordered: true,
         options: ({ d }) => [
-          { text: `$t = 0$, $t = ${Number(d.T) / 2}$ s and $t = ${d.T}$ s`, correct: true },
-          { text: `$t = ${Number(d.T) / 4}$ s and $t = ${(3 * Number(d.T)) / 4}$ s` },
+          { text: `$t = 0$, $t = ${sec(Number(d.T) / 2)}$ s and $t = ${d.T}$ s`, correct: true },
+          { text: `$t = ${sec(Number(d.T) / 4)}$ s and $t = ${sec((3 * Number(d.T)) / 4)}$ s` },
           { text: 'It is the same at all times.' },
-          { text: `Only at $t = ${Number(d.T) / 2}$ s` },
+          { text: `Only at $t = ${sec(Number(d.T) / 2)}$ s` },
         ],
       },
-      solution: () => [{ text: 'With $a = -\\omega^2x$, the acceleration is greatest where the displacement is greatest: at the top and the bottom of the motion, where the graph has its maxima and minimum.' }],
-      markscheme: () => [{ note: 'At the extremes of displacement (a ∝ −x).' }],
+      solution: ({ d }) => [
+        {
+          text: `With $a = -\\omega^2x$, the size of the acceleration is greatest where the displacement is greatest: at the top and the bottom of the motion, where the graph has its maxima and minimum. Its direction is always towards equilibrium, so it is upwards (positive) only at the bottom, $t = ${sec(Number(d.T) / 2)}$ s: that is when the upward acceleration is greatest.`,
+        },
+      ],
+      markscheme: () => [{ note: 'At the extremes of displacement (|a| ∝ |x|).' }],
     },
   ],
 });

@@ -74,6 +74,7 @@ export default defineQuestion({
         { mark: 'Energy equation with gravitational potential energy and work done by friction' },
         { mark: 'Both forces act over the whole distance from the release point' },
         { mark: tex`$s = ${fmtA(r.s)}\ ${u('m')}$` },
+        { note: 'Follow through from (a).' },
       ],
     },
     {

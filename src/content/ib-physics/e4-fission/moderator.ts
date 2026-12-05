@@ -11,10 +11,12 @@ const MODERATORS: Record<string, { name: string; A: number }> = {
 };
 /** Thermal neutron energy, eV. */
 const THERMAL = 0.025;
+/** Fraction of its kinetic energy a neutron keeps in a head-on elastic collision with a nucleus of mass A. */
+const fraction = (A: number) => ((A - 1) / (A + 1)) ** 2;
 
 export default defineQuestion({
   id: 'ibp-e4-moderator',
-  version: 1,
+  version: 2,
   title: 'Slowing neutrons down in a moderator',
   courses: ['ib-physics-sl'],
   topic: 'ibp.E.4',
@@ -29,14 +31,26 @@ export default defineQuestion({
     mod: { choices: Object.keys(MODERATORS), base: 'C' },
     E0: { min: 1, max: 2, step: 0.1, base: 2, dp: 1 },
   },
+  // The whole number of collisions is the same whether f is kept in full, to 4 s.f. or to 3 s.f.
+  constraint: (p) => {
+    const f = fraction(MODERATORS[p.mod as string].A);
+    const n = (ff: number) => Math.log((THERMAL * 1e-6) / p.E0) / Math.log(ff);
+    const exact = n(f);
+    return exact - Math.floor(exact) > 0.02 && [Number(f.toPrecision(4)), Number(f.toPrecision(3))].every((ff) => Math.ceil(n(ff)) === Math.ceil(exact));
+  },
 
   compute: (p, c) => {
     const A = MODERATORS[p.mod as string].A;
     const ratio = (A - 1) / (A + 1);
-    const f = ratio ** 2;
+    const f = fraction(A);
     const E1 = p.E0 * f; // MeV
-    const n = Math.log((THERMAL * 1e-6) / p.E0) / Math.log(c.carry(f, 'f', 3));
-    return { A, ratio, f, E1, n };
+    // Solving E0 fⁿ = 0.025 eV gives a number that is not whole; the least whole number of
+    // collisions that gets down to 0.025 eV is the next one up.
+    const x = Math.log((THERMAL * 1e-6) / p.E0) / Math.log(c.carry(f, 'f', 3));
+    const n = Math.ceil(Math.log((THERMAL * 1e-6) / p.E0) / Math.log(f));
+    const before = p.E0 * 1e6 * f ** (n - 1); // eV, after n − 1 collisions
+    const after = p.E0 * 1e6 * f ** n; // eV, after n collisions
+    return { A, ratio, f, E1, x, n, before, after };
   },
 
   stem: ({ d, p }) =>
@@ -59,16 +73,19 @@ export default defineQuestion({
     {
       label: '(b)',
       marks: 2,
-      prompt: () => `Estimate the number of such collisions needed to slow the neutron to a thermal energy of 0.025 eV.`,
-      response: { kind: 'numeric', answer: 'n', symbol: 'n', positive: true, tolerance: { rel: 0.03 } },
+      prompt: () => `Determine the least number of such collisions that reduces the kinetic energy of the neutron to the thermal energy of 0.025 eV or less.`,
+      response: { kind: 'numeric', answer: 'n', symbol: 'n', positive: true, integer: true },
       solution: ({ d, r }) => [
         {
-          text: 'After $n$ collisions the energy is $E_0 f^n$. Solve $E_0 f^n = 0.025$ eV using logarithms.',
-          math: tex`n = \frac{\ln(0.025 \times 10^{-6}/${d.E0})}{\ln ${fmtW(r.f)}} = ${fmtA(r.n)}`,
+          text: 'After $n$ collisions the energy is $E_0 f^n$. Solve $E_0 f^n = 0.025$ eV using logarithms, keeping at least 3 significant figures of $f$:',
+          math: tex`n = \frac{\ln(0.025 \times 10^{-6}/${d.E0})}{\ln ${fmtW(r.f)}} = ${fmtW(r.x)}`,
         },
-        { text: 'So roughly this many collisions, in practice more, because most collisions are not head-on.' },
+        {
+          text: `The number of collisions is a whole number. After ${r.n - 1} collisions the energy is still $${fmtA(r.before)}$ eV, above 0.025 eV; after ${r.n} it is $${fmtA(r.after)}$ eV. So the least number is ${r.n}.`,
+        },
+        { text: 'In practice more collisions are needed, because most collisions are not head-on.' },
       ],
-      markscheme: ({ r }) => [{ mark: '$E_0 f^n = 0.025$ eV, with consistent units' }, { mark: tex`$n \approx ${fmtA(r.n)}$` }],
+      markscheme: ({ r }) => [{ mark: '$E_0 f^n = 0.025$ eV, with consistent units' }, { mark: tex`$n = ${r.n}$, the next whole number above ${fmtW(r.x)}` }],
     },
     {
       label: '(c)',

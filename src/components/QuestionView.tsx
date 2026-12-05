@@ -400,13 +400,15 @@ function PartAnswer({ part, work, disabled, onChange, onClear, onCheck }: PartAn
             points={points}
             snap={r.snap}
             pointStatus={status}
+            joinPoints={r.join === 'lines'}
             onPointsChange={disabled ? undefined : (pts) => onChange({ kind: 'graph', points: pts })}
             title={`Drawing area: ${r.axes.y.label} against ${r.axes.x.label}`}
           />
           {!disabled && (
             <>
               <p className="muted small">
-                Drag the {r.start.length} points into place; they snap to the grid and are joined in order of time.{' '}
+                Drag the {r.start.length} points into place; they snap to the grid
+                {r.join === 'lines' ? ' and are joined from left to right.' : '. They mark points on a smooth curve, so they are not joined.'}{' '}
                 {r.markBy === 'points' ? 'Each point in the right place earns marks.' : 'Each straight section is marked separately.'} Keyboard: Tab to a point, then use the arrow keys.
               </p>
               <div className="answer-row">
@@ -509,7 +511,11 @@ export function Markscheme({ part, title }: { part: PartInstance; title?: string
     const right = r.options.find((o) => o.correct);
     if (right) extra.push({ mark: `Answer: **${right.letter}**` });
   }
-  if (r.kind === 'numeric') {
+  if (r.kind === 'numeric' && r.integer) {
+    const unit = r.unit ? `\\ ${unitTex(r.unit)}` : '';
+    const counts = [...new Set([r.range, ...r.altRanges].map((a) => Math.round(a.exact)))];
+    extra.push({ note: `Online marking: accepts only the whole number ${counts.map((n) => `$${n}${unit}$`).join(' or ')}.` });
+  } else if (r.kind === 'numeric') {
     const unit = r.unit ? `\\ ${unitTex(r.unit)}` : '';
     const span = (a: { lo: number; hi: number }) => {
       if (a.lo === a.hi) return `only $${fmtRange(a.lo, a.hi)[0]}${unit}$`;

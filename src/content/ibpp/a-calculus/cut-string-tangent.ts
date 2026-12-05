@@ -28,7 +28,7 @@ const point = (p: P) => {
 
 export default defineQuestion({
   id: 'ibpp-a5-cut-string-tangent',
-  version: 2,
+  version: 3,
   title: 'Cutting the string: circular motion and the tangent to a circle',
   courses: ['ibpp-physics-math'],
   topic: 'ibp.A.2',
@@ -57,7 +57,9 @@ export default defineQuestion({
     const { x0, y0, r } = point(p);
     const v = (2 * Math.PI * r) / p.T;
     const m = -x0 / y0;
-    const run = p.D / c.carry(m, 'm', 3);
+    const mc = c.carry(m, 'm', 3);
+    c.assume(mc !== 0); // a level path never reaches the wall
+    const run = p.D / mc;
     const xHit = x0 + run;
     const dxHit = c.carry(xHit, 'xHit', 3) - x0;
     const L = c.carry(Math.sqrt(dxHit ** 2 + p.D ** 2));
@@ -121,17 +123,17 @@ export default defineQuestion({
       label: '(d)',
       marks: 2,
       prompt: () => 'Find the $x$-coordinate of the point where the puck hits the wall.',
-      response: { kind: 'numeric', answer: 'xHit', symbol: 'x' },
+      response: { kind: 'numeric', answer: 'xHit', symbol: 'x', unit: 'm' },
       solution: ({ p, r }) => {
         const { x0, y0 } = point(p);
         const Y = Number((y0 + p.D).toFixed(6));
         return [
           { text: 'The path is the tangent line through P:', math: tex`y - ${y0} = ${fmtW(r.m)}\,(x - ${x0})` },
-          { text: `It meets the wall where $y = ${Y}$:`, math: tex`x = ${x0} + \frac{${Y} - ${y0}}{${fmtW(r.m)}} = ${x0} + (${fmtW(r.run)}) = ${fmtA(r.xHit)}` },
+          { text: `It meets the wall where $y = ${Y}$:`, math: tex`x = ${x0} + \frac{${Y} - ${y0}}{${fmtW(r.m)}} = ${x0} + (${fmtW(r.run)}) = ${fmtA(r.xHit)}\ ${u('m')}` },
           { text: 'The puck moves anticlockwise, so at P it is moving up and to the left: the $y$-coordinate increases, and the puck does reach the wall.' },
         ];
       },
-      markscheme: ({ r }) => [{ mark: 'Equation of the tangent through P, with $y$ set to the wall' }, { mark: tex`$x = ${fmtA(r.xHit)}$` }, { note: 'Allow ECF from (c).' }],
+      markscheme: ({ r }) => [{ mark: 'Equation of the tangent through P, with $y$ set to the wall' }, { mark: tex`$x = ${fmtA(r.xHit)}\ ${u('m')}$` }, { note: 'Allow ECF from (c).' }],
     },
     {
       label: '(e)',

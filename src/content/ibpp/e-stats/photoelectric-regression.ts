@@ -35,7 +35,7 @@ const voltages = (p: P) => METALS[p.metal].f.map((f, i) => Number((H_OVER_E * f 
 
 export default defineQuestion({
   id: 'ibpp-e4-photoelectric-regression',
-  version: 1,
+  version: 2,
   title: 'The Planck constant and a threshold frequency from a regression line',
   courses: ['ibpp-physics-math'],
   level: 'HL',
@@ -57,6 +57,7 @@ export default defineQuestion({
     const E = (IB.h * fLow) / IB.e;
     const { a, b } = regression(METALS[p.metal].f, voltages(p));
     const bc = c.carry(b, 'b', 3);
+    c.assume(bc > 0); // the stopping voltage rises with frequency; a carried gradient must too
     const h = IB.e * bc * 1e-14;
     const f0 = (-c.carry(a, undefined, 3) / bc) * 1e14;
     return { fLow, E, a, b, h, f0 };
@@ -72,7 +73,7 @@ export default defineQuestion({
     {
       label: '(a)',
       marks: 1,
-      prompt: ({ p }) => `Calculate, in eV, the energy of a photon of frequency ${METALS[p.metal].f[0].toFixed(1)} × 10¹⁴ Hz.`,
+      prompt: ({ p }) => `Calculate, in eV, the energy of a photon of frequency $${METALS[p.metal].f[0].toFixed(1)} \\times 10^{14}\\ \\mathrm{Hz}$.`,
       response: { kind: 'numeric', answer: 'E', symbol: 'E', unit: 'eV', positive: true },
       solution: ({ p, r }) => [{ math: tex`E = \frac{hf}{e} = \frac{6.63 \times 10^{-34} \times ${METALS[p.metal].f[0].toFixed(1)} \times 10^{14}}{1.60 \times 10^{-19}} = ${fmtA(r.E)}\ ${u('eV')}` }],
       markscheme: ({ r }) => [{ mark: tex`$E = hf = ${fmtA(r.E)}\ ${u('eV')}$` }],

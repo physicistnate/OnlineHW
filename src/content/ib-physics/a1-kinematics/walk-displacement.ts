@@ -1,12 +1,12 @@
 import { defineQuestion } from '../../../engine/define';
-import { fmtA, snapZero } from '../../../engine/numbers';
+import { fmtA } from '../../../engine/numbers';
 import { Q, tex, unitTex as u } from '../../../engine/units';
 
 const walking = (d: number, t: number) => d / t >= 0.8 && d / t <= 2.2;
 
 export default defineQuestion({
   id: 'ibp-a1-walk-displacement',
-  version: 1,
+  version: 2,
   title: 'Distance and displacement on a walk',
   courses: ['ib-physics-sl'],
   topic: 'ibp.A.1',
@@ -30,14 +30,15 @@ export default defineQuestion({
     const dist = p.d1 + p.d2;
     const disp = p.d1 - p.d2;
     const vavg = c.carry(disp, 'disp') / (p.t1 + p.t2);
-    // Walking straight back covers a distance equal to the size of the displacement.
-    const back = c.carry(disp, 'disp');
+    // Walking straight back covers a distance equal to the size of the displacement (a
+    // student who gave (b) the wrong sign still walks a positive distance back).
+    const back = Math.abs(c.carry(disp, 'disp'));
     const totalDist = c.carry(dist, 'dist') + back;
     const T = p.t1 + p.t2 + p.t3;
     const speedAll = totalDist / T;
-    const dispAll = snapZero(disp - back, disp, back);
-    const velAll = dispAll / T;
-    return { dist, disp, vavg, back, totalDist, T, speedAll, dispAll, velAll };
+    // Back at the start: zero displacement, so zero average velocity, whatever (b) said.
+    const velAll = 0;
+    return { dist, disp, vavg, back, totalDist, T, speedAll, velAll };
   },
 
   stem: ({ d }) =>

@@ -80,7 +80,7 @@ export default defineQuestion({
       label: '(d)',
       marks: 2,
       prompt: ({ d }) =>
-        `Melting ice changes the planet’s albedo by $\\Delta a = ${Number(d.da) > 0 ? '+' : ''}${d.da}$. Use differentials to estimate the change in its equilibrium temperature.`,
+        `${Number(d.da) < 0 ? 'Melting ice darkens the planet’s surface' : 'Spreading ice and fresh snow brighten the planet’s surface'}, changing its albedo by $\\Delta a = ${Number(d.da) > 0 ? '+' : ''}${d.da}$. Use differentials to estimate the change in its equilibrium temperature.`,
       response: { kind: 'numeric', answer: 'dT', symbol: '\\Delta T_p', unit: 'K' },
       solution: ({ d, r }) => [
         {
@@ -88,7 +88,12 @@ export default defineQuestion({
           math: tex`\frac{dT_p}{da} = -\frac{C}{4}(1 - a)^{-3/4} = -\frac{T_p}{4(1 - a)}`,
         },
         { math: tex`\Delta T_p \approx -\frac{T_p}{4(1 - a)}\,\Delta a = -\frac{${fmtW(r.T)}}{4 \times (1 - ${d.a})} \times (${d.da}) = ${fmtA(r.dT)}\ ${u('K')}` },
-        { text: 'A darker surface absorbs more starlight and warms the planet, which melts more ice: a positive feedback.' },
+        {
+          text:
+            Number(d.da) < 0
+              ? 'A darker surface absorbs more starlight and warms the planet, which melts more ice: a positive feedback.'
+              : 'A brighter surface reflects more starlight and cools the planet, which lets more ice form: the same positive feedback, working towards a colder planet.',
+        },
       ],
       markscheme: ({ r }) => [{ mark: '$dT_p/da = -T_p/4(1 - a)$' }, { mark: tex`$\Delta T_p = ${fmtA(r.dT)}\ ${u('K')}$, with the correct sign` }, { note: 'Allow follow-through from (c).' }],
     },

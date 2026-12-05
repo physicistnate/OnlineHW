@@ -94,7 +94,7 @@ export default defineQuestion({
       response: { kind: 'numeric', answer: 'lam2', symbol: '\\lambda', unit: 'nm', positive: true },
       solution: ({ d, r }) => [
         { text: 'Measuring across several fringes reduces the uncertainty in $s$.', math: tex`s = \frac{${d.X}}{5} = ${Number(d.X) / 5}\ \mathrm{mm}` },
-        { math: tex`\lambda = \frac{sd}{D} = \frac{${Number(d.X) / 5} \times 10^{-3} \times ${d.d} \times 10^{-3}}{${d.D}} = ${fmtA(r.lam2)}\ ${u('nm')}` },
+        { math: tex`\lambda = \frac{sd}{D} = \frac{${Number(d.X) / 5} \times 10^{-3} \times ${d.d} \times 10^{-3}}{${d.D}} = ${fmtW(r.lam2 * 1e-9)}\ \mathrm{m} = ${fmtA(r.lam2)}\ ${u('nm')}` },
       ],
       markscheme: ({ r }) => [{ mark: '$s$ = distance ÷ 5' }, { mark: tex`$\lambda = ${fmtA(r.lam2)}\ ${u('nm')}$` }],
     },

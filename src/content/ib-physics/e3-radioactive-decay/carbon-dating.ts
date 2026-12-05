@@ -68,7 +68,7 @@ export default defineQuestion({
         { math: tex`\lambda = \frac{${fmtW(r.lam)}}{3.16 \times 10^{7}} = ${fmtW(r.lamS)}\ ${u('s-1')}` },
         { math: tex`N = \frac{A}{\lambda} = \frac{${d.Aliv}}{${fmtW(r.lamS)}} = ${fmtA(r.N)}` },
       ],
-      markscheme: ({ r }) => [{ mark: '$A = \\lambda N$ with $\\lambda$ in s⁻¹' }, { mark: tex`$N = ${fmtA(r.N)}$` }],
+      markscheme: ({ r }) => [{ mark: '$A = \\lambda N$ with $\\lambda$ in s⁻¹' }, { mark: tex`$N = ${fmtA(r.N)}$` }, { note: 'Allow ECF from (a).' }],
     },
     {
       label: '(d)',

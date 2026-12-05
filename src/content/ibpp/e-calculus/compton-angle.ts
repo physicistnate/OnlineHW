@@ -19,7 +19,7 @@ const RAD = Math.PI / 180;
 
 export default defineQuestion({
   id: 'ibpp-e5-compton-angle',
-  version: 1,
+  version: 2,
   title: 'Compton scattering: how the scattered energy changes with angle',
   courses: ['ibpp-physics-math'],
   level: 'HL',
@@ -65,7 +65,7 @@ export default defineQuestion({
       prompt: ({ p }) => `Calculate the change in wavelength of a photon scattered through ${p.theta}°.`,
       response: { kind: 'numeric', answer: 'dLam', symbol: '\\Delta\\lambda', unit: 'pm', positive: true },
       solution: ({ p, r }) => [
-        { text: 'The Compton formula from the data booklet:', math: tex`\Delta\lambda = \frac{h}{m_ec}(1 - \cos\theta) = \frac{6.63 \times 10^{-34}}{9.11 \times 10^{-31} \times 3.00 \times 10^{8}} \times (1 - \cos ${p.theta}^{\circ}) = ${fmtA(r.dLam)}\ ${u('pm')}` },
+        { text: 'The Compton formula from the data booklet:', math: tex`\Delta\lambda = \frac{h}{m_ec}(1 - \cos\theta) = \frac{6.63 \times 10^{-34}}{9.11 \times 10^{-31} \times 3.00 \times 10^{8}} \times (1 - \cos ${p.theta}^{\circ}) = ${fmtW(r.dLam * 1e-12)}\ ${u('m')} = ${fmtA(r.dLam)}\ ${u('pm')}` },
       ],
       markscheme: ({ r }) => [{ mark: tex`$\Delta\lambda = ${fmtA(r.dLam)}\ ${u('pm')}$` }],
     },
@@ -83,12 +83,12 @@ export default defineQuestion({
       label: '(c)',
       marks: 2,
       prompt: ({ p }) => `Find $\\dfrac{dE^{\\prime}}{d\\theta}$ at $\\theta = ${p.theta}°$, in keV per radian.`,
-      response: { kind: 'numeric', answer: 'dE', symbol: '\\dfrac{dE^{\\prime}}{d\\theta}' },
+      response: { kind: 'numeric', answer: 'dE', symbol: '\\dfrac{dE^{\\prime}}{d\\theta}', unit: 'keV rad-1' },
       solution: ({ p, r }) => [
         { text: 'Write $E^{\\prime} = E_0\\left(1 + \\varepsilon(1 - \\cos\\theta)\\right)^{-1}$ with $\\varepsilon = \\dfrac{E_0}{m_ec^2}$, and use the chain rule:', math: tex`\frac{dE^{\prime}}{d\theta} = -E_0\left(1 + \varepsilon(1 - \cos\theta)\right)^{-2} \times \varepsilon\sin\theta = -\frac{E_0\,\varepsilon\sin\theta}{\left(1 + \varepsilon(1 - \cos\theta)\right)^2}` },
-        { math: tex`\frac{dE^{\prime}}{d\theta} = -\frac{${SOURCES[p.src].E} \times ${fmtW(r.eps)} \times \sin ${p.theta}^{\circ}}{${fmtW(r.den)}^2} = ${fmtA(r.dE)}\ \text{keV per radian}` },
+        { math: tex`\frac{dE^{\prime}}{d\theta} = -\frac{${SOURCES[p.src].E} \times ${fmtW(r.eps)} \times \sin ${p.theta}^{\circ}}{${fmtW(r.den)}^2} = ${fmtA(r.dE)}\ ${u('keV rad-1')}` },
       ],
-      markscheme: ({ r }) => [{ mark: 'Chain rule, with the derivative of $\\cos\\theta$ as $-\\sin\\theta$' }, { mark: tex`$${fmtA(r.dE)}$ keV per radian` }],
+      markscheme: ({ r }) => [{ mark: 'Chain rule, with the derivative of $\\cos\\theta$ as $-\\sin\\theta$' }, { mark: tex`$${fmtA(r.dE)}\ ${u('keV rad-1')}$` }],
     },
     {
       label: '(d)',

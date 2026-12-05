@@ -100,7 +100,7 @@ export default defineQuestion({
       },
       solution: () => [
         {
-          text: 'By definition $dE/dt = P(t)$: the power is the rate of energy use (the fundamental theorem of calculus applied to (a)). $\\dfrac{P_{\\max}}{\\tau}e^{-t/\\tau}$ is $dP/dt$, how fast the power itself is rising, and the last expression is $E(t)$.',
+          text: 'By definition $dE/dt = P(t)$: the power is the rate of energy use (the fundamental theorem of calculus applied to (a)). $\\dfrac{P_{\\max}}{\\tau}e^{-t/\\tau}$ is $dP/dt$, how fast the power itself is rising; $P_{\\max}\\left[t - \\tau\\left(1 - e^{-t/\\tau}\\right)\\right]$ is the energy $E(t)$ itself; and $P_{\\max}\\,t$ is the energy the data center would have used if it had run at full power from the start.',
         },
       ],
       markscheme: () => [{ note: 'dE/dt = P(t).' }],

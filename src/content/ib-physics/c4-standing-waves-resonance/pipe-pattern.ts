@@ -80,7 +80,7 @@ export default defineQuestion({
       marks: 3,
       prompt: ({ p }) =>
         `On the axes, show how the amplitude of oscillation of the air varies along the pipe. Plot a point at every displacement node and every displacement antinode from $x = 0$ to $x = ${p.L}$ m (${points(p).length} points), including both ends.`,
-      response: { kind: 'graph', axes: ({ p }) => axes(p), expected: ({ p }) => points(p), markBy: 'points' },
+      response: { kind: 'graph', axes: ({ p }) => axes(p), expected: ({ p }) => points(p), markBy: 'points', join: 'none' },
       solution: ({ p }) => {
         const pts = points(p);
         const nodes = pts.filter(([, a]) => a === 0).map(([x]) => x);
@@ -93,7 +93,7 @@ export default defineQuestion({
           },
           {
             text: `Nodes and antinodes alternate, a quarter of a wavelength apart. Here: nodes at $x = ${nodes.join(',\\ ')}$ m and antinodes at $x = ${antinodes.join(',\\ ')}$ m.`,
-            graph: { ...axes(p), series: [{ points: envelope(p) }, { points: pts, showPoints: true, dashed: true }] },
+            graph: { ...axes(p), series: [{ points: envelope(p) }, { points: pts, markersOnly: true }] },
           },
         ];
       },
