@@ -8,9 +8,10 @@ import { studentInstance } from '../store/studentData';
 import { fmtRange } from '../engine/numbers';
 import { Tex } from '../components/Tex';
 import { href } from '../router';
-import { useAssignments } from '../store/assignments';
+import { baseMcqOrderOf, useAssignments } from '../store/assignments';
 import { useQuestionWork, workIdFor } from '../store/progress';
 import { studentKey } from '../store/session';
+import { KEY_NAMES } from '../config/site';
 
 const NAMES = ['alex', 'sam', 'jordan', 'priya', 'mateo', 'aisha', 'liam', 'mei', 'noah', 'zara', 'kofi', 'elena'];
 
@@ -28,9 +29,11 @@ export function PreviewPage({ id, query }: { id: string; query: URLSearchParams 
   const sKey = studentKey(classCode || 'DEMO', username || 'student');
   const seed = template && mode === 'student' ? seedFor(sKey, assignmentKey, template.id) : null;
   // A student's version uses the numbers pinned for them in this browser, if any (same as the student view).
+  // The base version of a saved assignment uses the option order its printed papers have.
+  const order = baseMcqOrderOf(assignments.find((a) => a.id === assignmentKey));
   const instance = useMemo(
-    () => (template ? (mode === 'student' ? studentInstance(template, sKey, assignmentKey, false) : instantiate(template, null)) : null),
-    [template, mode, sKey, assignmentKey],
+    () => (template ? (mode === 'student' ? studentInstance(template, sKey, assignmentKey, false) : instantiate(template, null, order)) : null),
+    [template, mode, sKey, assignmentKey, order],
   );
   const { work, update, reset } = useQuestionWork(`preview|${seed ?? 'base'}`, 'preview', template ? workIdFor(template) : id);
 
@@ -110,7 +113,7 @@ export function PreviewPage({ id, query }: { id: string; query: URLSearchParams 
           </label>
           <label className="switch">
             <input type="checkbox" checked={showMarkscheme} onChange={(e) => setShowMarkscheme(e.target.checked)} />
-            <span>Markscheme</span>
+            <span>{KEY_NAMES[template.style]}</span>
           </label>
           <button className="btn btn-sm btn-ghost" onClick={reset}>
             Reset answers

@@ -10,6 +10,7 @@ import { useEffect, useState } from 'react';
 import { ASSIGNMENT_DEFAULTS } from '../config/site';
 import { DEFAULT_COURSE_ID } from '../content/catalog';
 import { getQuestion, questionsForTopic } from '../content/registry';
+import type { BaseMcqOrder } from '../engine/instance';
 import { readJson, subscribe, writeJson } from './storage';
 
 /** When students can see worked solutions and markschemes (always with their own numbers). */
@@ -39,6 +40,8 @@ export const DEFAULT_SETTINGS: AssignmentSettings = {
 export interface AssignmentItem {
   id: string;
   version: number;
+  /** Which archived revision, when a build reused a version number (see QuestionTemplate.build). */
+  build?: string;
 }
 
 export interface Assignment {
@@ -49,6 +52,17 @@ export interface Assignment {
   createdAt: string;
   settings: AssignmentSettings;
   builtIn?: boolean;
+  /**
+   * Order of the multiple-choice options on the base (printed) paper. Assignments saved
+   * before the mixed order was introduced have none: they keep the written order, so a
+   * paper printed then still matches a key printed now.
+   */
+  baseMcqOrder?: BaseMcqOrder;
+}
+
+/** The base paper's option order for an assignment (the mixed order when there is none). */
+export function baseMcqOrderOf(a: Assignment | undefined): BaseMcqOrder {
+  return a ? (a.baseMcqOrder ?? 'authored') : 'mixed';
 }
 
 export const SAMPLE_ID = 'sample-a1';
@@ -63,6 +77,7 @@ function sample(): Assignment {
     createdAt: '2026-11-25T00:00:00.000Z',
     settings: { ...DEFAULT_SETTINGS, ...readJson<Partial<AssignmentSettings>>('sample-settings', {}) },
     builtIn: true,
+    baseMcqOrder: 'mixed',
   };
 }
 
@@ -99,8 +114,29 @@ export function createAssignment(title: string, courseId: string, questionIds: s
     items: itemsFor(questionIds),
     createdAt: new Date().toISOString(),
     settings,
+    baseMcqOrder: 'mixed',
   };
   return writeJson('assignments', [...saved(), a]) ? a : null;
+}
+
+/**
+ * Replaces a saved assignment's title, questions and settings. Questions it already had
+ * keep the version they were assigned with; new ones are pinned to the current version.
+ * Returns false if the assignment cannot be changed (the sample) or storage failed.
+ */
+export function updateAssignment(id: string, title: string, courseId: string, questionIds: string[], settings: AssignmentSettings): boolean {
+  const list = saved();
+  const existing = list.find((a) => a.id === id);
+  if (!existing) return false;
+  const pinned = new Map(existing.items.map((it) => [it.id, it]));
+  const items = questionIds.flatMap((qid) => {
+    const kept = pinned.get(qid);
+    return kept ? [kept] : itemsFor([qid]);
+  });
+  return writeJson(
+    'assignments',
+    list.map((a) => (a.id === id ? { ...a, title: title.trim() || a.title, courseId, items, settings } : a)),
+  );
 }
 
 /** Changes an assignment's settings. Returns false if the browser refused to store them. */

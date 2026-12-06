@@ -4,7 +4,7 @@
 import { answerRanges, computeAnswerRanges, computeDisplayPath, padRange, primaryConstants } from './calc';
 import { baseParams, displayParams, generateParams } from './params';
 import { rngFromString, shuffled } from './rng';
-import type { AnyTemplate, Ctx, GraphSpec, McqOptionInstance, PartInstance, QuestionInstance, ResponseInstance } from './types';
+import type { AnswerRange, AnyTemplate, Ctx, GraphSpec, McqOptionInstance, PartInstance, QuestionInstance, ResponseInstance } from './types';
 
 /** Seed string for one student, one assignment, one question. */
 export function seedFor(studentKey: string, assignmentKey: string, templateId: string): string {
@@ -32,12 +32,28 @@ function startPoints(axes: GraphSpec, count: number, snap: { x: number; y: numbe
 }
 
 /**
- * Builds a question instance.
- * @param seed  null for the base version (the template's base values, options unshuffled),
- *              otherwise a seed string from seedFor().
+ * The order of multiple-choice options in the base version (the printed paper):
+ *   'mixed'    each question's own fixed order, so the correct answers are spread over
+ *              A–D (the default);
+ *   'authored' the order the options are written in, which usually puts the correct
+ *              answer first. Assignments saved before the mixed order existed keep it,
+ *              so a paper printed then still matches its key.
+ * Options marked `ordered` (labels in order) keep the written order either way.
  */
-export function instantiate(template: AnyTemplate, seed: string | null): QuestionInstance {
-  if (seed === null) return buildInstance(template, baseParams(template.params), null);
+export type BaseMcqOrder = 'mixed' | 'authored';
+
+/** Accepted range clipped to the largest possible value (a probability stops at 1). */
+function clip(range: AnswerRange, max: number | undefined): AnswerRange {
+  return max === undefined ? range : { ...range, hi: Math.min(range.hi, max) };
+}
+
+/**
+ * Builds a question instance.
+ * @param seed  null for the base version (the template's base values), otherwise a seed
+ *              string from seedFor().
+ */
+export function instantiate(template: AnyTemplate, seed: string | null, baseMcqOrder: BaseMcqOrder = 'mixed'): QuestionInstance {
+  if (seed === null) return buildInstance(template, baseParams(template.params), null, false, baseMcqOrder);
   const generated = generateParams(template.params, rngFromString(seed), template.constraint);
   return buildInstance(template, generated.values, seed, generated.fellBack);
 }
@@ -45,13 +61,15 @@ export function instantiate(template: AnyTemplate, seed: string | null): Questio
 /**
  * Builds a question instance from explicit parameter values. Used by instantiate(),
  * by the tests (every parameter combination), and later for numbers saved per student.
- * `seed` only affects the order of multiple-choice options (null = printed order).
+ * `seed` only affects the order of multiple-choice options (null = the base version's
+ * order, see BaseMcqOrder).
  */
 export function buildInstance(
   template: AnyTemplate,
   params: Record<string, number | string>,
   seed: string | null = null,
   usedFallbackParams = false,
+  baseMcqOrder: BaseMcqOrder = 'mixed',
 ): QuestionInstance {
   const display = displayParams(template.params, params);
   const report = computeAnswerRanges(template.compute, params, template.style);
@@ -73,16 +91,22 @@ export function buildInstance(
           kind: 'numeric',
           answer: spec.answer,
           symbol: spec.symbol,
-          unit: spec.unit,
+          unit: typeof spec.unit === 'function' ? spec.unit(ctx) : spec.unit,
           positive: spec.positive,
-          range: padRange(main, spec.tolerance),
-          altRanges: alternatives.map((r) => padRange(r, spec.tolerance)),
+          integer: spec.integer,
+          max: spec.max,
+          range: clip(padRange(main, spec.tolerance), spec.max),
+          altRanges: alternatives.map((r) => clip(padRange(r, spec.tolerance), spec.max)),
         };
         break;
       }
       case 'mcq': {
+        // Keys name the options as written, so saved choices survive any reordering.
         const authored = spec.options(ctx).map((o, i) => ({ key: `o${i}`, text: o.text, cells: o.cells, correct: !!o.correct }));
-        const ordered = seed === null ? authored : shuffled(authored, rngFromString(`${seed}::mcq::${id}`));
+        const ordered =
+          spec.ordered || (seed === null && baseMcqOrder === 'authored')
+            ? authored
+            : shuffled(authored, rngFromString(seed === null ? `base::${template.id}::mcq::${id}` : `${seed}::mcq::${id}`));
         const options: McqOptionInstance[] = ordered.map((o, i) => ({ ...o, letter: LETTERS[i] }));
         response = { kind: 'mcq', columns: spec.columns, options };
         break;
@@ -95,7 +119,16 @@ export function buildInstance(
         const expected = spec.expected(ctx);
         const snap = spec.snap ?? { x: axes.x.minor ?? axes.x.major, y: axes.y.minor ?? axes.y.major };
         const tolerance = spec.tolerance ?? { x: snap.x / 2, y: snap.y / 2 };
-        response = { kind: 'graph', axes, expected, snap, tolerance, start: startPoints(axes, expected.length, snap) };
+        response = {
+          kind: 'graph',
+          axes,
+          expected,
+          snap,
+          tolerance,
+          start: startPoints(axes, expected.length, snap),
+          markBy: spec.markBy ?? 'segments',
+          join: spec.join ?? 'lines',
+        };
         break;
       }
     }
@@ -121,6 +154,7 @@ export function buildInstance(
     stem: template.stem?.(ctx),
     figure: template.figure?.(ctx),
     parts,
+    extensions: (template.extensions ?? []).map((x) => ({ prompt: x.prompt(ctx), marks: x.marks, lines: x.lines, markscheme: x.markscheme(ctx) })),
     totalMarks: parts.reduce((sum, p) => sum + p.marks, 0),
     usedFallbackParams,
   };

@@ -1,9 +1,11 @@
 /**
  * Shared helpers for the question checks.
  */
+import { splitMath } from '../src/engine/markup';
 import { parseNumber } from '../src/engine/numbers';
 import { isChoice, rangeValues, type ParamSpecs } from '../src/engine/params';
 import { rngFromString } from '../src/engine/rng';
+import type { QuestionInstance } from '../src/engine/types';
 
 const SUPERSCRIPT: Record<string, string> = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
 
@@ -88,4 +90,40 @@ export const SAMPLE_SIZE = 3_000;
 /** The combinations the sweep checks: all of them for a small grid, a seeded sample otherwise. */
 export function combosToCheck(specs: ParamSpecs): Iterable<Record<string, number | string>> {
   return gridSize(specs) <= EXHAUSTIVE_LIMIT ? everyCombo(specs) : sampleCombos(specs, SAMPLE_SIZE);
+}
+
+/**
+ * LaTeX left outside maths, where it would be printed literally: "about 8.18\times 10^{-3}"
+ * in a sentence shows the backslash and braces (review 11). Checks the text between $…$.
+ */
+export function texOutsideMaths(text: string | undefined): string[] {
+  if (!text) return [];
+  return splitMath(text)
+    .filter((s) => s.type === 'text')
+    .flatMap((s) => {
+      const m = s.value.match(/\\[a-zA-Z]+|\\[,;!]|\^\{|_\{/);
+      return m ? [`"${m[0]}" outside maths in "${s.value.slice(Math.max(0, m.index! - 25), m.index! + 25)}"`] : [];
+    });
+}
+
+/** Every piece of text in an instance (stem, prompts, options, solutions, keys), with where it is. */
+export function instanceTexts(inst: QuestionInstance): [where: string, text: string | undefined][] {
+  const out: [string, string | undefined][] = [['stem', inst.stem]];
+  inst.extensions.forEach((x, i) => {
+    out.push([`extension ${i + 1}`, x.prompt]);
+    x.markscheme.forEach((l) => out.push([`extension ${i + 1} key`, 'mark' in l ? l.mark : l.note]));
+  });
+  for (const part of inst.parts) {
+    const at = part.label || 'main';
+    out.push([`${at} prompt`, part.prompt]);
+    if (part.response.kind === 'mcq') {
+      for (const o of part.response.options) {
+        out.push([`${at} option ${o.letter}`, o.text]);
+        (o.cells ?? []).forEach((cell) => out.push([`${at} option ${o.letter}`, cell]));
+      }
+    }
+    part.solution.forEach((s) => out.push([`${at} solution`, s.text]));
+    part.markscheme.forEach((l) => out.push([`${at} key`, 'mark' in l ? l.mark : l.note]));
+  }
+  return out;
 }
