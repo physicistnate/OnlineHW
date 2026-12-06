@@ -1439,6 +1439,12 @@ for everyone; it is what printed worksheets use unless you pick a student.
 Top level
   README.md                 Short overview and quick start.
   PROJECT_GUIDE.txt         This file.
+  CLAUDE.md                 Standing instructions Claude Code reads at the start of
+                            every session (workflow, commands, content rules, the
+                            revision rule); points here for detail.
+  .claude/skills/           Saved procedures Claude Code can run: review-fix (a
+                            review round), add-question (new questions) and
+                            verify (which checks to run).
   FUTURE_FEATURES.md        The "eventually" list: features planned for later.
   package.json              Project name, commands (dev/test/build), libraries.
   package-lock.json         Exact library versions (keeps installs repeatable).
