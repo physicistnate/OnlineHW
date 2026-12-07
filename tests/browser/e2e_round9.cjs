@@ -1,7 +1,8 @@
-// Browser checks for round 9: Theme D (D.1–D.4) in the bank and on the home page, every new
-// IB and IB++ question rendering cleanly, the velocity selector, the IB++ Theme D problems in
-// the two-subject filter, the 2% minimum allowance when answers are checked, maths that keeps
-// its backslash commands (× not "imes"), and maths that stays inside its box.
+// Browser checks for round 9: Theme D (D.1–D.4) in the bank and on the home page, every Theme D
+// IB and IB++ question rendering cleanly (including the ten more in each topic, some of them
+// one-part multiple choice), the velocity selector, the IB++ Theme D problems in the
+// two-subject filter, the 2% minimum allowance when answers are checked, maths that keeps its
+// backslash commands (× not "imes"), and maths that stays inside its box.
 // Run against the built site: npm run build && npm run preview, then node tests/browser/e2e_round9.cjs
 const { chromium } = require('playwright');
 const BASE = 'http://localhost:4173/';
@@ -9,10 +10,19 @@ const problems = [];
 const expect = (cond, msg) => { console.log(cond ? '  ✓' : '  ✗ FAIL:', msg); if (!cond) problems.push(msg); };
 
 const THEME_D = {
-  'ibp-d1': ['field-at-altitude', 'satellite-orbits', 'binary-neutral-point', 'comet-kepler', 'orbit-energy', 'potential-graph'],
-  'ibp-d2': ['coulomb-line', 'millikan-drop', 'field-two-charges', 'charging-and-fields', 'van-de-graaff', 'potential-profile'],
-  'ibp-d3': ['electron-deflection', 'proton-circle', 'velocity-selector', 'fine-beam-tube', 'wire-force', 'parallel-wires'],
-  'ibp-d4': ['flux-coil', 'faraday-graph', 'moving-rod', 'lenz-magnet', 'generator'],
+  'ibp-d1': ['field-at-altitude', 'inverse-square-mcq', 'surface-gravity', 'field-lines-mcq', 'earth-moon-spacecraft',
+    'binary-neutral-point', 'satellite-orbits', 'kepler-third-law-mcq', 'jupiter-moons', 'comet-kepler', 'black-hole-star',
+    'orbit-energy', 'orbital-energy-mcq', 'escape-launch', 'earth-moon-potential', 'potential-graph'],
+  'ibp-d2': ['coulomb-line', 'hanging-spheres', 'touching-spheres-mcq', 'millikan-drop', 'induction-spheres-mcq',
+    'charging-and-fields', 'field-two-charges', 'right-angle-field', 'sphere-breakdown', 'plates-dust',
+    'magnetic-field-lines-mcq', 'van-de-graaff', 'potential-two-charges', 'dipole-midpoint-mcq', 'equipotentials',
+    'potential-profile'],
+  'ibp-d3': ['electron-deflection', 'electron-gun', 'proton-stopping', 'proton-circle', 'force-direction-mcq',
+    'particle-paths-mcq', 'cyclotron', 'fine-beam-tube', 'velocity-selector', 'selector-mcq', 'thomson-e-m', 'wire-force',
+    'rail-launcher', 'parallel-wires', 'parallel-wires-scaling-mcq', 'three-wires'],
+  'ibp-d4': ['flux-coil', 'flux-angle-mcq', 'door-earth-field', 'search-coil', 'faraday-graph', 'coils-emf-mcq',
+    'moving-rod', 'aircraft-wings', 'coil-enters-field', 'falling-rod', 'lenz-magnet', 'lenz-ring-mcq', 'eddy-brake-mcq',
+    'generator', 'bicycle-dynamo'],
   'ibpp-d4': ['millikan-statistics', 'selector-normal', 'phone-magnetometer', 'isotope-peaks', 'hydrogen-pdf'],
   'ibpp-d5': ['kepler-linear', 'tidal-gradient', 'deflection-tangent', 'debye-field', 'poisson-sphere', 'rod-ode', 'rc-plates'],
 };
@@ -54,13 +64,13 @@ const IDS = Object.entries(THEME_D).flatMap(([prefix, names]) => names.map((n) =
   console.log('Home page');
   await go('#/');
   const status = await p.locator('.status-card').innerText();
-  expect(status.includes('IB Physics · Theme D Fields: D.1 Gravitational fields: 6 questions (2 HL only)'), 'status lists Theme D, starting with D.1');
-  expect(status.includes('D.4 Induction: 5 questions (HL only)'), 'status lists D.4 as HL only');
+  expect(status.includes('IB Physics · Theme D Fields: D.1 Gravitational fields: 16 questions (5 HL only)'), 'status lists Theme D, starting with D.1');
+  expect(status.includes('D.4 Induction: 15 questions (HL only)'), 'status lists D.4 as HL only');
   expect(status.includes('IB++ Physics/Math (trial): 32 IB Physics problems') && status.includes('for Themes A, D and E'), 'status lists the 32 IB++ problems for Themes A, D and E');
   expect((await p.locator('.feature-grid').innerText()).includes('within 2% of the exact answer'), 'the marking feature mentions the 2% allowance');
 
   console.log('Theme D in the bank: SL without D.4 and HL-only questions, HL with them');
-  for (const [topic, n] of [['ibp.D.1', 4], ['ibp.D.2', 4], ['ibp.D.3', 6]]) {
+  for (const [topic, n] of [['ibp.D.1', 11], ['ibp.D.2', 11], ['ibp.D.3', 16]]) {
     const got = await cards('ib-physics-sl', topic);
     expect(got === n, `SL ${topic}: ${n} questions (${got})`);
   }
@@ -68,7 +78,7 @@ const IDS = Object.entries(THEME_D).flatMap(([prefix, names]) => names.map((n) =
   await p.waitForSelector('.topic-head');
   const slSide = await p.locator('.side-topic').allInnerTexts();
   expect(!slSide.some((t) => t.includes('Induction')), 'SL has no D.4 Induction topic');
-  for (const [topic, n] of [['ibp.D.1', 6], ['ibp.D.2', 6], ['ibp.D.3', 6], ['ibp.D.4', 5]]) {
+  for (const [topic, n] of [['ibp.D.1', 16], ['ibp.D.2', 16], ['ibp.D.3', 16], ['ibp.D.4', 15]]) {
     const got = await cards('ib-physics-hl', topic);
     expect(got === n, `HL ${topic}: ${n} questions (${got})`);
   }
@@ -81,7 +91,9 @@ const IDS = Object.entries(THEME_D).flatMap(([prefix, names]) => names.map((n) =
     const errs = await p.locator('.katex-error').count();
     const parts = await p.locator('.part').count();
     const lost = LOST.test(await visibleText());
-    if (errs > 0 || parts < 4 || lost) bad.push(`${id} (maths errors ${errs}, parts ${parts}${lost ? ', a lost backslash' : ''})`);
+    // Standalone multiple choice has one part; every other Theme D question has at least three.
+    const fewest = id.endsWith('-mcq') ? 1 : 3;
+    if (errs > 0 || parts < fewest || lost) bad.push(`${id} (maths errors ${errs}, parts ${parts}${lost ? ', a lost backslash' : ''})`);
   }
   expect(bad.length === 0, `${IDS.length} questions render with no maths errors or lost commands${bad.length ? ': ' + bad.join(', ') : ''}`);
   await go('#/q/ibp-d4-generator');

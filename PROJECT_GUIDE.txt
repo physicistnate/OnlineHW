@@ -39,7 +39,7 @@ listed as Physics/Math). HL includes every SL topic and question plus the
 HL-only topics (A.4, A.5, B.4, D.4, E.2); a question marked level 'HL'
 appears only in HL.
 
-Questions so far (278, 1668 marks): A.1 Kinematics (22), A.2 Forces and
+Questions so far (318, 1848 marks): A.1 Kinematics (22), A.2 Forces and
 momentum (25, two of them HL only), A.3 Work, energy and power (23), A.4
 Rigid body mechanics (10, an HL-only topic), A.5 Galilean and special
 relativity (10, an HL-only topic), B.1 Thermal energy transfers (6), B.2
@@ -47,13 +47,13 @@ Greenhouse effect (5), B.3 Gas laws (6), B.4 Thermodynamics (5, an HL-only
 topic), B.5 Current and circuits (7), C.1 Simple harmonic motion (9, three
 HL only), C.2 Wave model (7), C.3 Wave phenomena (8, two HL only), C.4
 Standing waves and resonance (8, one HL only), C.5 Doppler effect (9, three
-HL only), D.1 Gravitational fields (6, two HL only), D.2 Electric and
-magnetic fields (6, two HL only), D.3 Motion in electromagnetic fields (6),
-D.4 Induction (5, an HL-only topic), E.1 Structure of the atom (7, three HL
-only), E.2 Quantum physics (5, an HL-only topic), E.3 Radioactive decay (7,
-three HL only), E.4 Fission (6), E.5 Fusion and stars (6), AP Unit 3 (10),
-University Physics I Topic 3 (10), University Modern Physics (12) and IB++
-Physics/Math (32). The IB guide has no additional higher level
+HL only), D.1 Gravitational fields (16, five HL only), D.2 Electric and
+magnetic fields (16, five HL only), D.3 Motion in electromagnetic fields
+(16), D.4 Induction (15, an HL-only topic), E.1 Structure of the atom (7,
+three HL only), E.2 Quantum physics (5, an HL-only topic), E.3 Radioactive
+decay (7, three HL only), E.4 Fission (6), E.5 Fusion and stars (6),
+AP Unit 3 (10), University Physics I Topic 3 (10), University Modern Physics
+(12) and IB++ Physics/Math (32). The IB guide has no additional higher level
 understandings in A.1, A.2 or A.3; the one HL difference in A.2 is
 collisions and explosions in two dimensions, which has its own HL-only
 standard (A.2.10) and two questions. A.4 and A.5 are HL-only topics in full.
@@ -834,91 +834,230 @@ superposition (C.3), the meaning of amplitude, angular frequency and period
 and open ends (C.4), waves on strings and in pipes (C.4) and music (C.1,
 C.4).
 
-D.1 Gravitational fields: 6 questions (42 marks), in bank order
+D.1 Gravitational fields: 16 questions (89 marks), in bank order
    1. Gravitational field strength at the    g = GM/r² at the space station, the
       height of the International Space      force on an astronaut, g as a
       Station                                percentage of g at the surface, why
                                              astronauts float, 6 marks
-   2. Satellite orbits and Kepler's third    Earth or Mars: orbit radius from the
+   2. How the gravitational force changes    multiple choice: F ∝ m₁m₂/r² with
+      with the masses and the distance       both masses and the distance changed,
+                                             1 mark
+   3. Gravity on the Moon, Mars, Mercury and g = GM/R² at the surface, the weight
+      Titan                                  of a rover, the height of a rock
+                                             thrown upwards (uses A.1), g at a
+                                             height of one radius, 7 marks
+   4. Gravitational field lines around the   multiple choice: radial field lines,
+      Earth                                  almost uniform close to the surface,
+                                             1 mark
+   5. A spacecraft between the Earth and the g due to the Earth and due to the
+      Moon: the resultant gravitational      Moon, the resultant with a sign
+      field                                  convention, the force on the
+                                             spacecraft, 6 marks
+   6. The gravitational field between two    force between two stars, the
+      stars                                  resultant field halfway, the point
+                                             of zero field in AU, 7 marks
+   7. Satellite orbits and Kepler's third    Earth or Mars: orbit radius from the
       law                                    period, height in km, orbital speed,
                                              the period at twice the radius,
                                              7 marks
-   3. The gravitational field between two    force between two stars, the
-      stars                                  resultant field halfway, the point
-                                             of zero field in AU, 7 marks
-   4. A comet's orbit and Kepler's laws      extension (the IB guide calculates
+   8. The period of a satellite further out: multiple choice: T² ∝ r³ for an orbit
+      Kepler's third law                     of several times the radius, 1 mark
+   9. Jupiter's moons: the mass of Jupiter   the mass of Jupiter from Io's orbit,
+      and Kepler's third law                 Callisto's period in days (two
+                                             methods), g at the surface, Io's
+                                             orbital speed, 8 marks
+  10. A comet's orbit and Kepler's laws      extension (the IB guide calculates
       (extension: an elliptical orbit)       only circular orbits): speed at
                                              aphelion (second law), why
                                              the speed changes, the period from
                                              the semi-major axis, where it
                                              spends its time, 6 marks
-   5. Raising a satellite's orbit:           HL: potential in MJ kg⁻¹, total
+  11. Weighing the black hole at the centre  the mass from a star's orbital speed
+      of the Milky Way                       and radius (in AU), in solar masses,
+                                             the period in years, the field at the
+                                             orbit (two methods), 6 marks
+  12. Raising a satellite's orbit:           HL: potential in MJ kg⁻¹, total
       potential, orbital energy and escape   energy, energy to raise the orbit,
       speed                                  escape speed, the effect of drag,
                                              10 marks
-   6. Field strength and work from a graph   HL: V at the surface, g from the
+  13. Kinetic, potential and total energy of HL: multiple choice (table):
+      a satellite in a circular orbit        Eₚ = −2Eₖ and E = −Eₖ, 1 mark
+  14. Launching a probe from an airless      HL: V at the surface, the escape
+      world: potential, escape speed and     speed, the gain in potential energy
+      launch speed                           to a height of one radius, the launch
+                                             speed (two methods), 8 marks
+  15. Between the Earth and the Moon: the    HL: the point of zero field, the
+      potential where the field is zero, and potential there and at the Earth's
+      the energy to get there                surface in MJ kg⁻¹, the least energy
+                                             and launch speed to reach it (two
+                                             methods), 8 marks
+  16. Field strength and work from a graph   HL: V at the surface, g from the
       of gravitational potential             gradient of a tangent, W = mΔV,
                                              spacing of equipotentials, 6 marks
 
-D.2 Electric and magnetic fields: 6 questions (39 marks), in bank order
+D.2 Electric and magnetic fields: 16 questions (84 marks), in bank order
    1. Coulomb's law: the resultant force on  force of A on B, the resultant and
       a charge between two others            its direction, where the force is
                                              zero, 7 marks
-   2. Millikan's oil drop: a charge held     E = V/d, the drop's charge, its
+   2. Two charged spheres hanging from       the electric force from the angle of
+      threads: Coulomb's law and equilibrium the threads (uses A.2), the
+                                             separation, the charge on each
+                                             sphere, what happens when one charge
+                                             doubles, 6 marks
+   3. The force between two charged spheres  multiple choice (table): the charge
+      after they touch                       shared on contact, the new force and
+                                             whether they repel, 1 mark
+   4. Millikan's oil drop: a charge held     E = V/d, the drop's charge, its
       still between parallel plates          electrons, which plate is positive,
                                              what Millikan showed, 6 marks
-   3. The electric field between a positive  E from one charge, the resultant at
-      and a negative charge                  the midpoint, the force on an
-                                             electron, field lines, 6 marks
-   4. Sharing charge, charging by            charge shared on contact, electrons
+   5. Charging two touching spheres by       multiple choice (table): the charges
+      induction                              left on two spheres separated beside
+                                             a charged rod, 1 mark
+   6. Sharing charge, charging by            charge shared on contact, electrons
       induction, and magnetic field patterns moved, the fields of a solenoid and
                                              a straight wire, 6 marks
-   5. The potential of a Van de Graaff       HL: V = kQ/r, a proton's potential
+   7. The electric field between a positive  E from one charge, the resultant at
+      and a negative charge                  the midpoint, the force on an
+                                             electron, field lines, 6 marks
+   8. The resultant electric field of two    E = kq/r² from each charge, the
+      charges at right angles                resultant by Pythagoras, its angle to
+                                             one side, 7 marks
+   9. The field around a charged metal       E at the surface and 10 cm away (two
+      sphere, and the most charge it can     methods), the largest charge before
+      hold                                   the air breaks down, the electrons
+                                             removed, 7 marks
+  10. A charged dust particle between the    E = V/d, the charge from a number of
+      plates of a smoke precipitator         electrons, the electric force
+                                             compared with the weight, the plate
+                                             it moves to, 6 marks
+  11. Magnetic field lines of magnets, wires multiple choice: closed loops, inside
+      and solenoids                          a bar magnet from south to north,
+                                             1 mark
+  12. The potential of a Van de Graaff       HL: V = kQ/r, a proton's potential
       dome: energy and speed of charged      energy and its speed far away, work
       particles                              on an electron, inside the dome,
                                              8 marks
-   6. Electric field strength from a graph   HL: E = −ΔV/Δx from a V–x graph, a
+  13. Electric potential of two point        HL: V = Σkq/r at two points, W = qΔV,
+      charges, and the work done moving a    the electric potential energy of the
+      charge                                 pair, 7 marks
+  14. Field and potential midway between     HL: multiple choice (table): the
+      equal and opposite charges             fields add, the potential is zero,
+                                             1 mark
+  15. Equipotential surfaces around a point  HL: the radii of two equipotentials,
+      charge and the potential gradient      their spacing, the average field from
+                                             ΔV/Δr, the work on an alpha particle,
+                                             why equal steps spread out, 8 marks
+  16. Electric field strength from a graph   HL: E = −ΔV/Δx from a V–x graph, a
       of potential                           region of zero field, W = qΔV for an
                                              alpha particle, 6 marks
 
-D.3 Motion in electromagnetic fields: 6 questions (40 marks), in bank order
+D.3 Motion in electromagnetic fields: 16 questions (86 marks), in bank order
    1. An electron beam deflected between     E = V/d, acceleration, time between
       parallel plates                        the plates, deflection in mm, twice
                                              the speed, 7 marks
-   2. A proton moving in a circle in a       qvB, radius, period, why the kinetic
+   2. Electrons accelerated across the gap   eV = ½mv², the speed, E = V/d, the
+      of an electron gun                     acceleration, the time across the gap
+                                             (three methods, uses A.1), 8 marks
+   3. A proton slowed down and turned back   E = V/d, the deceleration, the
+      by a uniform electric field            stopping distance in mm (two
+                                             methods), the time to return (uses
+                                             A.1), 7 marks
+   4. A proton moving in a circle in a       qvB, radius, period, why the kinetic
       magnetic field                         energy stays the same, twice the
                                              speed, 7 marks
-   3. A velocity selector between charged    E between the plates, v = E/B,
-      plates, then a mass spectrometer       faster ions, the radius for neon-20,
-                                             the gap to neon-22, 8 marks
-   4. Measuring e/m for the electron with a  v from eV = ½mv², the predicted
+   5. The direction of the magnetic force on multiple choice: the direction of the
+      a moving charge                        force on an electron, opposite to
+                                             qv × B for a positive charge, 1 mark
+   6. Radii of the paths of different        multiple choice: r = mv/qB at equal
+      particles in the same magnetic field   kinetic energy, a ratio of radii,
+                                             1 mark
+   7. Protons in a cyclotron: frequency,     f = qB/2πm in MHz, the greatest speed
+      final speed and energy                 from the radius of the dees, the
+                                             kinetic energy in MeV, why the
+                                             frequency stays fixed, 7 marks
+   8. Measuring e/m for the electron with a  v from eV = ½mv², the predicted
       fine beam tube                         radius, e/m from a measured radius,
                                              four times the voltage, 7 marks
-   5. The force on a current-carrying wire,  BIL, BIL sin θ, the direction, the
+   9. A velocity selector between charged    E between the plates, v = E/B,
+      plates, then a mass spectrometer       faster ions, the radius for neon-20,
+                                             the gap to neon-22, 8 marks
+  10. Which particles pass straight through  multiple choice: v = E/B whatever the
+      a velocity selector?                   charge or mass, 1 mark
+  11. Measuring e/m for electrons with       E = V/d, v = E/B, e/mₑ from the
+      crossed electric and magnetic fields   accelerating potential difference,
+                                             the radius with the electric field
+                                             off, 7 marks
+  12. The force on a current-carrying wire,  BIL, BIL sin θ, the direction, the
       and a current balance                  current that holds a small mass,
                                              6 marks
-   6. Forces between parallel currents in a  F/L = μ₀I₁I₂/2πr, the force on a
+  13. A model rail launcher: the force on a  F = BIL, the acceleration, the launch
+      current in a magnetic field            speed (two methods, uses A.1), the
+                                             current for a higher speed, 6 marks
+  14. Forces between parallel currents in a  F/L = μ₀I₁I₂/2πr, the force on a
       substation                             length, attraction and equal forces,
                                              twice the separation, 5 marks
+  15. Changing the currents and separation   multiple choice (table):
+      of two parallel wires                  F/L ∝ I₁I₂/r, and attraction or
+                                             repulsion, 1 mark
+  16. Three parallel wires: the resultant    the force per unit length from each
+      force on the middle wire               outer wire, the resultant with a sign
+                                             convention, where the resultant is
+                                             zero, 7 marks
 
-D.4 Induction (HL only): 5 questions (33 marks), in bank order
+D.4 Induction (HL only): 15 questions (75 marks), in bank order
    1. Magnetic flux, flux linkage and the    Φ = BA cos θ, NΦ, the average emf as
       emf of a turning coil                  the coil turns, a coil slid through
                                              a uniform field, 6 marks
-   2. Faraday's law from a graph of a        emf from the gradient of a B–t
+   2. Flux linkage of a coil at an angle to  multiple choice: NBA cos θ when the
+      the field                              angle given is between the field and
+                                             the plane of the coil, 1 mark
+   3. Flux through a door frame in the       the horizontal component from the
+      Earth's magnetic field                 angle of dip, the flux through the
+                                             closed frame, the average emf as the
+                                             door opens, why the vertical
+                                             component adds nothing, 6 marks
+   4. Measuring a magnetic field with a flip the change in flux linkage from the
+      coil                                   charge (Q = NΔΦ/R), B in mT, the
+                                             average emf, turning it over twice as
+                                             fast (table), 6 marks
+   5. Faraday's law from a graph of a        emf from the gradient of a B–t
       changing magnetic field                graph, no emf in a steady field, the
                                              current as the field falls, its size
                                              and direction, 6 marks
-   3. A rod moving on rails: induced emf,    BvL, the current, the force BIL to
+   6. Comparing the emfs induced in two      multiple choice: ε = NA ΔB/Δt with
+      coils in the same changing field       more turns and a smaller radius,
+                                             1 mark
+   7. A rod moving on rails: induced emf,    BvL, the current, the force BIL to
       current, force and power               keep it moving, P = Fv = I²R, Lenz's
                                              law and energy, 7 marks
-   4. A magnet falling through a coil:       Lenz's law, the average emf, the
+   8. The emf between the wingtips of an     the vertical component from the angle
+      aircraft in the Earth's magnetic field of dip, ε = BvL with that component,
+                                             which wingtip is at the higher
+                                             potential, 5 marks
+   9. A square coil pulled into a magnetic   ε = NBvL, the current, the force at
+      field: emf, current, force and energy  constant speed, the thermal energy
+                                             (two methods), 7 marks
+  10. A rod falling between vertical rails   the current when BIL balances the
+      reaches a terminal speed               weight (uses A.2), the emf, the
+                                             terminal speed, the power (two
+                                             methods), why it stops accelerating,
+                                             8 marks
+  11. A magnet falling through a coil:       Lenz's law, the average emf, the
       Lenz's law, emf and charge             charge NΔΦ/R, the emf–time graph, a
                                              higher drop, 7 marks
-   5. The alternating emf of a simple        ω from rev/min, ε₀ = NBAω, the emf
+  12. Lenz's law: a magnet pulled away from  multiple choice (table): the induced
+      a hanging ring                         current, and the ring pulled towards
+                                             the magnet, 1 mark
+  13. Eddy currents: a solid and a slotted   multiple choice: slots break up the
+      metal pendulum                         loops of eddy current, 1 mark
+  14. The alternating emf of a simple        ω from rev/min, ε₀ = NBAω, the emf
       generator                              at an angle, where the emf is
                                              largest, turning twice as fast,
                                              7 marks
+  15. A bicycle dynamo: angular velocity,    ω from the bicycle's speed and the
+      peak emf and frequency                 drive wheel, ε₀ = NBAω, the
+                                             frequency, the speed for a given peak
+                                             emf, 6 marks
 
 E.1 Structure of the atom: 7 questions (39 marks), in bank order
    1. The Geiger–Marsden experiment and      conclusions from the scattering,
@@ -1845,13 +1984,26 @@ src/content: questions and the syllabus they are tagged with
   ib-physics/d1-gravitational-fields/ … d4-induction/ (one file per question;
                             index.ts sets the order; HL-only questions have
                             courses ['ib-physics-hl'] and level 'HL')
-    D.1: field-at-altitude, satellite-orbits, binary-neutral-point,
-         comet-kepler, orbit-energy (HL), potential-graph (HL).
-    D.2: coulomb-line, millikan-drop, field-two-charges, charging-and-fields,
-         van-de-graaff (HL), potential-profile (HL).
-    D.3: electron-deflection, proton-circle, velocity-selector,
-         fine-beam-tube, wire-force, parallel-wires.
-    D.4: flux-coil, faraday-graph, moving-rod, lenz-magnet, generator.
+    D.1: field-at-altitude, inverse-square-mcq, surface-gravity,
+         field-lines-mcq, earth-moon-spacecraft, binary-neutral-point,
+         satellite-orbits, kepler-third-law-mcq, jupiter-moons, comet-kepler,
+         black-hole-star, orbit-energy (HL), orbital-energy-mcq (HL),
+         escape-launch (HL), earth-moon-potential (HL), potential-graph (HL).
+    D.2: coulomb-line, hanging-spheres, touching-spheres-mcq, millikan-drop,
+         induction-spheres-mcq, charging-and-fields, field-two-charges,
+         right-angle-field, sphere-breakdown, plates-dust,
+         magnetic-field-lines-mcq, van-de-graaff (HL),
+         potential-two-charges (HL), dipole-midpoint-mcq (HL),
+         equipotentials (HL), potential-profile (HL).
+    D.3: electron-deflection, electron-gun, proton-stopping, proton-circle,
+         force-direction-mcq, particle-paths-mcq, cyclotron, fine-beam-tube,
+         velocity-selector, selector-mcq, thomson-e-m, wire-force,
+         rail-launcher, parallel-wires, parallel-wires-scaling-mcq,
+         three-wires.
+    D.4: flux-coil, flux-angle-mcq, door-earth-field, search-coil,
+         faraday-graph, coils-emf-mcq, moving-rod, aircraft-wings,
+         coil-enters-field, falling-rod, lenz-magnet, lenz-ring-mcq,
+         eddy-brake-mcq, generator, bicycle-dynamo.
   ib-physics/constants.ts   Data-booklet constants (c, e, h, mₑ, u, k, ε₀, μ₀,
                             G, the Earth, σ, Wien, R₀, pc, ly, AU, the Sun, R,
                             k_B, N_A, the solar constant, 0 °C = 273 K).
@@ -2074,8 +2226,11 @@ tests (run with: npm test)
                             Unit 3, University Topic 3 and Modern Physics
                             standard has a question without later topics, that
                             every Theme A topic has at least five calculation
-                            and five multiple-choice questions, and that each
-                            course's questions stay in that course.
+                            and five multiple-choice questions, that every
+                            Theme D topic has at least ten questions in SL (15
+                            in HL) with three or more standalone multiple
+                            choice, and that each course's questions stay in
+                            that course.
   review5.test.ts           Review 5 and round 6: follow-through in the fixed
                             questions, key names by style, papers that mix
                             courses, and editing a saved assignment.
@@ -2309,10 +2464,16 @@ Content (each batch on its own branch and pull request)
       SL and HL standard of B.1–B.5 (B.4 is HL only), including the Earth's
       energy balance, a p–V cycle and graphs for absolute zero, a filament
       lamp and internal resistance.
-  [x] Theme D Fields: 23 questions covering every SL and HL standard of
+  [x] Theme D Fields: 63 questions covering every SL and HL standard of
       D.1–D.4 (D.4 is HL only), including a velocity selector before a mass
       spectrometer, graphs of potential and of a changing field, and a
       generator.
+  [x] Theme D, more choice: ten more questions in each of D.1–D.4, at
+      least three of them multiple choice in every topic (seven SL and three
+      HL in D.1 and D.2, ten SL in D.3, ten in the HL-only D.4), including
+      Jupiter's moons, the black hole at the centre of the Milky Way, a
+      cyclotron, a rail launcher, a rod falling to a terminal speed and a
+      bicycle dynamo.
   [x] IB++ Physics/Math (trial): 32 physics-led questions that need IB
       Mathematics, for Themes A, D and E with Topics 4 and 5 (three SL and
       two to four HL for each pairing), with a two-subject standards chooser.
