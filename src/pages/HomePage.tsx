@@ -31,7 +31,9 @@ export function HomePage() {
   // IB Physics questions only (HL includes every SL question); IB++ questions share these topics.
   const ib = (topicId: string) => questionsForTopic(topicId, IB_PHYSICS_HL.id);
   const withQuestions = topics.filter((t) => questionsForTopic(t.id, IB_PHYSICS_SL.id).length > 0);
-  const hlOnlyToCome = allTopics(IB_PHYSICS_HL).filter((t) => t.hlOnly && ib(t.id).length === 0).length;
+  const hlOnly = allTopics(IB_PHYSICS_HL).filter((t) => t.hlOnly);
+  const hlOnlyStarted = hlOnly.filter((t) => ib(t.id).length > 0).length;
+  const themeA = allTopics(IB_PHYSICS_HL).filter((t) => t.id.startsWith('ibp.A.'));
   const themeB = allTopics(IB_PHYSICS_HL).filter((t) => t.id.startsWith('ibp.B.'));
   const themeC = allTopics(IB_PHYSICS_HL).filter((t) => t.id.startsWith('ibp.C.'));
   const themeD = allTopics(IB_PHYSICS_HL).filter((t) => t.id.startsWith('ibp.D.'));
@@ -78,8 +80,8 @@ export function HomePage() {
           <div className="stat">
             <div className="stat-num">{COURSES.length} courses</div>
             <div className="stat-label">
-              IB Physics SL &amp; HL ({withQuestions.length} of {topics.length} SL topics started · {hlOnlyToCome} HL-only topics to come), AP Physics C: Mechanics,
-              University Physics I, University Modern Physics and IB++ Physics/Math
+              IB Physics SL &amp; HL ({withQuestions.length} of {topics.length} SL topics and {hlOnlyStarted} of {hlOnly.length} HL-only topics started),
+              AP Physics C: Mechanics, University Physics I, University Modern Physics and IB++ Physics/Math
             </div>
           </div>
         </div>
@@ -102,9 +104,8 @@ export function HomePage() {
             <ul>
               <li>Question engine: seeded randomization, rounding-aware marking, error carried forward</li>
               <li>
-                IB Physics · A.1 Kinematics: {ib('ibp.A.1').length} questions; A.2 Forces and momentum: {ib('ibp.A.2').length} questions (
-                {hlCount('ibp.A.2')} HL only); A.3 Work, energy and power: {ib('ibp.A.3').length} questions.
-                Calculation, graph reading and drawing, and multiple choice, all marked by the computer
+                IB Physics · Theme A Space, time and motion: {themeCounts(themeA)}, including rotation and rolling, Lorentz transformations and muon
+                decay. Calculation, graph reading and drawing, and multiple choice, all marked by the computer
               </li>
               <li>
                 IB Physics · Theme B The particulate nature of matter: {themeCounts(themeB)}, including energy balance of the Earth, a p–V cycle and
@@ -145,7 +146,7 @@ export function HomePage() {
           <div>
             <h4 className="next">Coming next</h4>
             <ul>
-              <li>The HL-only topics A.4 and A.5; more AP and university units if the trial units work well</li>
+              <li>More AP and university units if the trial units work well</li>
               <li>Supabase database: real teacher and student accounts, classes, saved work across devices, server-side marking and deadlines</li>
               <li>Teacher gradebook by class, assignment, student and standard</li>
               <li>Hosting on a host school networks allow (Cloudflare Pages or Netlify)</li>

@@ -39,33 +39,35 @@ listed as Physics/Math). HL includes every SL topic and question plus the
 HL-only topics (A.4, A.5, B.4, D.4, E.2); a question marked level 'HL'
 appears only in HL.
 
-Questions so far (228, 1483 marks): A.1 Kinematics (12), A.2 Forces and
-momentum (15, two of them HL only), A.3 Work, energy and power (13), B.1
-Thermal energy transfers (6), B.2 Greenhouse effect (5), B.3 Gas laws (6),
-B.4 Thermodynamics (5, an HL-only topic), B.5 Current and circuits (7), C.1
-Simple harmonic motion (9, three HL only), C.2 Wave model (7), C.3 Wave
-phenomena (8, two HL only), C.4 Standing waves and resonance (8, one HL
-only), C.5 Doppler effect (9, three HL only), D.1 Gravitational fields (6,
-two HL only), D.2 Electric and magnetic fields (6, two HL only), D.3 Motion
-in electromagnetic fields (6), D.4 Induction (5, an HL-only topic), E.1
-Structure of the atom (7, three HL only), E.2 Quantum physics (5, an HL-only
-topic), E.3 Radioactive decay (7, three HL only), E.4 Fission (6), E.5
-Fusion and stars (6), AP Unit 3 (10), University Physics I Topic 3 (10),
-University Modern Physics (12) and IB++ Physics/Math (32). The IB guide has
-no additional higher level understandings in A.1, A.2 or A.3; the one HL
-difference in A.2 is collisions and explosions in two dimensions, which has
-its own HL-only standard (A.2.10) and question. In Theme E the HL
-understandings are in E.1 (nuclear radius, closest approach, the Bohr
-model), E.3 (nuclear stability, the decay constant) and the whole of E.2;
-each has HL-only standards and questions. In Theme D they are in D.1
-(gravitational potential and potential energy, potential gradients, escape
-speed and orbital energy, atmospheric drag), D.2 (electric potential and
-potential energy, potential gradients, work) and the whole of D.4. Theme B's
-only HL content is the whole of B.4. In Theme C the HL understandings are in
-C.1 (the phase angle, x = x₀ sin(ωt + φ) and the energy equations), C.3
-(single-slit diffraction and diffraction gratings) and C.5 (the Doppler
-equations for sound); the HL question in C.4 is HL because it uses E.2.
-HL-only standards are hidden in SL courses.
+Questions so far (278, 1668 marks): A.1 Kinematics (22), A.2 Forces and
+momentum (25, two of them HL only), A.3 Work, energy and power (23), A.4
+Rigid body mechanics (10, an HL-only topic), A.5 Galilean and special
+relativity (10, an HL-only topic), B.1 Thermal energy transfers (6), B.2
+Greenhouse effect (5), B.3 Gas laws (6), B.4 Thermodynamics (5, an HL-only
+topic), B.5 Current and circuits (7), C.1 Simple harmonic motion (9, three
+HL only), C.2 Wave model (7), C.3 Wave phenomena (8, two HL only), C.4
+Standing waves and resonance (8, one HL only), C.5 Doppler effect (9, three
+HL only), D.1 Gravitational fields (6, two HL only), D.2 Electric and
+magnetic fields (6, two HL only), D.3 Motion in electromagnetic fields (6),
+D.4 Induction (5, an HL-only topic), E.1 Structure of the atom (7, three HL
+only), E.2 Quantum physics (5, an HL-only topic), E.3 Radioactive decay (7,
+three HL only), E.4 Fission (6), E.5 Fusion and stars (6), AP Unit 3 (10),
+University Physics I Topic 3 (10), University Modern Physics (12) and IB++
+Physics/Math (32). The IB guide has no additional higher level
+understandings in A.1, A.2 or A.3; the one HL difference in A.2 is
+collisions and explosions in two dimensions, which has its own HL-only
+standard (A.2.10) and two questions. A.4 and A.5 are HL-only topics in full.
+In Theme E the HL understandings are in E.1 (nuclear radius, closest
+approach, the Bohr model), E.3 (nuclear stability, the decay constant) and
+the whole of E.2; each has HL-only standards and questions. In Theme D they
+are in D.1 (gravitational potential and potential energy, potential
+gradients, escape speed and orbital energy, atmospheric drag), D.2 (electric
+potential and potential energy, potential gradients, work) and the whole of
+D.4. Theme B's only HL content is the whole of B.4. In Theme C the HL
+understandings are in C.1 (the phase angle, x = x₀ sin(ωt + φ) and the
+energy equations), C.3 (single-slit diffraction and diffraction gratings)
+and C.5 (the Doppler equations for sound); the HL question in C.4 is HL
+because it uses E.2. HL-only standards are hidden in SL courses.
 
 One assignment can mix questions from any courses and topics (section 3,
 "Assignment builder").
@@ -282,88 +284,242 @@ Marking rules (one policy, online and on paper):
   - Unreadable input (including a wrong unit typed after the number) is
     reported as unreadable, not as wrong, and does not use up a try.
 
-A.1 Kinematics: 12 questions (61 marks), in bank order
+A.1 Kinematics: 22 questions (97 marks), in bank order
    1. Distance and displacement on a walk    distance, displacement, average speed
                                              and velocity; a zero answer, 7 marks
-   2. Uniformly accelerating train           calculation (suvat), two methods, 4 marks
-   3. Reaction time and stopping distance    calculation + multiple choice, 5 marks
-   4. Accelerating an electron               suvat in scientific notation, two
+   2. Average speed and average velocity for multiple choice (table): average
+      a round trip                           speed from the total time, zero
+                                             average velocity, 1 mark
+   3. Uniformly accelerating train           calculation (suvat), two methods, 4 marks
+   4. Reaction time and stopping distance    calculation + multiple choice, 5 marks
+   5. Accelerating an electron               suvat in scientific notation, two
                                              methods, 6 marks
-   5. Speed of a falling object              multiple choice, 1 mark
-   6. Velocity–time graph for a cyclist      graph reading + calculation, 5 marks
-   7. Instantaneous velocity from an s–t     tangent gradient, average velocity,
+   6. Speed of a falling object              multiple choice, 1 mark
+   7. A police car catches a speeding car    catch-up time, distance (two
+                                             methods), speed, greatest gap (two
+                                             methods), 6 marks
+   8. Distance travelled in a later second   multiple choice: distances in
+      of uniform acceleration                successive seconds rise as 1 : 3 : 5,
+                                             1 mark
+   9. A ball thrown upwards from a balcony   maximum height, time to the ground
+                                             (one quadratic or two stages), impact
+                                             speed (two methods), 7 marks
+  10. A model rocket: powered flight, then   speed and height when the motor
+      free flight                            stops, maximum height, time to fall
+                                             back, 6 marks
+  11. Velocity–time graph for a cyclist      graph reading + calculation, 5 marks
+  12. A sprinter in a 100 m race             acceleration, distance while
+                                             accelerating, total time, average
+                                             speed, 5 marks
+  13. Instantaneous velocity from an s–t     tangent gradient, average velocity,
       graph                                  multiple choice, 6 marks
-   8. Drawing a v–t graph for a lift         graph drawing + area, 5 marks
-   9. Projectile at the highest point        multiple choice (table), 1 mark
-  10. Ball kicked across level ground        multi-part: components, height,
+  14. Drawing a v–t graph for a lift         graph drawing + area, 5 marks
+  15. Projectile at the highest point        multiple choice (table), 1 mark
+  16. Time for a projectile to reach its     multiple choice: v sin θ/g, 1 mark
+      highest point
+  17. One ball dropped, one thrown           multiple choice (table): time to land
+      horizontally                           and speed on landing, 1 mark
+  18. Ball kicked across level ground        multi-part: components, height,
                                              range, air resistance (table), 8 marks
-  11. Stone thrown horizontally from a cliff time, distance, impact speed (two
+  19. Stone thrown horizontally from a cliff time, distance, impact speed (two
                                              methods) and angle, 9 marks
-  12. A skydiver reaching terminal speed     graph reading + multiple choice, 4 marks
+  20. A shot put released above the ground   velocity components, maximum height,
+                                             time of flight (a quadratic), range,
+                                             7 marks
+  21. A skydiver reaching terminal speed     graph reading + multiple choice, 4 marks
+  22. Rising and falling with air resistance multiple choice (table): time and
+                                             acceleration up and down (uses A.2),
+                                             1 mark
 
-A.2 Forces and momentum: 15 questions (83 marks), in bank order
+A.2 Forces and momentum: 25 questions (121 marks), in bank order
    1. Standing on scales in a lift           Newton's laws, normal force, which-row
                                              multiple choice, 6 marks
-   2. Pulling a crate across a floor         static and dynamic friction, F = ma, 6 marks
-   3. A probe landing on Mars                weight in another field, thrust, F = ma,
+   2. Forces on a person in an accelerating  multiple choice: which forces form a
+      lift                                   Newton's third law pair, 1 mark
+   3. Pulling a crate across a floor         static and dynamic friction, F = ma, 6 marks
+   4. Static and dynamic friction on a       multiple choice (table): friction
+      pushed crate                           below and above the limit, 1 mark
+   5. A block on a rough table pulled by a   friction, acceleration of connected
+      hanging mass                           bodies, tension (two methods), speed
+                                             (uses A.1), 6 marks
+   6. A box slides down a rough slope        normal force, weight component,
+                                             acceleration (two methods), time
+                                             (uses A.1), 6 marks
+   7. A probe landing on Mars                weight in another field, thrust, F = ma,
                                              stopping with suvat, 7 marks
-   4. A spring, a metal block and buoyancy   Hooke's law from a graph, equilibrium,
+   8. A spring, a metal block and buoyancy   Hooke's law from a graph, equilibrium,
                                              buoyancy, 7 marks
-   5. Measuring viscosity with a falling     weight, buoyancy, Stokes' law at
+   9. Two springs side by side and end to    multiple choice (table): Hooke's law
+      end                                    for springs in parallel and in
+                                             series, 1 mark
+  10. Measuring viscosity with a falling     weight, buoyancy, Stokes' law at
       ball                                   terminal speed, 6 marks
-   6. Railway trucks that couple together    momentum, coupling, buffer force (two
+  11. Terminal speeds of two spheres in oil  multiple choice: Stokes' law,
+                                             terminal speed ∝ r², 1 mark
+  12. Railway trucks that couple together    momentum, coupling, buffer force (two
                                              methods), impulse, 6 marks
-   7. Two skaters push apart                 total momentum zero, recoil, average
+  13. Two skaters push apart                 total momentum zero, recoil, average
                                              force, Newton's third law, 6 marks
-   8. A collision between two trolleys       momentum, a velocity that can be
+  14. A skater throws a ball at an angle     multiple choice: recoil from the
+                                             horizontal component of momentum,
+                                             1 mark
+  15. A collision between two trolleys       momentum, a velocity that can be
                                              negative, kinetic energy (A.3), 6 marks
-   9. Kinetic energy after an explosion      multiple choice (uses A.3), 1 mark
-  10. A ball rebounds from a wall            change of momentum with a sign change,
+  16. Kinetic energy after an explosion      multiple choice (uses A.3), 1 mark
+  17. A bullet embeds itself in a block on a momentum, deceleration from friction,
+      rough floor                            sliding distance (uses A.1), average
+                                             force (two methods), 8 marks
+  18. A ball rebounds from a wall            change of momentum with a sign change,
                                              average force, directions, 5 marks
-  11. Force–time graph for a kick            impulse as area, average force (two
+  19. Force–time graph for a kick            impulse as area, average force (two
                                              methods), multiple choice, 6 marks
-  12. A car going round a bend               centripetal acceleration and force,
+  20. How a drone holds itself up            force as rate of change of momentum:
+                                             mass of air per second, acceleration,
+                                             5 marks
+  21. A car going round a bend               centripetal acceleration and force,
                                              friction, maximum speed, ω, 7 marks
-  13. Centripetal acceleration from the      multiple choice, 1 mark
+  22. A fairground swing ride                conical pendulum: tension, speed (two
+                                             methods), period, centripetal
+                                             acceleration (two methods), 8 marks
+  23. Centripetal acceleration from the      multiple choice, 1 mark
       period
-  14. A firework shell explodes into three   HL only: momentum in two dimensions,
+  24. A firework shell explodes into three   HL only: momentum in two dimensions,
       pieces                                 6 marks
-  15. A glancing collision on an air table   HL only: momentum in two dimensions,
+  25. A glancing collision on an air table   HL only: momentum in two dimensions,
                                              kinetic energy (A.3), 7 marks
-Questions marked "uses A.3" (or, for the skydiver, A.2) need ideas from a
-later topic: by default they are left out of A.1/A.2 lists (section 3).
+Questions marked "uses A.3" (or, for the skydiver and the ball rising and
+falling with air resistance, A.2) need ideas from a later topic: by default
+they are left out of A.1/A.2 lists (section 3). A.2 questions 5, 6, 7, 11
+and 17 also use A.1 (the equations of motion or terminal speed), so they
+appear in "Combine topics" for A.1 + A.2.
 
-A.3 Work, energy and power: 13 questions (85 marks), in bank order
+A.3 Work, energy and power: 23 questions (122 marks), in bank order
    1. Pulling a sledge with a rope at an     W = Fs cos θ (the dot product), forces
       angle                                  that do no work, friction, power, 5 marks
-   2. A crate slides down a rough ramp       GPE from the height, work against
+   2. Force and work pushing a box up a ramp multiple choice (table): a smaller
+                                             push over a longer distance, the same
+                                             work, 1 mark
+   3. A crate slides down a rough ramp       GPE from the height, work against
                                              friction, speed, smooth ramp, 6 marks
-   3. Energy stored in a stretched rubber    work as the area under a non-Hooke
+   4. Energy stored in a stretched rubber    work as the area under a non-Hooke
       cord                                   graph, efficiency, why not ½kx², 6 marks
-   4. A spring launches a ball upwards       elastic PE, speed, height (two methods),
+   5. Extra energy stored by stretching a    multiple choice: elastic potential
+      spring further                         energy ∝ x², the increase, 1 mark
+   6. A spring launches a ball upwards       elastic PE, speed, height (two methods),
                                              doubling the compression, 7 marks
-   5. Energy on a roller coaster             conservation of energy, second hill (two
+   7. How far a bungee cord stretches        speed when the cord becomes taut,
+                                             extension from energy (a quadratic,
+                                             two methods), tension, acceleration
+                                             at the lowest point, 7 marks
+   8. Energy on a roller coaster             conservation of energy, second hill (two
                                              methods), braking force, mass, 7 marks
-   6. Power, resistive forces and the top    P = Fv at constant speed, work against
+   9. Energy on a playground swing           GPE from the angle, speed (two
+                                             methods), tension at the lowest point
+                                             (uses A.2), energy dissipated,
+                                             8 marks
+  10. A skateboarder rides over two ramps    multiple choice: speed from the net
+                                             drop in height, 1 mark
+  11. Power, resistive forces and the top    P = Fv at constant speed, work against
       speed of a car                         resistance, P ∝ v³, top speed, 8 marks
-   7. Efficiency of an electric motor        useful power, efficiency (%), wasted
+  12. The power a cyclist needs to climb a   GPE, work against resistance, useful
+      hill                                   power (two methods), input power from
+                                             the efficiency, 6 marks
+  13. Power developed running up stairs      multiple choice: only the vertical
+                                             height counts, 1 mark
+  14. Efficiency of an electric motor        useful power, efficiency (%), wasted
       lifting a load                         energy, Sankey diagram, 7 marks
-   8. Reading a Sankey diagram for a car     Sankey drawn to scale: useful power,
+  15. The efficiency of a pump raising water mass per second from litres, rates of
+      from a well                            gain of GPE and KE, efficiency,
+                                             5 marks
+  16. Regenerative braking in an electric    kinetic energy lost (speeds in
+      car                                    km h⁻¹), energy stored, average
+                                             power, speed regained, 6 marks
+  17. Reading a Sankey diagram for a car     Sankey drawn to scale: useful power,
       engine                                 efficiency, cooling, exhaust energy, a
                                              better engine, 6 marks
-   9. Energy used by a home in one day       appliance table in kW h, power vs
+  18. Energy used by a home in one day       appliance table in kW h, power vs
                                              energy, 30-day cost (from (a)),
                                              average power, 6 marks
-  10. An AI data centre compared with the    PUE, TW h a year, average US homes and
+  19. An AI data centre compared with the    PUE, TW h a year, average US homes and
       homes of whole cities                  whole cities, 7 marks
-  11. Power from a hydroelectric dam         GPE per second, efficiency, GW h a
+  20. Power from a hydroelectric dam         GPE per second, efficiency, GW h a
                                              day, energy transfers, 6 marks
-  12. Energy transfers in a gas-fired power  Sankey percentages, efficiencies in
+  21. Energy transfers in a gas-fired power  Sankey percentages, efficiencies in
       station                                series, fuel per second, 7 marks
-  13. Petrol and batteries                   energy in a tank, battery energy
+  22. Petrol and batteries                   energy in a tank, battery energy
                                              density, useful-energy ratio, 7 marks
-Questions 1, 2, 3 and 6 also use A.2 (forces), so they appear in "Combine
-topics" for A.2 + A.3. None needs a later topic.
+  23. The mass of petrol used on a journey   multiple choice: work, efficiency and
+                                             energy density, 1 mark
+Questions 1–5, 7, 9 and 11 also use A.2 (forces, Hooke's law or circular
+motion), so they appear in "Combine topics" for A.2 + A.3. None needs a
+later topic.
+
+A.4 Rigid body mechanics (an HL-only topic): 10 questions (40 marks), in bank order
+   1. Which push gives a door the largest    multiple choice (table):
+      torque?                                τ = Fr sin θ, 1 mark
+   2. A hinged beam held up by a cable       torque of the weight, tension from
+                                             rotational equilibrium, the hinge
+                                             force (two methods for its vertical
+                                             component), 7 marks
+   3. How many turns a fan makes as it stops multiple choice: uniform angular
+                                             deceleration from rev min⁻¹, 1 mark
+   4. A motor spins up a flywheel against    τ = Iα with a friction torque, ω,
+      friction                               revolutions, L = Iω and angular
+                                             impulse, stopping time (each two
+                                             methods), 8 marks
+   5. Moment of inertia of three masses on a multiple choice: I = Σmr², 1 mark
+      rod
+   6. A falling mass turns a heavy pulley    I = ½MR², acceleration, tension,
+      wheel                                  speed (two methods), ω, 7 marks
+   7. Pulling in dumbbells on a rotating     I = Σmr² with the stool, conservation
+      stool                                  of angular momentum, rotational
+                                             kinetic energy, 6 marks
+   8. A spinning skater pulls in their arms  multiple choice (table): ω from
+                                             L = Iω, the gain in kinetic energy,
+                                             1 mark
+   9. A ball rolls down a slope without      GPE, speed with rotational KE (two
+      slipping                               methods), ω = v/r, rotational KE (two
+                                             methods), 7 marks
+  10. A race between a sphere, a cylinder    multiple choice: rolling without
+      and a hoop                             slipping, the order from I/mr²,
+                                             1 mark
+Questions 2, 6, 9 and 10 also use A.2 or A.3 (equilibrium, Newton's second
+law, kinetic energy). A.4 is an HL-only topic, so none of its questions
+appears in SL courses.
+
+A.5 Galilean and special relativity (an HL-only topic): 10 questions (34 marks), in bank order
+   1. Galilean relativity on a moving train  Galilean velocity addition and
+                                             x = x' + vt, a car going the other
+                                             way, a ball dropped on the train
+                                             (uses A.1), 5 marks
+   2. The speed of a light pulse from a      multiple choice (table): the second
+      moving spacecraft                      postulate, 1 mark
+   3. A probe launched from a fast           Galilean and relativistic velocity
+      spacecraft                             addition, γ, the speed relative to a
+                                             second spacecraft, 6 marks
+   4. Two events seen from a passing         γ, Lorentz transformations of t and x
+      spacecraft                             (t' may be negative), the invariant
+                                             interval, space-like or time-like,
+                                             6 marks
+   5. A journey to a star: proper time from  time in the Earth frame, proper time
+      the space-time interval                (interval or time dilation),
+                                             contracted distance, a radio signal
+                                             at c, 5 marks
+   6. How long a meal lasts on a fast        multiple choice: proper time and
+      spacecraft                             Δt = γΔt₀, 1 mark
+   7. Muons from the upper atmosphere reach  γ, journey time in each frame (two
+      the ground                             methods), half-lives (two methods),
+                                             contracted atmosphere, 7 marks
+   8. Why muons reach the ground: two        multiple choice (table): time
+      frames, two explanations               dilation in one frame, length
+                                             contraction in the other, 1 mark
+   9. Lightning strikes both ends of a       multiple choice: the relativity of
+      moving train                           simultaneity, 1 mark
+  10. Speed from the angle of a world line   multiple choice: tan θ = v/c on a
+                                             space-time diagram, 1 mark
+Questions 4 and 5 measure distance in light years and time in years, so
+c = 1 ly year⁻¹. Question 1 also uses A.1 (projectile motion). A.5 is an
+HL-only topic, so none of its questions appears in SL courses.
 
 AP Physics C: Mechanics, Unit 3 Work, Energy, and Power: 10 questions (67 marks)
    1. Work done by a force that varies with  W = ∫F dx, work–energy theorem,
@@ -1047,9 +1203,9 @@ that standard finds them. IB Mathematics standards (Topics 4 and 5, SL and
 AHL) paraphrase the IB guide's content headings; the numbering 4.1, 4.2, ...
 is ours, as for physics. Topics 1–3 are listed with no standards yet.
 
-Theme B, Theme C, Theme D and Theme E standards paraphrase the
-understandings in the IB guide (first assessment 2025); the numbering B.1.1,
-C.1.1, D.1.1, E.1.1, ... is ours. The IB's own site
+The A.4, A.5, Theme B, Theme C, Theme D and Theme E standards paraphrase
+the understandings in the IB guide (first assessment 2025); the numbering
+A.4.1, A.5.1, B.1.1, C.1.1, D.1.1, E.1.1, ... is ours. The IB's own site
 could not be reached from the environment they were written in, so their
 wording and the SL/HL split were checked against published summaries of the
 guide, not the guide itself. Please compare them with your copy of the guide
@@ -1524,8 +1680,9 @@ src/content: questions and the syllabus they are tagged with
                             and University Modern Physics (Topics 1–7, ids
                             ump.1–ump.7). Each course has a family (IB, AP,
                             University, IB++) for the grouped menus. Standards
-                            so far for A.1–A.3, E.1–E.5, AP Unit 3, University
-                            Topic 3 and Modern Physics Topics 2–7. IB
+                            so far for every IB Physics topic (A.1–E.5), AP
+                            Unit 3, University Topic 3 and Modern Physics
+                            Topics 2–7. IB
                             Mathematics: analysis and approaches Topics 1–5
                             (ids ibm.1–ibm.5; standards for Topics 4 and 5,
                             AHL ones marked HL). IB++ Physics/Math has
@@ -1555,6 +1712,9 @@ src/content: questions and the syllabus they are tagged with
   ib-physics/a1-kinematics/ (one file per question; index.ts sets the order)
     walk-displacement.ts    Distance vs displacement, average speed vs velocity;
                             the whole-journey average velocity is zero.
+    round-trip-mcq.ts       Paper 1A "which row": average speed from the total
+                            time (not the mean of the two speeds); zero average
+                            velocity.
     train-acceleration.ts   v² = u² + 2as and v = u + at (two methods for
                             the time), with ECF.
     stopping-distance.ts    Thinking and braking distance; (d) multiple choice
@@ -1562,53 +1722,113 @@ src/content: questions and the syllabus they are tagged with
     electron-acceleration.ts An electron in a cathode-ray tube: answers in
                             scientific notation; two methods for the time.
     free-fall-mcq.ts        Paper 1A, v = √(2gh), distractors from common slips.
+    police-chase.ts         A police car accelerates after a passing car:
+                            catch-up time, distance and speed; the greatest
+                            gap, when the speeds are equal.
+    successive-seconds-mcq.ts Paper 1A: distance in a later second from the
+                            distance in the first (1 : 3 : 5).
+    balcony-throw.ts        Thrown up from a balcony, landing on the ground
+                            below: maximum height, time (a quadratic, or up and
+                            down in two stages), impact speed.
+    model-rocket.ts         Powered flight at constant acceleration, then free
+                            flight to the top and back down.
     vt-graph-cyclist.ts     Randomized v–t graph; gradient, area, average speed.
+    sprinter-race.ts        Uniform acceleration, then constant speed: total
+                            time and average speed for 100 m.
     st-graph-tangent.ts     Curved s–t graph with a drawn tangent: average and
                             instantaneous velocity, then acceleration.
     lift-vt-draw.ts         Students draw a v–t graph by dragging points; then area.
     projectile-top-mcq.ts   Paper 1A "which row", velocity and acceleration at
                             the top of a projectile's path.
+    time-to-top-mcq.ts      Paper 1A: time to the highest point, v sin θ/g.
+    drop-and-throw-mcq.ts   Paper 1A "which row": a dropped and a thrown ball
+                            land together, the thrown one faster.
     projectile-kick.ts      Paper 2 multi-part: components, maximum height,
                             range, and (multiple choice) the effect of air
                             resistance.
     cliff-launch.ts         Horizontal launch from a cliff: time, distance,
                             impact speed (two methods for the vertical
                             component) and angle.
+    shot-put.ts             Projectile released above the ground: components,
+                            maximum height, time of flight from a quadratic,
+                            range.
     skydiver-terminal.ts    v–t graph levelling off at terminal speed (drag ∝ v²);
                             forces and acceleration at terminal speed.
+    air-resistance-up-down-mcq.ts Paper 1A "which row": with air resistance, the
+                            way up is quicker and its deceleration larger (uses
+                            A.2).
   ib-physics/a2-forces-momentum/ (one file per question; index.ts sets the order)
     lift-scales.ts          Scales in an accelerating and decelerating lift.
+    third-law-pair-mcq.ts   Paper 1A: Newton's third law pairs in an
+                            accelerating lift (the weight and the normal force
+                            are not a pair).
     friction-crate.ts       Static vs dynamic friction, then F = ma and v = at.
+    static-friction-mcq.ts  Paper 1A "which row": static friction matches a push
+                            below the limit; dynamic friction once the crate
+                            slides.
+    pulley-table.ts         Block on a rough table pulled by a hanging mass:
+                            acceleration, tension (two methods), speed (uses
+                            A.1).
+    rough-incline.ts        Sliding down a rough slope: normal force, weight
+                            component, acceleration (two methods), time (uses
+                            A.1).
     mars-lander.ts          Weight on Mars, thrust and acceleration, the thrust
                             needed to land (uses the equations of motion).
     spring-buoyancy.ts      Spring constant from a graph, extension, buoyancy.
+    springs-mcq.ts          Paper 1A "which row": springs side by side (half the
+                            extension) and end to end (double).
     stokes-viscosity.ts     Viscosity from terminal speed: weight, buoyancy,
                             Stokes' law (creeping flow only; scientific notation).
+    terminal-speed-ratio-mcq.ts Paper 1A: terminal speed ∝ r² from Stokes' law,
+                            with buoyancy.
     trucks-coupling.ts      Trucks that couple: momentum, speed, buffer force
                             (two methods), impulse. No energy needed.
     skaters-push.ts         Skaters push apart: total momentum zero, recoil
                             speed, average force, Newton's third law.
+    recoil-mcq.ts           Paper 1A: a ball thrown at an angle; only the
+                            horizontal component of momentum is conserved.
     trolley-collision.ts    Non-sticking collision: momentum, A's velocity (may
                             be negative), kinetic energy (uses A.3).
     explosion-mcq.ts        Paper 1A: kinetic energy shared after an explosion
                             (uses A.3).
+    bullet-block.ts         A bullet embeds in a block that slides on a rough
+                            floor: momentum, friction, sliding distance (uses
+                            A.1), average force (two methods).
     ball-wall-rebound.ts    Change of momentum when a ball rebounds (sign
                             change), average force, directions.
     impulse-kick.ts         Triangular force–time graph: impulse, speed, average
                             force (two methods), longer contact time.
+    drone-hover.ts          Hovering by pushing air down: the force v Δm/Δt
+                            equals the weight; more air per second gives an
+                            acceleration.
     circular-bend.ts        Car on a level bend: centripetal acceleration and
                             force, friction, maximum speed, angular velocity.
+    swing-ride.ts           Conical pendulum: tension, speed (two methods),
+                            period, centripetal acceleration (two methods).
     circular-period-mcq.ts  Paper 1A: centripetal acceleration from the period.
     explosion-2d.ts         HL only: a shell explodes into three pieces; momentum
                             in two dimensions. No energy needed.
     collision-2d.ts         HL only: glancing collision of smooth pucks,
                             momentum components (uses A.3 in the last part).
   ib-physics/a3-work-energy-power/ (one file per question; index.ts sets the order)
-    sledge-pull, rough-ramp, force-extension-area, spring-launcher,
-    roller-coaster, car-power, motor-efficiency, sankey-engine (a Sankey
-    diagram drawn to scale), home-energy (appliance table), data-centre (AI
-    data centre vs cities), hydroelectric, power-station, energy-density. See
-    the list in section 3.
+    sledge-pull, ramp-work-mcq, rough-ramp, force-extension-area,
+    spring-energy-mcq, spring-launcher, bungee-jump, roller-coaster,
+    swing-energy, two-ramps-mcq, car-power, cyclist-hill, stair-power-mcq,
+    motor-efficiency, water-pump, regenerative-braking, sankey-engine (a
+    Sankey diagram drawn to scale), home-energy (appliance table),
+    data-centre (AI data centre vs cities), hydroelectric, power-station,
+    energy-density, fuel-mass-mcq. See the list in section 3.
+  ib-physics/a4-rigid-body-mechanics/, a5-relativity/ (one file per question;
+                            index.ts sets the order; HL-only topics, so every
+                            question has courses ['ib-physics-hl'] and level
+                            'HL')
+    A.4: door-torque-mcq, hinged-beam, fan-stopping-mcq, flywheel-spin-up,
+         point-masses-mcq, pulley-wheel, stool-dumbbells, skater-spin-mcq,
+         rolling-ball, rolling-race-mcq.
+    A.5: galilean-train, light-speed-mcq, velocity-addition, lorentz-events,
+         interval-proper-time, time-dilation-mcq, muon-decay,
+         muon-frames-mcq, simultaneity-mcq, world-line-mcq. lorentz-events
+         and interval-proper-time work in years and light years (c = 1).
   ib-physics/b1-thermal-energy-transfers/ … b5-current-and-circuits/ (one
                             file per question; index.ts sets the order; B.4
                             questions are HL only)
@@ -1849,12 +2069,13 @@ tests (run with: npm test)
                             assignment settings, failed saves, damaged data,
                             due dates, answer keys, pinned numbers and grades.
   topics.test.ts            Later topics and combined topics: which topics a
-                            question uses, the filter, that every A.1–A.3,
-                            B.1–B.5, D.1–D.4, E.1–E.5 (SL and HL), AP Unit 3,
-                            University Topic 3 and
-                            Modern Physics standard has a question without
-                            later topics, and that each course's questions stay
-                            in that course.
+                            question uses, the filter, that every A.1–A.5,
+                            B.1–B.5, C.1–C.5, D.1–D.4, E.1–E.5 (SL and HL), AP
+                            Unit 3, University Topic 3 and Modern Physics
+                            standard has a question without later topics, that
+                            every Theme A topic has at least five calculation
+                            and five multiple-choice questions, and that each
+                            course's questions stay in that course.
   review5.test.ts           Review 5 and round 6: follow-through in the fixed
                             questions, key names by style, papers that mix
                             courses, and editing a saved assignment.
@@ -2062,16 +2283,23 @@ Revising a question that has already been assigned
 -------------------------------------------------------------------------------
 
 Content (each batch on its own branch and pull request)
-  [x] A.1 Kinematics: 12 questions covering every standard, including a zero
+  [x] A.1 Kinematics: 22 questions covering every standard, including a zero
       answer (walk), scientific notation (electron) and two-method multi-part
       questions (cliff, electron, train, impulse).
-  [x] A.2 Forces and momentum: standards and 15 questions covering every
+  [x] A.2 Forces and momentum: standards and 25 questions covering every
       standard, with and without later topics, including two HL-only
       two-dimensional questions.
-  [x] A.3 Work, energy and power: 13 questions covering every standard,
+  [x] A.3 Work, energy and power: 23 questions covering every standard,
       including real data (a home's energy use and cost, an AI data centre
       compared with cities of homes), a Sankey diagram drawn to scale and
-      four questions that combine A.2.
+      eight questions that combine A.2.
+  [x] Theme A, more choice: five more calculation and five more
+      multiple-choice questions in each of A.1, A.2 and A.3.
+  [x] A.4 Rigid body mechanics and A.5 Galilean and special relativity (both
+      HL only): standards and 10 questions each (five calculation, five
+      multiple choice) covering every standard, including rolling without
+      slipping, Lorentz transformations that reverse the order of two events,
+      and the muon experiment in both frames.
   [x] Theme E Nuclear and quantum physics: 31 questions covering every SL
       and HL standard of E.1–E.5 (E.2 is HL only; nine HL-only questions in
       all), with real contexts such as medical tracers, reactors and stars.
@@ -2092,8 +2320,8 @@ Content (each batch on its own branch and pull request)
       pairings (the mathematics in front, the physics as the context); more
       pairings (Themes B and C, Topics 1–3); and enough questions at each level
       that every combination of Physics SL/HL and Math SL/HL has several.
-  [ ] Check the Theme B, C, D and E standards against your copy of the IB
-      guide (see the note in section 3).
+  [ ] Check the A.4, A.5 and Theme B, C, D and E standards against your copy
+      of the IB guide (see the note in section 3).
   [x] Trial units for other courses: AP Physics C: Mechanics Unit 3 and
       University Physics I Topic 3 (10 questions each, with integrals for
       variable forces, the dot product, friction on ramps, elastic potential
@@ -2110,9 +2338,8 @@ Content (each batch on its own branch and pull request)
       wavefunctions, superposition, strings, pipes and music).
   [ ] Once a year: check the real-world figures listed in section 3 (EIA,
       IEA, Epoch AI) and update the questions that quote them.
-  [ ] HL-only topics (A.4, A.5) and the HL additions inside shared
-      topics (for example B.3), each with its HL standards
-      marked 'HL' in the catalog.
+  [ ] The HL additions inside shared topics (for example B.3), each with
+      its HL standards marked 'HL' in the catalog.
   [ ] University Modern Physics Topic 1, special relativity.
   Each batch: write, npm test, review in the browser, then merge.
   [ ] Physical constants beyond g (c, e, h, G, k, N_A, ...) in site.ts. (Theme
