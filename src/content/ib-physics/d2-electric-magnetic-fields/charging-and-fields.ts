@@ -8,7 +8,7 @@ const nC = (q: number) => (q > 0 ? `+${q}` : q < 0 ? `−${-q}` : '0');
 
 export default defineQuestion({
   id: 'ibp-d2-charging-and-fields',
-  version: 1,
+  version: 2,
   title: 'Sharing charge, charging by induction, and magnetic field patterns',
   courses: ['ib-physics-sl'],
   topic: 'ibp.D.2',
@@ -25,9 +25,10 @@ export default defineQuestion({
   // The charges differ, so some charge does move when the spheres touch.
   constraint: (p) => p.q1 !== p.q2,
 
-  compute: (p) => {
+  compute: (p, c) => {
     const shared = (p.q1 + p.q2) / 2; // nC each
-    const moved = Math.abs(p.q1 - shared) * 1e-9;
+    // The charge that moved is the change of X's charge, from the student's answer to (a).
+    const moved = Math.abs(p.q1 - c.carry(shared, 'shared')) * 1e-9;
     const electrons = moved / IB.e;
     return { shared, moved, electrons };
   },
@@ -55,7 +56,7 @@ export default defineQuestion({
         { text: `The charge on X changed from ${nC(p.q1)} nC to ${nC(r.shared)} nC, a change of ${fmtA(r.moved * 1e9)} nC carried by electrons:`, math: tex`N = \frac{${fmtA(r.moved * 1e9)} \times 10^{-9}}{1.60 \times 10^{-19}} = ${fmtA(r.electrons)}` },
         { text: `Electrons moved ${p.q1 > r.shared ? 'from Y to X' : 'from X to Y'} (only electrons move in a metal; positive charges stay with the fixed ions).` },
       ],
-      markscheme: ({ r }) => [{ mark: tex`$${fmtA(r.electrons)}$ electrons` }],
+      markscheme: ({ r }) => [{ mark: tex`$${fmtA(r.electrons)}$ electrons` }, { note: 'Allow ECF from (a).' }],
     },
     {
       label: '(c)',

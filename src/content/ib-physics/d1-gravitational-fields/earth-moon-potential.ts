@@ -81,7 +81,7 @@ export default defineQuestion({
         {
           math: tex`V_N = -\frac{6.67 \times 10^{-11} \times 5.97 \times 10^{24}}{${fmtW(r.xN)}} - \frac{6.67 \times 10^{-11} \times 7.35 \times 10^{22}}{${fmtW(r.toMoon)}} = ${fmtW(r.VN * 1e6)}\ ${u('J kg-1')} = ${fmtA(r.VN)}\ ${u('MJ kg-1')}`,
         },
-        { text: 'The field is zero at N but the potential is not. The field strength is minus the gradient of the potential, $g = -\\dfrac{\\Delta V}{\\Delta r}$, and N is where the potential is at a maximum along the line, so the gradient there is zero.' },
+        { text: 'The field is zero at N but the potential is not. At each point on the line between the centres, the field is minus the gradient of the potential there, $g_x = -\\dfrac{dV}{dx}$. N is where the potential is at a maximum along the line, so the gradient there is zero.' },
       ],
       markscheme: ({ r }) => [
         { mark: 'Sum of the two potentials, each $-GM/r$' },
@@ -121,11 +121,11 @@ export default defineQuestion({
     {
       label: '(e)',
       marks: 1,
-      prompt: () => 'Calculate the minimum speed with which the probe must leave the surface of the Earth to reach N.',
+      prompt: () => 'Calculate the threshold launch speed: the probe must leave the surface of the Earth faster than this to reach N.',
       response: { kind: 'numeric', answer: 'v', symbol: 'v', unit: 'm s-1', positive: true },
       solution: ({ d, r }) => [
         { math: tex`\tfrac{1}{2}mv^2 = W \;\Rightarrow\; v = \sqrt{\frac{2W}{m}} = \sqrt{\frac{2 \times ${fmtW(r.W)}}{${d.m}}} = ${fmtA(r.v)}\ ${u('m s-1')}` },
-        { text: 'Like the energy in (d), this speed is a threshold: the probe must leave the surface slightly faster than this to pass N in a finite time.' },
+        { text: 'Like the energy in (d), this speed is a threshold. Launched at exactly this speed, the probe would approach N ever more slowly without reaching it. Launched any faster, it reaches N in a finite time, still moving, and passes it.' },
         {
           text: `This is only a little less than the escape speed from the surface of the Earth, $\\sqrt{2GM_E/R_E} = ${fmtA(r.vEsc / 1e3)}$ km s⁻¹: most of the work against gravity is done close to the Earth, where the field is strongest.`,
         },

@@ -103,7 +103,7 @@ export default defineQuestion({
       },
       solution: () => [
         {
-          text: 'No work is done moving a charge along an equipotential surface, so the field must be at right angles to it. Around a point charge the surfaces are spheres. The field gets weaker further out, so the potential changes more slowly with distance, and equal steps of potential are spread over larger distances: the spheres get further apart. Equally spaced surfaces would mean a uniform field, as between parallel plates.',
+          text: 'No work is done moving a charge along an equipotential surface, so the field must be at right angles to it. Around a point charge the surfaces are spheres. The field gets weaker further out, so the potential changes more slowly with distance, and equal steps of potential are spread over larger distances: the spheres get further apart. Equally spaced spheres would mean the same average field strength between each pair of neighbouring spheres, but the field of a point charge weakens with distance. The equipotentials of a uniform field, as between parallel plates, are equally spaced parallel planes.',
         },
       ],
       markscheme: () => [{ note: 'Concentric spheres, further apart further out; perpendicular to the field lines.' }],

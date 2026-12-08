@@ -3,10 +3,14 @@
  * additions, at b13255d). One check for each reported counterexample, with the review's own
  * inputs: rounding intervals at powers of ten, a speed of c or more for a body with mass,
  * methods that follow on from an earlier answer, and explanations that hold for every
- * version. The Theme A questions had not reached main, so none was archived.
+ * version. The Theme A questions had not reached main, so none was archived. The falling
+ * magnet and the Faraday graph were on main before this batch, so their version 1 is archived,
+ * as is version 1 of the charge-sharing question (the same pattern, found by checking the
+ * other Theme A and D questions).
  */
 import { describe, expect, it } from 'vitest';
-import { getQuestion } from '../src/content/registry';
+import { ARCHIVED_REVISIONS } from '../src/content/archive';
+import { getQuestion, resolveQuestion } from '../src/content/registry';
 import { acceptsNumber, checkNumeric, gradePart } from '../src/engine/grading';
 import { buildInstance } from '../src/engine/instance';
 import { parseNumber, type ParsedNumber } from '../src/engine/numbers';
@@ -167,5 +171,85 @@ describe('A4–A6: explanations that hold for every version', () => {
     expect(text).toMatch(/so while the ball is moving the magnitude of the acceleration is less than \$g\$/);
     expect(text).toMatch(/momentarily at rest, there is no air resistance and the acceleration is exactly \$g\$/);
     expect(text).not.toMatch(/all the way/);
+  });
+});
+
+/** Version 1 of a revised question, as old assignments still mark it. */
+function archivedV1(id: string) {
+  const old = resolveQuestion(id, 1);
+  if (!old) throw new Error(`no version 1 of ${id}`);
+  expect(old.exact).toBe(true);
+  expect(ARCHIVED_REVISIONS).toContain(old.template);
+  return { t: old.template, inst: buildInstance(old.template, baseOf(old.template)) };
+}
+
+describe('D1–D2 and the same pattern: methods that follow on from an earlier answer', () => {
+  it('falling magnet: 2.00 V in (b) gives Q = (2.00/20)(0.040) = 0.00400 C in (c), by follow-through', () => {
+    const { t, inst } = at('ibp-d4-lenz-magnet');
+    expect(t.version).toBe(2);
+    expect(inst.results.q).toBeCloseTo(0.005, 12);
+    const ft = grade(t, inst, '(c)', '0.00400', { '(b)': '2.00' });
+    expect(ft.score).toBe(2);
+    expect(ft.ecf).toBe(true);
+    expect(grade(t, inst, '(c)', '0.00500').score).toBe(2); // the direct method is kept
+    expect(keyText(part(inst, '(c)'))).toMatch(/Allow ECF from \(b\)/);
+    // Assignments made with version 1 keep its marking.
+    const old = archivedV1('ibp-d4-lenz-magnet');
+    expect(grade(old.t, old.inst, '(c)', '0.00400', { '(b)': '2.00' }).score).toBe(0);
+  });
+
+  it('Faraday graph: 0.300 V in (a) gives I = 4(0.300)/5 = 0.240 A in (c), by follow-through', () => {
+    const { t, inst } = at('ibp-d4-faraday-graph');
+    expect(t.version).toBe(2);
+    expect(inst.results.I2).toBeCloseTo(0.32, 12);
+    const ft = grade(t, inst, '(c)', '0.240', { '(a)': '0.300' });
+    expect(ft.score).toBe(2);
+    expect(ft.ecf).toBe(true);
+    expect(grade(t, inst, '(c)', '0.320').score).toBe(2);
+    expect(keyText(part(inst, '(c)'))).toMatch(/Or 4 times the emf from \(a\).*allow ECF from \(a\)/);
+    const old = archivedV1('ibp-d4-faraday-graph');
+    expect(grade(old.t, old.inst, '(c)', '0.240', { '(a)': '0.300' }).score).toBe(0);
+  });
+
+  it('charging two spheres (the same pattern): the electrons in (b) follow on from the shared charge in (a)', () => {
+    const { t, inst } = at('ibp-d2-charging-and-fields');
+    expect(t.version).toBe(2);
+    // +10 nC and −4 nC share +3 nC each, so 7 nC moved: 4.375 × 10¹⁰ electrons.
+    expect(inst.results.electrons / 4.375e10).toBeCloseTo(1, 12);
+    expect(grade(t, inst, '(b)', '4.38e10').score).toBe(1);
+    // A student who adds the sizes, (10 + 4)/2 = 7 nC, has 3 nC moving: 1.875 × 10¹⁰ electrons.
+    const ft = grade(t, inst, '(b)', '1.875e10', { '(a)': '7' });
+    expect(ft.score).toBe(1);
+    expect(ft.ecf).toBe(true);
+    expect(keyText(part(inst, '(b)'))).toMatch(/Allow ECF from \(a\)/);
+    const old = archivedV1('ibp-d2-charging-and-fields');
+    expect(grade(old.t, old.inst, '(b)', '1.875e10', { '(a)': '7' }).score).toBe(0);
+  });
+});
+
+describe('D3–D5: physics and wording', () => {
+  it('Earth–Moon: the field at the point N is −dV/dx there, and (e) asks for the threshold launch speed', () => {
+    const { inst } = at('ibp-d1-earth-moon-potential');
+    const b = solutionText(part(inst, '(b)'));
+    expect(b).toMatch(/g_x = -\\dfrac\{dV\}\{dx\}/);
+    expect(b).not.toMatch(/\\Delta V\}\{\\Delta r\}/);
+    const e = part(inst, '(e)');
+    expect(e.prompt).toMatch(/threshold launch speed/);
+    expect(e.prompt).not.toMatch(/minimum speed/);
+    expect(solutionText(e)).toMatch(/approach N ever more slowly without reaching it\. Launched any faster, it reaches N in a finite time/);
+  });
+
+  it('equipotentials (e): only equally spaced parallel planes go with a uniform field', () => {
+    const text = solutionText(part(at('ibp-d2-equipotentials').inst, '(e)'));
+    expect(text).toMatch(/The equipotentials of a uniform field, as between parallel plates, are equally spaced parallel planes\./);
+    expect(text).not.toMatch(/Equally spaced surfaces would mean a uniform field/);
+  });
+
+  it('falling magnet (d) and (e): negligible magnetic braking is stated, and the key writes N|ΔΦ|/R, in both versions', () => {
+    for (const { inst } of [at('ibp-d4-lenz-magnet'), archivedV1('ibp-d4-lenz-magnet')]) {
+      expect(part(inst, '(d)').prompt).toMatch(/Assume that magnetic braking has a negligible effect on the magnet’s speed\./);
+      expect(solutionText(part(inst, '(d)'))).toMatch(/With negligible magnetic braking the magnet speeds up/);
+      expect(keyText(part(inst, '(e)'))).toMatch(/Q = N\|ΔΦ\|\/R/);
+    }
   });
 });

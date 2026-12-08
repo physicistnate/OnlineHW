@@ -32,7 +32,7 @@ const times = (k: number) => (k === 1.5 ? '1.5 times' : k === 2 ? 'twice' : `${k
 
 export default defineQuestion({
   id: 'ibp-d4-faraday-graph',
-  version: 1,
+  version: 2,
   title: 'Faraday’s law from a graph of a changing magnetic field',
   courses: ['ib-physics-hl'],
   level: 'HL',
@@ -59,7 +59,10 @@ export default defineQuestion({
     const emf1 = dLinkage / (p.t1 * 1e-3);
     const emf2 = dLinkage / (p.t2 * 1e-3);
     const I2 = c.carry(emf2, undefined, 3) / p.R;
-    return { emf1, emf2, I2 };
+    // Or from (a): the field falls by the same amount in t₂ as it rose in t₁, so the emf is
+    // t₁/t₂ times the emf in (a).
+    const I2__ratio = (c.carry(emf1, 'emf1') * (p.t1 / p.t2)) / p.R;
+    return { emf1, emf2, I2, I2__ratio };
   },
 
   stem: ({ d }) =>
@@ -98,11 +101,19 @@ export default defineQuestion({
       marks: 2,
       prompt: ({ p }) => `Calculate the current in the resistor between $t = ${p.t1 + p.hold}$ ms and $t = ${p.t1 + p.hold + p.t2}$ ms.`,
       response: { kind: 'numeric', answer: 'I2', symbol: 'I', unit: 'A', positive: true },
-      solution: ({ d, r }) => [
+      solution: ({ d, p, r }) => [
         { math: tex`|\varepsilon| = NA\frac{|\Delta B|}{\Delta t} = \frac{${d.N} \times ${d.A} \times 10^{-4} \times ${d.B1} \times 10^{-3}}{${d.t2} \times 10^{-3}} = ${fmtW(r.emf2)}\ ${u('V')}` },
         { math: tex`I = \frac{|\varepsilon|}{R} = \frac{${fmtW(r.emf2)}}{${d.R}} = ${fmtA(r.I2)}\ ${u('A')}` },
+        {
+          text: `Or from (a): the field falls by the same amount as it rose, but ${times(p.t1 / p.t2)} as fast, so the emf is ${times(p.t1 / p.t2)} as large as in (a).`,
+          math: tex`I = \frac{${p.t1}}{${p.t2}} \times \frac{${fmtW(r.emf1)}}{${d.R}} = ${fmtA(r.I2__ratio)}\ ${u('A')}`,
+        },
       ],
-      markscheme: ({ r }) => [{ mark: 'emf from the gradient of the falling section' }, { mark: tex`$I = ${fmtA(r.I2)}\ ${u('A')}$` }],
+      markscheme: ({ p, r }) => [
+        { mark: 'emf from the gradient of the falling section' },
+        { mark: tex`$I = ${fmtA(r.I2)}\ ${u('A')}$` },
+        { note: `Or ${times(p.t1 / p.t2)} the emf from (a), since the field falls ${times(p.t1 / p.t2)} as fast: allow ECF from (a).` },
+      ],
     },
     {
       label: '(d)',

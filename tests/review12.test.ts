@@ -235,9 +235,11 @@ describe('D2: an escape speed only from a negative potential', () => {
 });
 
 describe('D3: the Earth–Moon potential', () => {
-  it('g = −ΔV/Δr, and the energy and speed to reach N are threshold values at an unstable equilibrium', () => {
+  it('the field is minus the potential gradient, and the energy and speed to reach N are threshold values at an unstable equilibrium', () => {
     const { inst } = at('ibp-d1-earth-moon-potential');
-    expect(solutionText(part(inst, '(b)'))).toMatch(/g = -\\dfrac\{\\Delta V\}\{\\Delta r\}/);
+    // Review 13 changed this from g = −ΔV/Δr: at the single point N the field is the
+    // derivative, g_x = −dV/dx (a finite difference is an average over an interval).
+    expect(solutionText(part(inst, '(b)'))).toMatch(/g_x = -\\dfrac\{dV\}\{dx\}/);
     const d = solutionText(part(inst, '(d)'));
     expect(d).toMatch(/unstable equilibrium, so this energy is a threshold/);
     expect(d).toMatch(/approach N ever more slowly without passing it/);

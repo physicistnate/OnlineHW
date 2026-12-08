@@ -889,8 +889,8 @@ D.1 Gravitational fields: 16 questions (89 marks), in bank order
   15. Between the Earth and the Moon: the    HL: the point of zero field, the
       potential where the field is zero, and potential there and at the Earth's
       the energy to get there                surface in MJ kg⁻¹, the least energy
-                                             and launch speed to reach it (two
-                                             methods), 8 marks
+                                             and the threshold launch speed to
+                                             reach it (two methods), 8 marks
   16. Field strength and work from a graph   HL: V at the surface, g from the
       of gravitational potential             gradient of a tangent, W = mΔV,
                                              spacing of equipotentials, 6 marks
@@ -1023,8 +1023,9 @@ D.4 Induction (HL only): 15 questions (75 marks), in bank order
                                              as fast (table of magnitudes), 6 marks
    5. Faraday's law from a graph of a        emf from the gradient of a B–t
       changing magnetic field                graph, no emf in a steady field, the
-                                             current as the field falls, its size
-                                             and direction, 6 marks
+                                             current as the field falls (two
+                                             methods), its size and direction,
+                                             6 marks
    6. Comparing the emfs induced in two      multiple choice: ε = NA ΔB/Δt with
       coils in the same changing field       more turns and a smaller radius,
                                              1 mark
@@ -1044,8 +1045,9 @@ D.4 Induction (HL only): 15 questions (75 marks), in bank order
                                              methods), why it stops accelerating,
                                              8 marks
   11. A magnet falling through a coil:       Lenz's law, the average emf, the
-      Lenz's law, emf and charge             charge NΔΦ/R, the emf–time graph, a
-                                             higher drop, 7 marks
+      Lenz's law, emf and charge             charge N|ΔΦ|/R (two methods), the
+                                             emf–time graph, a higher drop,
+                                             7 marks
   12. Lenz's law: a magnet pulled away from  multiple choice (table): the induced
       a hanging ring                         current, and the ring pulled towards
                                              the magnet, 1 mark
@@ -2323,8 +2325,10 @@ tests (run with: npm test)
                             for a speed of c or more in velocity addition
                             (directly or by follow-through), follow-through
                             by the methods the questions show (L = vΔt₀, the
-                            interval from the ship's coordinates), and
-                            wording that holds in every version.
+                            interval from the ship's coordinates,
+                            Q = (|ε|/R)Δt, the emf ratio, the shared charge),
+                            the archived revisions, and wording that holds
+                            in every version.
   browser/*.cjs             Browser checks of the built site (they need
                             Playwright; run npm run build and npm run preview,
                             then node tests/browser/<file>). They cover the
@@ -2485,7 +2489,9 @@ Revising a question that has already been assigned
   follow-through changed (galaxy redshift, moderator, gold-197's neutrons,
   the dot products, warmer Earth, the selector's normal tail and others:
   the list is in archive/index.ts). Kelvin–Helmholtz and the cut-string
-  question are now at version 3.
+  question are now at version 3. Review 13 archived version 1 of the
+  falling magnet, the Faraday graph and the charge-sharing question, which
+  gained follow-through by the methods their solutions show.
   Old assignments keep their numbers, so an assignment made with version 1
   of the valley or cut-string question that drew one of the impossible
   variants needs an erratum or the teacher's review.
@@ -2549,6 +2555,13 @@ Content (each batch on its own branch and pull request)
       units are listed in the catalog, with no questions yet).
   [ ] More questions for standards with only one or two, so retakes have
       choice later, and more questions that combine topics.
+  [ ] Follow-through by the method a later part shows, outside Themes A and
+      D. The review 13 check found later parts whose solutions use an
+      earlier answer that the marking never carries: the grating's highest
+      order, the hydrogen photon's energy in joules, the daughter nucleus's
+      neutrons, the energy released from binding energies, the AP net work
+      from a force–position graph, and the IB++ wind turbine's power. Each
+      needs a decision (and an archived revision if it changes).
   [x] Theme C Wave behaviour: 41 questions covering every SL and HL
       standard of C.1–C.5, with at least six per topic in SL and in HL,
       interactive graphs (an a–x line, superposing pulses, nodes and
@@ -2699,9 +2712,12 @@ written answers with optional AI marking, and more).
     general statement that the lines have no isolated pole to begin or end
     on, and keeps closed loops for the bar magnet only, since some fields
     (an ideal uniform field, for one) have lines that never close.
-  - The Earth–Moon question keeps "minimum energy" and "minimum speed" in
-    its prompts, and its solutions call the values thresholds: N is an
-    unstable equilibrium, so a probe needs slightly more to pass it.
+  - The Earth–Moon question keeps "minimum energy" in (d), the work needed
+    to move the probe to N, and asks in (e) for the threshold launch speed
+    (review 13): launched at exactly that speed the probe approaches N
+    without reaching it, and launched any faster it passes N in a finite
+    time. The solutions call both values thresholds, and (b) gives the
+    field at the point N as g_x = −dV/dx.
   - Rounding at powers of ten (review 13). An answer is accepted only if
     some value in the range rounds to it, and at a power of ten that is
     checked on each side: 1.0 stands for 0.995 to 1.05, not 0.95 to 1.05.
@@ -2715,9 +2731,21 @@ written answers with optional AI marking, and more).
     range is close to 1, and a speed of c or more in (b) is never carried
     into (d). The Galilean sum in (a) has no bound.
   - Follow-through by the method a question shows (review 13): the journey
-    to a star accepts L = vΔt₀ from (b), and Lorentz events accepts the
-    interval from the ship's coordinates in (b) and (c). The direct method
-    stays.
+    to a star accepts L = vΔt₀ from (b), Lorentz events accepts the
+    interval from the ship's coordinates in (b) and (c), the falling magnet
+    accepts Q = (|ε|/R)Δt with the emf from (b), and the Faraday graph
+    accepts the second current from the emf in (a) and the ratio of the
+    times. The charge-sharing question had the same gap, found by checking
+    the other Theme A and D questions: its electrons now follow on from the
+    shared charge in (a). The direct method stays in each. Millikan's
+    electron count is left without follow-through: a count rounded from a
+    wrong charge says little, and a 10% error in the charge usually leaves
+    it unchanged.
+  - The falling magnet's (d) says to assume that magnetic braking has a
+    negligible effect on the magnet's speed (review 13): the circuit is
+    closed, and the taller, narrower exit pulse needs the magnet to be
+    faster as it leaves. Archived version 1 shows the same wording (a
+    display fix, noted at the top of its file).
   - Numeric multiple-choice options are kept apart at 2 s.f. by constraints
     (review 12), which leaves out a few versions (24 and 30 km/h in the
     round trip, 11 m/s at 70° in the time to the top).
