@@ -29,8 +29,13 @@ export default defineQuestion({
     // Or by time dilation: τ = t/γ.
     const tau__dilation = c.carry(t, 't') * Math.sqrt(1 - p.v ** 2);
     const L = p.D * Math.sqrt(1 - p.v ** 2);
+    // Or from the proper time in (b): the star approaches at v for Δt₀, so L = vΔt₀. A
+    // proper time must be less than the Earth's time D/v.
+    const tauc = c.carry(tau, 'tau');
+    c.assume(tauc > 0 && tauc < p.D / p.v);
+    const L__time = p.v * tauc;
     const tReceive = c.carry(t, 't') + p.D;
-    return { t, tau, tau__dilation, L, tReceive, gamma: 1 / Math.sqrt(1 - p.v ** 2) };
+    return { t, tau, tau__dilation, L, L__time, tReceive, gamma: 1 / Math.sqrt(1 - p.v ** 2) };
   },
 
   stem: ({ d }) =>
@@ -73,10 +78,10 @@ export default defineQuestion({
           math: tex`L = \frac{L_0}{\gamma} = ${d.D} \times \sqrt{1 - ${d.v}^2} = ${fmtA(r.L)}\ ${u('ly')}`,
         },
         {
-          text: `In the spacecraft’s frame the star approaches at $${d.v}c$ and must cover only this shorter distance, which takes $L/v = ${fmtA(r.tau__dilation)}$ years, in agreement with (b).`,
+          text: `In the spacecraft’s frame the star approaches at $${d.v}c$ and must cover only this shorter distance, which takes $L/v = ${fmtA(r.tau__dilation)}$ years, in agreement with (b). So the distance also follows from (b): $L = v\\Delta t_0$.`,
         },
       ],
-      markscheme: ({ r }) => [{ mark: tex`$L = ${fmtA(r.L)}\ ${u('ly')}$` }],
+      markscheme: ({ r }) => [{ mark: tex`$L = ${fmtA(r.L)}\ ${u('ly')}$` }, { note: 'Or $L = v\\Delta t_0$: allow ECF from (b).' }],
     },
     {
       label: '(d)',

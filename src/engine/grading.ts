@@ -18,10 +18,17 @@ export function acceptsNumber(n: ParsedNumber, range: AnswerRange, minSigFigs = 
   const { value } = n;
   if (value === 0) return range.lo <= 0 && range.hi >= 0;
   // Half a unit in the last significant place the student typed (at least minSigFigs).
-  // Everything in [value - half, value + half] rounds to what they typed.
+  // Everything in [value - half, value + half] rounds to what they typed, except at a power
+  // of ten (1.0, 10, 0.010): numbers just nearer zero have one more decimal place at the same
+  // significant figures, so only a tenth of that half rounds up to it. 0.996 rounds to 1.0,
+  // but 0.96 does not.
   const sf = Math.max(minSigFigs, n.sfMin);
-  const half = 0.5 * 10 ** (exponentOf(value) - sf + 1);
-  return value + half >= range.lo && value - half <= range.hi;
+  const exponent = exponentOf(value);
+  const half = 0.5 * 10 ** (exponent - sf + 1);
+  const powerOfTen = Math.abs(Math.abs(value) / 10 ** exponent - 1) < 1e-9;
+  const inner = powerOfTen ? half / 10 : half;
+  const [below, above] = value > 0 ? [inner, half] : [half, inner];
+  return value + above >= range.lo && value - below <= range.hi;
 }
 
 export type NumericVerdict =
@@ -38,11 +45,13 @@ export interface NumericOptions {
   integer?: boolean;
   /** Answers above this are never accepted (1 for a probability). */
   max?: number;
+  /** Answers at or above this are never accepted (1 for a speed in units of c). */
+  below?: number;
 }
 
 /** The marking options of a numeric part instance. */
-export function numericOptions(r: { unit?: string; positive?: boolean; integer?: boolean; max?: number }): NumericOptions {
-  return { unit: r.unit, positive: r.positive, integer: r.integer, max: r.max };
+export function numericOptions(r: { unit?: string; positive?: boolean; integer?: boolean; max?: number; below?: number }): NumericOptions {
+  return { unit: r.unit, positive: r.positive, integer: r.integer, max: r.max, below: r.below };
 }
 
 /** All accepted ranges of a numeric part: main method, then alternative methods. */
@@ -70,6 +79,9 @@ export function checkNumeric(input: string, ranges: AnswerRange | AnswerRange[],
   }
   if (opts.max !== undefined && parsed.value > opts.max) {
     return { status: 'incorrect', value: parsed.value, hint: `This quantity cannot be more than ${opts.max}.` };
+  }
+  if (opts.below !== undefined && parsed.value >= opts.below) {
+    return { status: 'incorrect', value: parsed.value, hint: `This quantity must be less than ${opts.below}.` };
   }
   if (opts.integer) {
     // A count is a whole number, and only the exact one is right: no rounding to neighbours.
@@ -161,8 +173,9 @@ function list(labels: string[]): string {
  * in their working: every combination is tried, smallest first. Credit is given
  * by the method that accepts the answer, and feedback names only the earlier
  * parts that method actually uses. Inadmissible earlier answers (negative where
- * only positive values make sense) are never substituted, and a calculation whose
- * physical assumptions fail (Calc.assume) earns nothing.
+ * only positive values make sense, above a part's max, or at or above its bound
+ * `below`) are never substituted, and a calculation whose physical assumptions fail
+ * (Calc.assume) earns nothing.
  */
 function followThrough(
   template: AnyTemplate,
@@ -188,6 +201,7 @@ function followThrough(
     if (verdict.status === 'invalid') continue;
     if (earlier.response.positive && verdict.value <= 0) continue; // inadmissible: never carried forward
     if (earlier.response.max !== undefined && verdict.value > earlier.response.max) continue;
+    if (earlier.response.below !== undefined && verdict.value >= earlier.response.below) continue;
     candidates.push({ name: earlier.response.answer, value: verdict.value, label: earlier.label, wrong: verdict.status === 'incorrect' });
   }
 
@@ -217,7 +231,7 @@ function followThrough(
     if (!methods) continue;
     for (let m = 0; m < methods.length; m++) {
       const { exact, range } = methods[m];
-      if (!Number.isFinite(exact) || (spec.positive && exact <= 0) || (spec.max !== undefined && exact > spec.max)) continue;
+      if (!Number.isFinite(exact) || (spec.positive && exact <= 0) || (spec.max !== undefined && exact > spec.max) || (spec.below !== undefined && exact >= spec.below)) continue;
       if (checkNumeric(input, range, opts).status !== 'correct') continue;
       // Which substituted answers does this method actually depend on?
       const used = candidates.filter((_, i) => {
@@ -243,7 +257,8 @@ function followThrough(
   // Follow-through from a non-numeric earlier answer, such as a drawn graph.
   if (tSpec?.kind === 'numeric' && tSpec.followThrough) {
     const v = tSpec.followThrough.value(responses);
-    const admissible = v !== undefined && Number.isFinite(v) && v !== 0 && !(spec.positive && v < 0) && !(spec.max !== undefined && v > spec.max);
+    const admissible =
+      v !== undefined && Number.isFinite(v) && v !== 0 && !(spec.positive && v < 0) && !(spec.max !== undefined && v > spec.max) && !(spec.below !== undefined && v >= spec.below);
     if (admissible && checkNumeric(input, clip(padRange({ exact: v, min: v, max: v }, tolerance)), opts).status === 'correct') {
       return { status: 'correct', score: part.marks, max: part.marks, ecf: true, message: `Correct, using ${tSpec.followThrough.from} (error carried forward).` };
     }
@@ -284,6 +299,7 @@ export function gradePart(
       if (verdict.status === 'correct') return { status: 'correct', score: max, max };
       if (spec.positive && verdict.value < 0) return { status: 'incorrect', score: 0, max, message: verdict.hint };
       if (spec.max !== undefined && verdict.value > spec.max) return { status: 'incorrect', score: 0, max, message: verdict.hint };
+      if (spec.below !== undefined && verdict.value >= spec.below) return { status: 'incorrect', score: 0, max, message: verdict.hint };
       const ft = followThrough(template, instance, part as PartInstance & { response: { kind: 'numeric' } }, responses, response.value);
       return ft ?? { status: 'incorrect', score: 0, max, message: verdict.hint };
     }

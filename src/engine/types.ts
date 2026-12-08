@@ -154,6 +154,12 @@ export interface NumericResponseSpec<C, R> {
    */
   max?: number;
   /**
+   * A value the quantity always stays below: 1 for the speed of a body with mass in units
+   * of c. Answers at or above it are never accepted, directly or by follow-through, and an
+   * earlier answer at or above it is never carried forward.
+   */
+  below?: number;
+  /**
    * Error carried forward from an earlier answer that is not a number (e.g. a graph
    * the student drew). `value` works out what this answer would be from the
    * student's earlier responses; `from` names it in feedback ("your graph in (a)").
@@ -316,6 +322,8 @@ export type ResponseInstance =
       integer?: boolean;
       /** Largest possible value (see NumericResponseSpec.max). */
       max?: number;
+      /** A value the answer always stays below (see NumericResponseSpec.below). */
+      below?: number;
       /** Accepted range for the main method. */
       range: AnswerRange;
       /** Accepted ranges for alternative methods, each checked on its own. */
