@@ -37,19 +37,19 @@ export default defineQuestion({
       },
       solution: () => [
         {
-          text: 'On the way up, both the weight and the air resistance act downwards, against the motion, so the magnitude of the acceleration is greater than $g$.',
+          text: 'On the way up, both the weight and the air resistance act downwards, against the motion, so while the ball is moving the magnitude of the acceleration is greater than $g$.',
         },
         {
-          text: 'On the way down, the air resistance acts upwards, against the motion, while the weight still acts downwards. The resultant force is smaller than the weight, so the magnitude of the acceleration is less than $g$.',
+          text: 'On the way down, the air resistance acts upwards, against the motion, while the weight still acts downwards. The resultant force is smaller than the weight, so while the ball is moving the magnitude of the acceleration is less than $g$. At the top, where the ball is momentarily at rest, there is no air resistance and the acceleration is exactly $g$.',
         },
         {
-          text: 'Both parts cover the same distance between the point of release and the top, where the ball is momentarily at rest. Imagine the upward part run backwards: it starts from rest at the top and covers that distance with an acceleration that is greater than $g$ all the way. The real downward part starts from rest at the top too, but its acceleration is less than $g$ all the way, so it takes longer. The time up is shorter than the time down.',
+          text: 'Both parts cover the same distance between the point of release and the top, where the ball is momentarily at rest. Imagine the upward part run backwards: it starts from rest at the top and covers that distance with an acceleration that is greater than $g$ whenever the ball is moving. The real downward part starts from rest at the top too, but its acceleration is less than $g$ whenever the ball is moving, so it takes longer. The time up is shorter than the time down.',
         },
         {
           text: 'Equal times and equal accelerations would be true only without air resistance.',
         },
       ],
-      markscheme: () => [{ note: 'Up: weight and drag both downwards, |a| > g. Down: drag opposes weight, |a| < g; lower speeds, so a longer time.' }],
+      markscheme: () => [{ note: 'While moving: up, weight and drag both downwards, |a| > g; down, drag opposes weight, |a| < g; lower speeds, so a longer time.' }],
     },
   ],
 });

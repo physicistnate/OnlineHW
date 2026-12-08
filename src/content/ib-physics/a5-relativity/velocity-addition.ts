@@ -55,7 +55,11 @@ export default defineQuestion({
           math: tex`v = u + v' = ${d.u}c + ${d.vp}c = ${fmtA(r.gal)}c`,
         },
         {
-          text: 'This is faster than light. No object with mass can reach the speed of light, let alone exceed it, so the Galilean transformation fails at speeds close to $c$.',
+          // New versions always exceed c; a version saved before that rule may equal it.
+          text:
+            r.gal > 1 + 1e-9
+              ? 'This is faster than light. No object with mass can reach the speed of light, let alone exceed it, so the Galilean transformation fails at speeds close to $c$.'
+              : 'This is the speed of light itself. No object with mass can reach the speed of light, so the Galilean transformation fails at speeds close to $c$.',
         },
       ],
       markscheme: ({ r }) => [{ mark: tex`$v = ${fmtA(r.gal)}c$` }],
@@ -64,14 +68,15 @@ export default defineQuestion({
       label: '(b)',
       marks: 2,
       prompt: () => 'Calculate the speed of the probe relative to the Earth, using special relativity.',
-      response: { kind: 'numeric', answer: 'v', symbol: 'v', unit: 'c', positive: true },
+      // A probe has mass: a speed of c or more is never accepted, directly or by follow-through.
+      response: { kind: 'numeric', answer: 'v', symbol: 'v', unit: 'c', positive: true, below: 1 },
       solution: ({ d, r }) => [
         {
           text: 'Use the relativistic velocity addition formula, which follows from the Lorentz transformations. Here $u$ is the speed of the spacecraft relative to the Earth and $v\'$ is the speed of the probe relative to the spacecraft.',
           math: tex`v = \frac{u + v'}{1 + \dfrac{uv'}{c^2}} = \frac{${d.u} + ${d.vp}}{1 + ${d.u} \times ${d.vp}}\,c = ${fmtA(r.v)}c`,
         },
       ],
-      markscheme: ({ r }) => [{ mark: "Use of $v = (u + v')/(1 + uv'/c^2)$" }, { mark: tex`$v = ${fmtA(r.v)}c$` }],
+      markscheme: ({ r }) => [{ mark: "Use of $v = (u + v')/(1 + uv'/c^2)$" }, { mark: tex`$v = ${fmtA(r.v)}c$` }, { note: 'A speed of $c$ or more earns no marks.' }],
     },
     {
       label: '(c)',
@@ -85,7 +90,7 @@ export default defineQuestion({
       label: '(d)',
       marks: 2,
       prompt: ({ d }) => `A second spacecraft travels towards the Earth along the same line, approaching the probe head-on, at a speed of $${d.w}c$ relative to the Earth. Calculate the speed of the probe relative to the second spacecraft.`,
-      response: { kind: 'numeric', answer: 'rel', symbol: "v'", unit: 'c', positive: true },
+      response: { kind: 'numeric', answer: 'rel', symbol: "v'", unit: 'c', positive: true, below: 1 },
       solution: ({ d, r }) => [
         {
           text: 'In the frame of the second spacecraft, the Earth moves towards it at $' + d.w + 'c$, and the probe moves in the same direction at $' + fmtW(r.v) + 'c$ relative to the Earth. The speeds combine with the same formula.',
@@ -95,7 +100,7 @@ export default defineQuestion({
           text: 'Combining two speeds that are each less than $c$ always gives a speed less than $c$, however many are combined, so a massive probe can never reach $c$. A light signal from either craft would travel at exactly $c$ in every frame.',
         },
       ],
-      markscheme: ({ r }) => [{ mark: 'Relativistic velocity addition with the speed from (b)' }, { mark: tex`$v' = ${fmtA(r.rel)}c$` }, { note: 'Allow ECF from (b).' }],
+      markscheme: ({ r }) => [{ mark: 'Relativistic velocity addition with the speed from (b)' }, { mark: tex`$v' = ${fmtA(r.rel)}c$` }, { note: 'Allow ECF from a speed below $c$ in (b). A speed of $c$ or more earns no marks.' }],
     },
   ],
 });

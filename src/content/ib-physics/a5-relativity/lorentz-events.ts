@@ -48,7 +48,11 @@ export default defineQuestion({
     // The spacecraft's coordinates with the exact γ, for the check that the interval is the same.
     const tExact = gamma * (p.dt - p.v * p.dx);
     const xExact = gamma * (p.dx - p.v * p.dt);
-    return { gamma, tB, xB, s2, tExact, xExact, vx: p.v * p.dx, vt: p.v * p.dt };
+    // Or from the spacecraft's coordinates in (b) and (c), since the interval is the same in
+    // every frame. Follow-through puts in the student's t' and x'; the range is built from the
+    // exact coordinates, so that rounding γ to 2 s.f. (then squaring) does not widen it.
+    const s2__ship = c.carry(tExact, 'tB', 3) ** 2 - c.carry(xExact, 'xB', 3) ** 2;
+    return { gamma, tB, xB, s2, s2__ship, tExact, xExact, vx: p.v * p.dx, vt: p.v * p.dt };
   },
 
   stem: ({ d }) =>
@@ -68,7 +72,7 @@ export default defineQuestion({
       marks: 2,
       prompt: () => 'Calculate the time coordinate $t\'$ of event B in the frame of the spacecraft.',
       response: { kind: 'numeric', answer: 'tB', symbol: "t'", unit: 'years' },
-      solution: ({ d, r }) => [
+      solution: ({ d, p, r }) => [
         {
           text: 'Use the Lorentz transformation for time. With $x$ in light years, $t$ in years and $c = 1\\ \\mathrm{ly\\,year^{-1}}$, the term $vx/c^2$ is in years.',
           math: tex`t' = \gamma\left(t - \frac{vx}{c^2}\right) = ${fmtW(r.gamma)} \times (${d.dt} - ${d.v} \times ${d.dx}) = ${fmtA(r.tB)}\ ${u('years')}`,
@@ -77,7 +81,9 @@ export default defineQuestion({
           text:
             r.tB < 0
               ? 'The time coordinate is negative: in the frame of the spacecraft, event B happens before event A, although it happens after A in the frame of the Earth. The order of two events can differ between frames only when no signal could travel from one to the other (see part (d)).'
-              : 'The time coordinate is positive, so event B happens after event A in this frame too, but the time between them is different from the time in the frame of the Earth.',
+              : Math.abs(r.tExact - p.dt) < 1e-9
+                ? 'The time coordinate is positive, so event B happens after event A in this frame too. For these numbers the time between the events happens to be the same in both frames.'
+                : 'The time coordinate is positive, so event B happens after event A in this frame too, but the time between them is different from the time in the frame of the Earth.',
         },
       ],
       markscheme: ({ r }) => [{ mark: "Use of $t' = \\gamma(t - vx/c^2)$" }, { mark: tex`$t' = ${fmtA(r.tB)}\ ${u('years')}$` }, { note: 'Allow ECF from (a).' }],
@@ -110,7 +116,11 @@ export default defineQuestion({
               : 'The interval is positive (time-like): a signal slower than light could travel from A to B, and every inertial observer agrees that A happens before B.',
         },
       ],
-      markscheme: ({ r }) => [{ mark: '$(\\Delta s)^2 = (c\\Delta t)^2 - (\\Delta x)^2$' }, { mark: tex`$(\Delta s)^2 = ${fmtA(r.s2)}\ ${u('ly2')}$` }],
+      markscheme: ({ r }) => [
+        { mark: '$(\\Delta s)^2 = (c\\Delta t)^2 - (\\Delta x)^2$' },
+        { mark: tex`$(\Delta s)^2 = ${fmtA(r.s2)}\ ${u('ly2')}$` },
+        { note: "Or $(ct')^2 - (x')^2$ with the coordinates from (b) and (c): allow ECF from (b) and (c)." },
+      ],
     },
   ],
 });

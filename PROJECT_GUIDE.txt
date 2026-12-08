@@ -1464,7 +1464,12 @@ what they typed. In practice:
   - typing more digits is never penalized, provided the value is inside the
     range;
   - a 2 s.f. answer is accepted if it is the correct 2 s.f. rounding of some
-    value in the range (so 9.6 rounded to 10 is fine);
+    value in the range (9.6 is fine whenever the range includes a value from
+    9.55 to 9.65);
+  - at a power of ten (1.0, 10, 0.010) almost all the values that round to
+    it are farther from zero than it is: 0.996 rounds to 1.0 but 0.96 does
+    not. So 1.0 (or 1.00) is wrong for a range that ends at 0.952, and 10
+    for one that ends at 9.6 (review 13);
   - a 1 s.f. answer is read as 2 s.f. ("0.5" is treated as "0.50"), so very
     rough answers are not accepted;
   - whole numbers ending in zero ("200") get the benefit of the doubt (they
@@ -1522,6 +1527,10 @@ EXACT COUNTS, PROBABILITIES AND MAGNITUDES
     E(n) ≤ target < E(n − 1); the tests check this for every version.
   - A probability or a fraction has max: 1. The accepted range stops at 1,
     so 1.01 is wrong for a probability of 1, by follow-through too.
+  - A speed in units of c (relativistic velocity addition) has below: 1.
+    An answer of 1 or more is wrong, by follow-through too, with the hint
+    "This quantity must be less than 1.", and an earlier answer of 1 or
+    more is never carried forward.
   - A question that wants the size of a quantity says so (the decrease in
     albedo, the decrease in a galaxy's radio frequency, the magnitude |q| of
     a drop's charge) and marks the box positive: true, so zero and changes
@@ -1791,8 +1800,10 @@ src/engine: the question engine (no user interface code)
                             distinctAt2sf (multiple-choice options a student
                             who rounds to 2 s.f. can tell apart); plus
                             trigonometry in degrees.
-  grading.ts                Marks each part: numeric (stage 2, unit check,
-                            positive-only quantities, method-by-method ECF,
+  grading.ts                Marks each part: numeric (stage 2, with the
+                            rounding interval at powers of ten, unit check,
+                            positive-only quantities, max and below bounds,
+                            method-by-method ECF,
                             hints), multiple choice, graphs (segment by
                             segment). Re-marks later parts when an earlier
                             answer changes. Also per-question mark summaries.
@@ -2307,6 +2318,13 @@ tests (run with: npm test)
                             unstable equilibrium, labels for speeds and
                             magnitudes, and Faraday's law for magnitudes in
                             every D.4 question.
+  review13.test.ts          Review 13: each counterexample, with the review's
+                            own inputs: rounding at powers of ten, no credit
+                            for a speed of c or more in velocity addition
+                            (directly or by follow-through), follow-through
+                            by the methods the questions show (L = vΔt₀, the
+                            interval from the ship's coordinates), and
+                            wording that holds in every version.
   browser/*.cjs             Browser checks of the built site (they need
                             Playwright; run npm run build and npm run preview,
                             then node tests/browser/<file>). They cover the
@@ -2387,8 +2405,9 @@ Adding a question
      substituted into later steps with fmtW() and final answers with fmtA();
      the solution then displays exactly what its working gives. Mark times,
      distances and speeds with positive: true, exact counts with integer:
-     true, and probabilities and fractions with max: 1, and ask for an
-     efficiency or other fraction "as a decimal fraction" in the prompt
+     true, probabilities and fractions with max: 1, and a speed in units of
+     c with below: 1, and ask for an efficiency or other fraction "as a
+     decimal fraction" in the prompt
      unless the box shows %. Write a positive decrease or loss as a
      magnitude, |ΔE| (or Eᵢ − E_f), since ΔE means final minus initial, and
      label a speed taken from a negative velocity |u′|. Write Faraday's law
@@ -2683,6 +2702,22 @@ written answers with optional AI marking, and more).
   - The Earth–Moon question keeps "minimum energy" and "minimum speed" in
     its prompts, and its solutions call the values thresholds: N is an
     unstable equilibrium, so a probe needs slightly more to pass it.
+  - Rounding at powers of ten (review 13). An answer is accepted only if
+    some value in the range rounds to it, and at a power of ten that is
+    checked on each side: 1.0 stands for 0.995 to 1.05, not 0.95 to 1.05.
+    This applies to every question, archived revisions too, because it only
+    turns away answers that no value in the range rounds to. It changes the
+    old example "9.6 rounded to 10 is fine": 10 now needs a range that
+    includes a value from 9.95 to 10.5. Marks already saved are kept until
+    the part is marked again.
+  - A speed in units of c is always below 1 (review 13): velocity addition
+    marks (b) and (d) with below: 1, so 1.00 earns nothing even where the
+    range is close to 1, and a speed of c or more in (b) is never carried
+    into (d). The Galilean sum in (a) has no bound.
+  - Follow-through by the method a question shows (review 13): the journey
+    to a star accepts L = vΔt₀ from (b), and Lorentz events accepts the
+    interval from the ship's coordinates in (b) and (c). The direct method
+    stays.
   - Numeric multiple-choice options are kept apart at 2 s.f. by constraints
     (review 12), which leaves out a few versions (24 and 30 km/h in the
     round trip, 11 m/s at 70° in the time to the top).

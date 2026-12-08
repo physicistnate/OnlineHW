@@ -23,6 +23,7 @@ description: Write new questions (or a topic's worth) for the bank in any course
      - `positive: true` for sizes;
      - `integer: true` for exact counts;
      - `max: 1` for probabilities;
+     - `below: 1` for a speed in units of c;
      - a `unit` for every dimensional answer.
    - Solutions: show substituted values with `fmtW()` and final answers with `fmtA()`. State
      the sign convention, and convert to SI before pm or nm.
