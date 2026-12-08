@@ -1,6 +1,19 @@
 import { defineQuestion } from '../../../engine/define';
-import { fmtA, fmtW } from '../../../engine/numbers';
+import { exactSigFigs, fmt, fmtA, fmtW, roundSig } from '../../../engine/numbers';
 import { tex, unitTex as u } from '../../../engine/units';
+
+/**
+ * The significant figures to show t' and x' with in the interval check, so that the
+ * displayed squares visibly give the interval: (−7.668)² − (10.34)² is −48.1, not −48.0.
+ */
+function checkSf(tB: number, xB: number, s2: number): number {
+  // Compared at 3 s.f., or at every figure of an exact interval such as 16.25.
+  const k = Math.max(3, exactSigFigs(s2) ?? 3);
+  for (let sf = 4; sf < 8; sf++) if (roundSig(roundSig(tB, sf) ** 2 - roundSig(xB, sf) ** 2, k) === roundSig(s2, k)) return sf;
+  return 8;
+}
+/** A coordinate to `sf` significant figures, or fewer when that is exact (−1.25). */
+const coord = (x: number, sf: number) => fmt(x, exactSigFigs(x, sf) ?? sf);
 
 export default defineQuestion({
   id: 'ibp-a5-lorentz-events',
@@ -26,10 +39,16 @@ export default defineQuestion({
   compute: (p, c) => {
     const gamma = 1 / Math.sqrt(1 - p.v ** 2);
     // Units of years and light years, so c = 1 ly per year.
-    const tB = c.carry(gamma, 'gamma') * (p.dt - p.v * p.dx);
-    const xB = c.carry(gamma, 'gamma') * (p.dx - p.v * p.dt);
+    const g = c.carry(gamma, 'gamma');
+    // A Lorentz factor is never less than 1: γ = 0.50 from (a) earns nothing in (b) or (c).
+    c.assume(g >= 1);
+    const tB = g * (p.dt - p.v * p.dx);
+    const xB = g * (p.dx - p.v * p.dt);
     const s2 = p.dt ** 2 - p.dx ** 2;
-    return { gamma, tB, xB, s2, s2check: tB ** 2 - xB ** 2, vx: p.v * p.dx, vt: p.v * p.dt };
+    // The spacecraft's coordinates with the exact γ, for the check that the interval is the same.
+    const tExact = gamma * (p.dt - p.v * p.dx);
+    const xExact = gamma * (p.dx - p.v * p.dt);
+    return { gamma, tB, xB, s2, tExact, xExact, vx: p.v * p.dx, vt: p.v * p.dt };
   },
 
   stem: ({ d }) =>
@@ -82,7 +101,7 @@ export default defineQuestion({
           math: tex`(\Delta s)^2 = (${d.dt})^2 - (${d.dx})^2 = ${fmtA(r.s2)}\ ${u('ly2')}`,
         },
         {
-          text: `The interval is the same in every inertial frame. Check with the spacecraft’s coordinates: $(ct')^2 - (x')^2 = (${fmtW(r.tB)})^2 - (${fmtW(r.xB)})^2 = ${fmtA(r.s2check)}\\ ${u('ly2')}$.`,
+          text: `The interval is the same in every inertial frame. Check with the spacecraft’s coordinates, kept to enough significant figures: $(ct')^2 - (x')^2 = (${coord(r.tExact, checkSf(r.tExact, r.xExact, r.s2))})^2 - (${coord(r.xExact, checkSf(r.tExact, r.xExact, r.s2))})^2 = ${fmtA(r.s2)}\\ ${u('ly2')}$.`,
         },
         {
           text:

@@ -53,7 +53,7 @@ export default defineQuestion({
           math: tex`v_2 = ${p.n}^2 \times ${d.v} = ${fmt(r.vSquare)}\ ${u('cm s-1')}`,
         },
         {
-          text: `The weight and the buoyancy force grow with the volume, $r^3$, but the drag at a given speed grows only with $r$. The answer ${Q(fmt(r.vCube), 'cm s-1')} forgets that the drag grows with the radius; ${Q(fmt(r.vLinear), 'cm s-1')} would follow if the weight grew only in proportion to the radius; and an unchanged terminal speed treats the spheres as if they were falling freely, where size makes no difference.`,
+          text: `The weight and the buoyancy force grow with the volume, $r^3$, but the drag at a given speed grows only with $r$. At the terminal speed $v = (W - B)/(6\\pi\\eta r)$. The answer ${Q(fmt(r.vCube), 'cm s-1')} forgets that the drag grows with the radius; ${Q(fmt(r.vLinear), 'cm s-1')} would follow if the weight less the buoyancy grew only with the cross-sectional area, $r^2$, instead of the volume; and an unchanged terminal speed would follow if it grew only in proportion to $r$, like the drag, or if the spheres fell freely, where size makes no difference.`,
         },
       ],
       markscheme: () => [{ note: 'Weight − buoyancy ∝ r³, drag = 6πηrv ∝ rv, so v ∝ r².' }],

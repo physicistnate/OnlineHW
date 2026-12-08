@@ -1647,7 +1647,9 @@ src/engine: the question engine (no user interface code)
                             typed units), rounds like a person (halves up), and
                             formats numbers: fmt (fixed s.f.), fmtW (working
                             values with a guard digit), fmtA (final answers);
-                            snapZero for answers that cancel to zero; plus
+                            snapZero for answers that cancel to zero;
+                            distinctAt2sf (multiple-choice options a student
+                            who rounds to 2 s.f. can tell apart); plus
                             trigonometry in degrees.
   grading.ts                Marks each part: numeric (stage 2, unit check,
                             positive-only quantities, method-by-method ECF,
@@ -2136,6 +2138,13 @@ tests (run with: npm test)
                             letters on base papers, smooth curves, signs in
                             working, units in answer boxes, follow-through
                             from the dot products, and the archived revisions.
+  review12.test.ts          Review 12: each counterexample, with the review's
+                            own inputs: no follow-through from a speed of c or
+                            more or a Lorentz factor below 1, the interval
+                            check that adds up as shown, a Galilean sum that
+                            exceeds c, options apart at 2 s.f. in every
+                            version, explanations that hold in every version,
+                            and labels for speeds and magnitudes.
   browser/*.cjs             Browser checks of the built site (they need
                             Playwright; run npm run build and npm run preview,
                             then node tests/browser/<file>). They cover the
@@ -2201,7 +2210,10 @@ Adding a question
      accepted approximation is named "<answer>__approx…" and may differ by
      up to 5%). For an answer that should be exactly zero, use snapZero().
      Guard formulas with a limited domain (arcsine, division, logarithm)
-     with c.assume(...) wherever a carried value enters them, and take
+     with c.assume(...) wherever a carried value enters them, and guard
+     physical limits the same way (a carried speed below c before
+     relativistic velocity addition, a carried Lorentz factor of at least 1),
+     so that an impossible earlier answer earns no follow-through. Take
      Math.abs() of a carried answer when only its size is used next.
   5. Write the stem and parts: prompt, marks, response type (numeric, multiple
      choice or graph; no written answers for now), worked solution steps
@@ -2210,13 +2222,21 @@ Adding a question
      substituted into later steps with fmtW() and final answers with fmtA();
      the solution then displays exactly what its working gives. Mark times,
      distances and speeds with positive: true, exact counts with integer:
-     true, and probabilities and fractions with max: 1. Give every answer
+     true, and probabilities and fractions with max: 1, and ask for an
+     efficiency or other fraction "as a decimal fraction" in the prompt
+     unless the box shows %. Write a positive decrease or loss as a
+     magnitude, |ΔE| (or Eᵢ − E_f), since ΔE means final minus initial, and
+     label a speed taken from a negative velocity |u′|. Give every answer
      with a dimension its unit (unit can be a function of the version's
      values when versions use different units). For points sampled from a
      smooth curve use join: 'none' with markBy: 'points', and draw the true
      curve in the solution. Write multiple-choice explanations that name the
      option, never its position ("the first option"), since options are
-     reordered. Inside a sentence, put any number written with LaTeX (a
+     reordered, and that hold for every version the parameters allow ("the
+     slower ride", not "the return ride", when either may be slower). Keep
+     the correct numeric option apart from every distractor at 2 s.f., from
+     the exact values and from the 3 s.f. shown (distinctAt2sf() in a
+     constraint), so that a student who rounds to 2 s.f. can still choose. Inside a sentence, put any number written with LaTeX (a
      power of ten) inside $…$. For ECF from a drawn graph or
      other non-numeric answer, add followThrough. A written "explain" question
      can be added as a paper-only extension ({ prompt, marks, lines,
@@ -2461,9 +2481,17 @@ written answers with optional AI marking, and more).
     understandings; the numbering is ours, because the IB lists them as bullets.
   - The organization name is set to "Rice Education" (SITE.orgName in
     src/config/site.ts).
-  - Efficiencies and other fractions are asked for as decimal fractions:
-    "93.75%" in such a box is refused with a message rather than converted.
-    Questions that want a percentage show % after the box.
+  - Efficiencies and other fractions are asked for as decimal fractions,
+    and the prompt says so: "93.75%" in such a box is refused with a message
+    rather than converted. Questions that want a percentage show % after the
+    box.
+  - Follow-through stops at impossible values (review 12): a speed of c or
+    more carried into relativistic velocity addition, or a Lorentz factor
+    below 1, earns nothing later; wrong values inside the physical range
+    still earn follow-through.
+  - Numeric multiple-choice options are kept apart at 2 s.f. by constraints
+    (review 12), which leaves out a few versions (24 and 30 km/h in the
+    round trip, 11 m/s at 70° in the time to the top).
   - The galaxy-redshift question accepts the low-speed approximation
     Δf/f ≈ v/c as well as the exact f = f₀λ₀/λ (within 5% of each other in
     every version).

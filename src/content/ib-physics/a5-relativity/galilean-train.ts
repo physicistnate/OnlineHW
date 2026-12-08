@@ -71,15 +71,18 @@ export default defineQuestion({
       label: '(c)',
       marks: 1,
       prompt: ({ d }) => `A car travels along a road beside the track in the opposite direction, at ${Q(d.w, 'm s-1')} relative to the ground. Calculate the speed of the car relative to the train.`,
-      response: { kind: 'numeric', answer: 'rel', symbol: "u'", unit: 'm s-1', positive: true },
+      response: { kind: 'numeric', answer: 'rel', symbol: "|u'|", unit: 'm s-1', positive: true },
       solution: ({ d, r }) => [
         {
           text: `The velocity of the car in S is $-${d.w}\\ \\mathrm{m\\,s^{-1}}$. Use $u' = u - v$.`,
           math: tex`u' = -${d.w} - ${d.V} = -${fmtA(r.rel)}\ ${u('m s-1')}`,
         },
-        { text: `The car moves towards the back of the train at ${Q(fmtA(r.rel), 'm s-1')} relative to the train.` },
+        {
+          text: 'The negative sign means that, relative to the train, the car moves towards the back of the train. Its speed is the magnitude of this velocity.',
+          math: tex`|u'| = ${fmtA(r.rel)}\ ${u('m s-1')}`,
+        },
       ],
-      markscheme: ({ r }) => [{ mark: tex`$${fmtA(r.rel)}\ ${u('m s-1')}$` }],
+      markscheme: ({ r }) => [{ mark: tex`$|u'| = ${fmtA(r.rel)}\ ${u('m s-1')}$` }],
     },
     {
       label: '(d)',

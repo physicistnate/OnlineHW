@@ -20,17 +20,21 @@ export default defineQuestion({
     vp: { min: 0.3, max: 0.8, step: 0.05, base: 0.5, dp: 2 },
     w: { min: 0.2, max: 0.6, step: 0.05, base: 0.3, dp: 2 },
   },
-  // The Galilean answer exceeds c, and the relativistic speeds stay at most 0.95c.
+  // The Galilean answer is greater than c (not equal to it), and the relativistic speeds stay
+  // at most 0.95c.
   constraint: (p) => {
     const v = (p.u + p.vp) / (1 + p.u * p.vp);
     const rel = (v + p.w) / (1 + v * p.w);
-    return p.u + p.vp >= 1 && v <= 0.95 && rel <= 0.95;
+    return p.u + p.vp > 1 + 1e-9 && v <= 0.95 && rel <= 0.95;
   },
 
   compute: (p, c) => {
     const gal = p.u + p.vp;
     const v = (p.u + p.vp) / (1 + p.u * p.vp);
     const vc = c.carry(v, 'v', 3);
+    // A probe has mass, so a speed carried from (b) must be below c: 1.10c in (b) earns
+    // nothing in (c) or (d).
+    c.assume(vc > 0 && vc < 1);
     const gamma = 1 / Math.sqrt(1 - vc ** 2);
     const rel = (vc + p.w) / (1 + vc * p.w);
     return { gal, v, gamma, rel, uv: p.u * p.vp };
@@ -51,7 +55,7 @@ export default defineQuestion({
           math: tex`v = u + v' = ${d.u}c + ${d.vp}c = ${fmtA(r.gal)}c`,
         },
         {
-          text: 'This is faster than light. Experiments show that no object reaches the speed of light, so the Galilean transformation fails at speeds close to $c$.',
+          text: 'This is faster than light. No object with mass can reach the speed of light, let alone exceed it, so the Galilean transformation fails at speeds close to $c$.',
         },
       ],
       markscheme: ({ r }) => [{ mark: tex`$v = ${fmtA(r.gal)}c$` }],
@@ -88,7 +92,7 @@ export default defineQuestion({
           math: tex`v' = \frac{${fmtW(r.v)} + ${d.w}}{1 + ${fmtW(r.v)} \times ${d.w}}\,c = ${fmtA(r.rel)}c`,
         },
         {
-          text: 'However many relativistic speeds are combined, the result is always less than $c$. A light signal from either craft would travel at exactly $c$ in every frame.',
+          text: 'Combining two speeds that are each less than $c$ always gives a speed less than $c$, however many are combined, so a massive probe can never reach $c$. A light signal from either craft would travel at exactly $c$ in every frame.',
         },
       ],
       markscheme: ({ r }) => [{ mark: 'Relativistic velocity addition with the speed from (b)' }, { mark: tex`$v' = ${fmtA(r.rel)}c$` }, { note: 'Allow ECF from (b).' }],

@@ -1,5 +1,5 @@
 import { defineQuestion } from '../../../engine/define';
-import { fmt, fmtW } from '../../../engine/numbers';
+import { distinctAt2sf, fmt, fmtW } from '../../../engine/numbers';
 import { Q, tex, unitTex as u } from '../../../engine/units';
 
 export default defineQuestion({
@@ -18,8 +18,9 @@ export default defineQuestion({
     v1: { min: 10, max: 30, step: 2, base: 20 },
     v2: { min: 10, max: 30, step: 2, base: 12 },
   },
-  // Speeds far enough apart that averaging the two speeds is clearly wrong.
-  constraint: (p) => Math.abs(p.v1 - p.v2) >= 6,
+  // Speeds far enough apart that averaging the two speeds is clearly wrong, and that the two
+  // averages still differ when rounded to 2 s.f. (24 and 30 give 26.7 and 27.0, both 27).
+  constraint: (p) => Math.abs(p.v1 - p.v2) >= 6 && distinctAt2sf((2 * p.v1 * p.v2) / (p.v1 + p.v2), [(p.v1 + p.v2) / 2]),
 
   compute: (p) => ({
     harmonic: (2 * p.v1 * p.v2) / (p.v1 + p.v2),
@@ -49,7 +50,7 @@ export default defineQuestion({
           text: 'Average velocity is displacement divided by time. The cyclist ends where they started, so the displacement, and therefore the average velocity, is zero.',
         },
         {
-          text: 'Average speed is total distance divided by total time. Call the distance from P to Q $d$. The return ride is slower, so it takes longer than the outward ride.',
+          text: 'Average speed is total distance divided by total time. Call the distance from P to Q $d$. The two rides cover the same distance, so the slower one takes longer.',
           math: tex`\bar{v} = \frac{2d}{\dfrac{d}{v_1} + \dfrac{d}{v_2}} = \frac{2v_1 v_2}{v_1 + v_2} = \frac{2 \times ${d.v1} \times ${d.v2}}{${d.v1} + ${d.v2}} = ${fmt(r.harmonic)}\ ${u('km h-1')}`,
         },
         {

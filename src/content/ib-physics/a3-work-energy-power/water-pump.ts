@@ -80,7 +80,7 @@ export default defineQuestion({
     {
       label: '(d)',
       marks: 2,
-      prompt: () => 'Calculate the efficiency of the pump.',
+      prompt: () => 'Calculate the efficiency of the pump, as a decimal fraction.',
       response: { kind: 'numeric', answer: 'eff', symbol: '\\eta', positive: true, max: 1 },
       solution: ({ d, r }) => [
         {

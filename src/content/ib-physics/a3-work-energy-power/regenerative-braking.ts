@@ -43,17 +43,17 @@ export default defineQuestion({
       label: '(a)',
       marks: 2,
       prompt: () => 'Calculate the kinetic energy lost by the car.',
-      response: { kind: 'numeric', answer: 'dEk', symbol: '\\Delta E_k', unit: 'J', positive: true },
+      response: { kind: 'numeric', answer: 'dEk', symbol: '|\\Delta E_k|', unit: 'J', positive: true },
       solution: ({ d, r }) => [
         {
           text: 'Convert the speeds to metres per second: divide by $3.6$, because $1\\ \\mathrm{km\\,h^{-1}} = \\tfrac{1000}{3600}\\ \\mathrm{m\\,s^{-1}}$.',
           math: tex`v_1 = \frac{${d.v1}}{3.6} = ${fmtW(r.u1)}\ ${u('m s-1')}, \qquad v_2 = \frac{${d.v2}}{3.6} = ${fmtW(r.u2)}\ ${u('m s-1')}`,
         },
         {
-          math: tex`\Delta E_k = \tfrac{1}{2}m\left(v_1^2 - v_2^2\right) = \tfrac{1}{2} \times ${d.m} \times \left(${fmtW(r.u1)}^2 - ${fmtW(r.u2)}^2\right) = ${fmtA(r.dEk)}\ ${u('J')}`,
+          math: tex`|\Delta E_k| = \tfrac{1}{2}m\left(v_1^2 - v_2^2\right) = \tfrac{1}{2} \times ${d.m} \times \left(${fmtW(r.u1)}^2 - ${fmtW(r.u2)}^2\right) = ${fmtA(r.dEk)}\ ${u('J')}`,
         },
       ],
-      markscheme: ({ r }) => [{ mark: 'Speeds converted to m s⁻¹' }, { mark: tex`$\Delta E_k = ${fmtA(r.dEk)}\ ${u('J')}$` }],
+      markscheme: ({ r }) => [{ mark: 'Speeds converted to m s⁻¹' }, { mark: tex`$|\Delta E_k| = ${fmtA(r.dEk)}\ ${u('J')}$` }],
     },
     {
       label: '(b)',
