@@ -1,5 +1,5 @@
 import { defineQuestion } from '../../../engine/define';
-import { cosD, fmt, fmtW, sinD } from '../../../engine/numbers';
+import { cosD, distinctAt2sf, fmt, fmtW, sinD } from '../../../engine/numbers';
 import { Q, tex, unitTex as u } from '../../../engine/units';
 
 export default defineQuestion({
@@ -19,7 +19,13 @@ export default defineQuestion({
     theta: { min: 20, max: 70, step: 5, base: 35 },
   },
   // At 45° the sine and cosine options coincide, and at 30° the whole flight time equals v/g.
-  constraint: (p) => p.theta !== 45 && p.theta !== 30,
+  // The answer must also differ from every other option at 2 s.f. (at 11 m/s and 70°, 1.06 s
+  // and 1.12 s are both 1.1 s), using the g the options are shown with.
+  constraint: (p) => {
+    if (p.theta === 45 || p.theta === 30) return false;
+    const g = 9.8;
+    return distinctAt2sf((p.v * sinD(p.theta)) / g, [p.v * cosD(p.theta), 2 * p.v * sinD(p.theta), p.v].map((x) => x / g));
+  },
 
   compute: (p, c) => {
     const g = c.g;

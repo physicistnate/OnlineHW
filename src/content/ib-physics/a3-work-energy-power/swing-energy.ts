@@ -50,17 +50,17 @@ export default defineQuestion({
       label: '(a)',
       marks: 2,
       prompt: () => 'Calculate the decrease in gravitational potential energy of the child and seat between the release and the lowest point of the swing.',
-      response: { kind: 'numeric', answer: 'Ep', symbol: '\\Delta E_p', unit: 'J', positive: true },
+      response: { kind: 'numeric', answer: 'Ep', symbol: '|\\Delta E_p|', unit: 'J', positive: true },
       solution: ({ d, r, g }) => [
         {
           text: 'At the lowest point the seat is a distance $L$ below the pivot. At the release point it is $L\\cos\\theta$ below the pivot, so it falls through',
           math: tex`h = L - L\cos\theta = ${d.L} \times (1 - \cos ${d.theta}^{\circ}) = ${fmtW(r.h)}\ ${u('m')}`,
         },
         {
-          math: tex`\Delta E_p = mgh = ${d.m} \times ${g} \times ${fmtW(r.h)} = ${fmtA(r.Ep)}\ ${u('J')}`,
+          math: tex`|\Delta E_p| = mgh = ${d.m} \times ${g} \times ${fmtW(r.h)} = ${fmtA(r.Ep)}\ ${u('J')}`,
         },
       ],
-      markscheme: ({ r }) => [{ mark: tex`$h = L(1 - \cos\theta) = ${fmtW(r.h)}\ ${u('m')}$` }, { mark: tex`$\Delta E_p = ${fmtA(r.Ep)}\ ${u('J')}$` }],
+      markscheme: ({ r }) => [{ mark: tex`$h = L(1 - \cos\theta) = ${fmtW(r.h)}\ ${u('m')}$` }, { mark: tex`$|\Delta E_p| = ${fmtA(r.Ep)}\ ${u('J')}$` }],
     },
     {
       label: '(b)',
@@ -70,14 +70,14 @@ export default defineQuestion({
       solution: ({ d, r, g }) => [
         {
           text: 'With no energy dissipated, all the gravitational potential energy lost becomes kinetic energy.',
-          math: tex`\tfrac{1}{2}mv^2 = \Delta E_p \quad\Rightarrow\quad v = \sqrt{\frac{2\Delta E_p}{m}} = \sqrt{\frac{2 \times ${fmtW(r.Ep)}}{${d.m}}} = ${fmtA(r.v)}\ ${u('m s-1')}`,
+          math: tex`\tfrac{1}{2}mv^2 = |\Delta E_p| \quad\Rightarrow\quad v = \sqrt{\frac{2|\Delta E_p|}{m}} = \sqrt{\frac{2 \times ${fmtW(r.Ep)}}{${d.m}}} = ${fmtA(r.v)}\ ${u('m s-1')}`,
         },
         {
           text: 'Check: the mass cancels, so $v = \\sqrt{2gh}$.',
           math: tex`v = \sqrt{2 \times ${g} \times ${fmtW(r.h)}} = ${fmtA(r.v__height)}\ ${u('m s-1')}`,
         },
       ],
-      markscheme: ({ r }) => [{ mark: '$\\tfrac{1}{2}mv^2 = \\Delta E_p$' }, { mark: tex`$v = ${fmtA(r.v)}\ ${u('m s-1')}$` }, { note: 'Allow ECF from (a).' }],
+      markscheme: ({ r }) => [{ mark: '$\\tfrac{1}{2}mv^2 = |\\Delta E_p|$' }, { mark: tex`$v = ${fmtA(r.v)}\ ${u('m s-1')}$` }, { note: 'Allow ECF from (a).' }],
     },
     {
       label: '(c)',
@@ -106,8 +106,8 @@ export default defineQuestion({
           math: tex`E_k = \tfrac{1}{2}mv^2 = \tfrac{1}{2} \times ${d.m} \times ${d.vm}^2 = ${fmtW(r.Ek)}\ ${u('J')}`,
         },
         {
-          text: 'At the release the swing had only the gravitational potential energy $\\Delta E_p$ above the lowest point. The difference has been dissipated, mainly by air resistance and friction at the pivots, as internal energy of the air and the swing.',
-          math: tex`E = \Delta E_p - E_k = ${fmtW(r.Ep)} - ${fmtW(r.Ek)} = ${fmtA(r.Ediss)}\ ${u('J')}`,
+          text: 'At the release the swing had only the gravitational potential energy $|\\Delta E_p|$ above the lowest point. The difference has been dissipated, mainly by air resistance and friction at the pivots, as internal energy of the air and the swing.',
+          math: tex`E = |\Delta E_p| - E_k = ${fmtW(r.Ep)} - ${fmtW(r.Ek)} = ${fmtA(r.Ediss)}\ ${u('J')}`,
         },
       ],
       markscheme: ({ r }) => [{ mark: tex`$E_k = ${fmtW(r.Ek)}\ ${u('J')}$` }, { mark: tex`$E = ${fmtA(r.Ediss)}\ ${u('J')}$` }, { note: 'Allow ECF from (a).' }],

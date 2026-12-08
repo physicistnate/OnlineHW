@@ -43,9 +43,9 @@ export default defineQuestion({
       label: '(a)',
       marks: 1,
       prompt: () => 'Calculate the decrease in gravitational potential energy of the ball.',
-      response: { kind: 'numeric', answer: 'Ep', symbol: '\\Delta E_p', unit: 'J', positive: true },
-      solution: ({ d, r, g }) => [{ math: tex`\Delta E_p = mgh = ${d.m} \times ${g} \times ${d.h} = ${fmtA(r.Ep)}\ ${u('J')}` }],
-      markscheme: ({ r }) => [{ mark: tex`$\Delta E_p = ${fmtA(r.Ep)}\ ${u('J')}$` }],
+      response: { kind: 'numeric', answer: 'Ep', symbol: '|\\Delta E_p|', unit: 'J', positive: true },
+      solution: ({ d, r, g }) => [{ math: tex`|\Delta E_p| = mgh = ${d.m} \times ${g} \times ${d.h} = ${fmtA(r.Ep)}\ ${u('J')}` }],
+      markscheme: ({ r }) => [{ mark: tex`$|\Delta E_p| = ${fmtA(r.Ep)}\ ${u('J')}$` }],
     },
     {
       label: '(b)',
@@ -55,11 +55,11 @@ export default defineQuestion({
       solution: ({ d, r, g }) => [
         {
           text: 'The ball rolls without slipping, so friction does no work on it and mechanical energy is conserved. The gravitational potential energy lost becomes translational and rotational kinetic energy.',
-          math: tex`\Delta E_p = \tfrac{1}{2}mv^2 + \tfrac{1}{2}I\omega^2`,
+          math: tex`|\Delta E_p| = \tfrac{1}{2}mv^2 + \tfrac{1}{2}I\omega^2`,
         },
         {
           text: 'Rolling without slipping means $v = \\omega r$, so the rotational term is $\\tfrac{1}{2}\\left(\\tfrac{2}{5}mr^2\\right)\\left(\\tfrac{v}{r}\\right)^2 = \\tfrac{1}{5}mv^2$.',
-          math: tex`\Delta E_p = \tfrac{1}{2}mv^2 + \tfrac{1}{5}mv^2 = \tfrac{7}{10}mv^2 \quad\Rightarrow\quad v = \sqrt{\frac{10\,\Delta E_p}{7m}} = \sqrt{\frac{10 \times ${fmtW(r.Ep)}}{7 \times ${d.m}}} = ${fmtA(r.v)}\ ${u('m s-1')}`,
+          math: tex`|\Delta E_p| = \tfrac{1}{2}mv^2 + \tfrac{1}{5}mv^2 = \tfrac{7}{10}mv^2 \quad\Rightarrow\quad v = \sqrt{\frac{10\,|\Delta E_p|}{7m}} = \sqrt{\frac{10 \times ${fmtW(r.Ep)}}{7 \times ${d.m}}} = ${fmtA(r.v)}\ ${u('m s-1')}`,
         },
         {
           text: `The mass and radius cancel: $v = \\sqrt{10gh/7}$. A block sliding down a frictionless slope from the same height would reach $\\sqrt{2gh} = ${fmtA(r.vSlide)}\\ ${u('m s-1')}$, faster, because none of its energy goes into rotation.`,
@@ -67,7 +67,7 @@ export default defineQuestion({
         },
       ],
       markscheme: ({ r }) => [
-        { mark: 'Energy: $\\Delta E_p = \\tfrac{1}{2}mv^2 + \\tfrac{1}{2}I\\omega^2$' },
+        { mark: 'Energy: $|\\Delta E_p| = \\tfrac{1}{2}mv^2 + \\tfrac{1}{2}I\\omega^2$' },
         { mark: 'Use of $\\omega = v/r$ with $I = \\tfrac{2}{5}mr^2$' },
         { mark: tex`$v = ${fmtA(r.v)}\ ${u('m s-1')}$` },
         { note: 'Allow ECF from (a).' },

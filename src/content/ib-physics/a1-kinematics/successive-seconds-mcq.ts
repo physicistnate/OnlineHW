@@ -56,7 +56,7 @@ export default defineQuestion({
           math: tex`\Delta s = \tfrac{1}{2}a\left(${p.n}^2 - ${p.n - 1}^2\right) = ${2 * p.n - 1} \times ${d.d1} = ${fmt(r.nth)}\ ${u('m')}`,
         },
         {
-          text: `From rest, the distances in successive seconds are in the ratio 1 : 3 : 5 : 7 : …, so the ${ORDINAL[p.n]} second gives ${2 * p.n - 1} times the first. The other options are the total distance after ${p.n} s (${p.n}² times the first second), the total after ${p.n - 1} s, and ${p.n} times the first second, which would be true only if the distance grew in proportion to the time.`,
+          text: `From rest, the distances in successive seconds are in the ratio 1 : 3 : 5 : 7 : …, so the ${ORDINAL[p.n]} second gives ${2 * p.n - 1} times the first. The other options are the total distance after ${p.n} s (${p.n}² times the first second), the total after ${p.n - 1} s, and ${p.n} times the first second, which simply multiplies the distance in the first second by ${p.n}.`,
         },
       ],
       markscheme: () => [],

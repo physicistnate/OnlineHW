@@ -30,6 +30,8 @@ export default defineQuestion({
     const tE = ((p.H * 1000) / (p.v * IB.c)) * 1e6;
     // Each is written down once and reused (γ to at least 3 s.f.).
     const g = c.carry(gamma, 'gamma', 3);
+    // A Lorentz factor is never less than 1: γ = 0.50 from (a) earns nothing later.
+    c.assume(g >= 1);
     const t = c.carry(tE, 'tE');
     const tau = t / g;
     // Or in the muons' frame: the contracted distance at the same speed.
@@ -60,7 +62,7 @@ export default defineQuestion({
       prompt: () => 'Calculate the time the muons take to reach the ground, measured in the frame of the ground.',
       response: { kind: 'numeric', answer: 'tE', symbol: 't', unit: 'μs', positive: true },
       solution: ({ d, r }) => [
-        { math: tex`t = \frac{H}{v} = \frac{${d.H} \times 10^{3}}{${d.v} \times 3.0 \times 10^{8}} = ${fmtA(r.tE)}\ ${u('μs')}` },
+        { math: tex`t = \frac{H}{v} = \frac{${d.H} \times 10^{3}\ \mathrm{m}}{${d.v} \times 3.0 \times 10^{8}\ \mathrm{m\,s^{-1}}} = ${fmtW(r.tE / 1e6)}\ \mathrm{s} = ${fmtA(r.tE)}\ ${u('μs')}` },
       ],
       markscheme: ({ r }) => [{ mark: tex`$t = ${fmtA(r.tE)}\ ${u('μs')}$` }],
     },
