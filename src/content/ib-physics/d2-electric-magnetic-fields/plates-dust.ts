@@ -3,6 +3,14 @@ import { fmtA, fmtW } from '../../../engine/numbers';
 import { Q, tex, unitTex as u } from '../../../engine/units';
 import { IB } from '../constants';
 
+/** How the electric force compares with the weight, for a ratio F/W. */
+function comparison(k: number): string {
+  if (k >= 10) return 'The electric force is much larger than the weight, so it dominates the motion of the particle.';
+  if (k >= 3) return 'The electric force is several times the weight, so it dominates the motion of the particle, although the weight is not negligible.';
+  if (k > 1) return 'The electric force is larger than the weight, but only by a small factor, so the weight also has a noticeable effect on the motion of the particle.';
+  return 'The electric force is no larger than the weight.';
+}
+
 export default defineQuestion({
   id: 'ibp-d2-plates-dust',
   version: 1,
@@ -69,7 +77,7 @@ export default defineQuestion({
       solution: ({ d, r }) => [
         { math: tex`W = mg = ${d.m} \times 10^{-14} \times 9.8 = ${fmtW(r.W)}\ ${u('N')}` },
         { math: tex`\frac{F}{W} = \frac{${fmtW(r.F)}}{${fmtW(r.W)}} = ${fmtA(r.ratio)}` },
-        { text: 'The electric force is much larger than the weight, so the particle is pulled sideways to a plate long before it can fall out of the smoke.' },
+        { text: comparison(r.ratio) },
       ],
       markscheme: ({ r }) => [{ mark: tex`Ratio $= ${fmtA(r.ratio)}$` }, { note: 'Allow ECF from (c).' }],
     },

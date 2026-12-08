@@ -36,8 +36,9 @@ marking, section 7 lists every file, section 8 covers adding and revising questi
 - Spelling: British in IB and IB++ questions; US in AP and university ("General" style).
 - Templates: `defineQuestion({ id, version, params, constraint?, compute(p, c), stem, parts })`.
   Ids are permanent. `c.carry(x, 'answerKey')` enables follow-through; `c.assume(cond)` guards
-  domains (arcsine, division, logarithm, Doppler) wherever a carried value enters; use
-  `Math.abs(c.carry(...))` when only the size is used next.
+  domains (arcsine, division, logarithm, Doppler) and physical limits (a speed below c, a
+  negative potential before √(−2V)) wherever a carried value enters; use
+  `Math.abs(c.carry(...))` only when either sign is possible and only the size is used next.
 - Alternative methods are `<answer>__name` and must agree exactly; an accepted approximation is
   `<answer>__approx…` and may differ by at most 5%.
 - Exact counts: `integer: true`. Probabilities and fractions: `max: 1`. Times, distances and

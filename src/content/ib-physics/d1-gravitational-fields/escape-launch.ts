@@ -43,9 +43,11 @@ export default defineQuestion({
   compute: (p, c) => {
     const B = BODIES[p.body];
     const V = (-IB.G * B.M) / B.R;
-    // Only the size of the potential is used from here on.
-    const Vs = Math.abs(c.carry(V, 'V', 3));
-    c.assume(Vs > 0);
+    // The potential of an attracting body is negative. A positive value from (a) has no
+    // escape speed (v = √(−2V)), so it is not carried; a negative value of the wrong size is.
+    const Vc = c.carry(V, 'V', 3);
+    c.assume(Vc < 0);
+    const Vs = -Vc;
     const vEsc = Math.sqrt(2 * Vs);
     const n = p.k + 1; // the maximum height is n radii from the centre
     const dEp = p.m * Vs * (p.k / n);

@@ -81,7 +81,7 @@ export default defineQuestion({
         {
           math: tex`V_N = -\frac{6.67 \times 10^{-11} \times 5.97 \times 10^{24}}{${fmtW(r.xN)}} - \frac{6.67 \times 10^{-11} \times 7.35 \times 10^{22}}{${fmtW(r.toMoon)}} = ${fmtW(r.VN * 1e6)}\ ${u('J kg-1')} = ${fmtA(r.VN)}\ ${u('MJ kg-1')}`,
         },
-        { text: 'The field is zero at N but the potential is not: the field is the gradient of the potential, and N is where the potential is at a maximum along the line.' },
+        { text: 'The field is zero at N but the potential is not. The field strength is minus the gradient of the potential, $g = -\\dfrac{\\Delta V}{\\Delta r}$, and N is where the potential is at a maximum along the line, so the gradient there is zero.' },
       ],
       markscheme: ({ r }) => [
         { mark: 'Sum of the two potentials, each $-GM/r$' },
@@ -110,7 +110,7 @@ export default defineQuestion({
           text: 'The work done against gravity is the mass times the increase in potential:',
           math: tex`W = m(V_N - V_S) = ${d.m} \times (${fmtW(r.VN)} - (${fmtW(r.VS)})) \times 10^{6} = ${fmtA(r.W)}\ ${u('J')}`,
         },
-        { text: 'Beyond N the resultant field points towards the Moon, so a probe that just reaches N is pulled the rest of the way: this is the minimum energy for the journey.' },
+        { text: 'On the Earth’s side of N the resultant field points back towards the Earth, and beyond N it points towards the Moon. N is a point of unstable equilibrium, so this energy is a threshold. A probe launched with exactly this energy would approach N ever more slowly without passing it. With any more energy than this it passes N, and the Moon’s pull then carries it the rest of the way.' },
       ],
       markscheme: ({ r }) => [
         { mark: '$W = m\\Delta V$' },
@@ -125,6 +125,7 @@ export default defineQuestion({
       response: { kind: 'numeric', answer: 'v', symbol: 'v', unit: 'm s-1', positive: true },
       solution: ({ d, r }) => [
         { math: tex`\tfrac{1}{2}mv^2 = W \;\Rightarrow\; v = \sqrt{\frac{2W}{m}} = \sqrt{\frac{2 \times ${fmtW(r.W)}}{${d.m}}} = ${fmtA(r.v)}\ ${u('m s-1')}` },
+        { text: 'Like the energy in (d), this speed is a threshold: the probe must leave the surface slightly faster than this to pass N in a finite time.' },
         {
           text: `This is only a little less than the escape speed from the surface of the Earth, $\\sqrt{2GM_E/R_E} = ${fmtA(r.vEsc / 1e3)}$ km s⁻¹: most of the work against gravity is done close to the Earth, where the field is strongest.`,
         },

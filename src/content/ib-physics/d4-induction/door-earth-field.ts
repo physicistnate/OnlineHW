@@ -59,16 +59,16 @@ export default defineQuestion({
     {
       label: '(c)',
       marks: 2,
-      prompt: ({ d }) => `The door swings open through 90° about its vertical hinge in ${Q(d.t, 's')}. Calculate the average emf induced in the frame, in μV.`,
-      response: { kind: 'numeric', answer: 'emf', symbol: '\\varepsilon', unit: 'μV', positive: true },
+      prompt: ({ d }) => `The door swings open through 90° about its vertical hinge in ${Q(d.t, 's')}. Calculate the magnitude of the average emf induced in the frame, in μV.`,
+      response: { kind: 'numeric', answer: 'emf', symbol: '|\\varepsilon|', unit: 'μV', positive: true },
       solution: ({ d, r }) => [
         {
-          text: 'When the door is open, its plane runs north–south: both components of the field lie in the plane, and the flux through the frame is zero.',
-          math: tex`\varepsilon = \frac{\Delta\Phi}{\Delta t} = \frac{${fmtW(r.phi)}}{${d.t}} = ${fmtW(r.emf / 1e6)}\ ${u('V')} = ${fmtA(r.emf)}\ ${u('μV')}`,
+          text: 'When the door is open, its plane runs north–south: both components of the field lie in the plane, and the flux through the frame is zero. The flux falls from $\\Phi$ to zero, so by Faraday’s law, for the single loop of the frame:',
+          math: tex`|\varepsilon| = \frac{|\Delta\Phi|}{\Delta t} = \frac{${fmtW(r.phi)}}{${d.t}} = ${fmtW(r.emf / 1e6)}\ ${u('V')} = ${fmtA(r.emf)}\ ${u('μV')}`,
         },
-        { text: 'An emf this small would drive only a tiny current round the frame.' },
+        { text: 'The emf is small because the Earth’s field is weak. The current it drives round the frame also depends on the resistance of the frame, which is not given.' },
       ],
-      markscheme: ({ r }) => [{ mark: 'Flux falls to zero: $\\varepsilon = \\Delta\\Phi/\\Delta t$' }, { mark: tex`$\varepsilon = ${fmtA(r.emf)}\ ${u('μV')}$` }, { note: 'Allow ECF from (b).' }],
+      markscheme: ({ r }) => [{ mark: 'Flux falls to zero: $|\\varepsilon| = |\\Delta\\Phi|/\\Delta t = \\Phi/\\Delta t$' }, { mark: tex`$|\varepsilon| = ${fmtA(r.emf)}\ ${u('μV')}$` }, { note: 'Allow ECF from (b).' }],
     },
     {
       label: '(d)',

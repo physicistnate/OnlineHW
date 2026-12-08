@@ -57,12 +57,12 @@ export default defineQuestion({
     {
       label: '(c)',
       marks: 2,
-      prompt: ({ d }) => `The coil is turned steadily, in ${Q(d.t, 's')}, until its plane is parallel to the field. Calculate the average emf induced in the coil.`,
-      response: { kind: 'numeric', answer: 'emf', symbol: '\\varepsilon', unit: 'V', positive: true },
+      prompt: ({ d }) => `The coil is turned steadily, in ${Q(d.t, 's')}, until its plane is parallel to the field. Calculate the magnitude of the average emf induced in the coil.`,
+      response: { kind: 'numeric', answer: 'emf', symbol: '|\\varepsilon|', unit: 'V', positive: true },
       solution: ({ d, r }) => [
-        { text: 'With the plane parallel to the field, no field lines pass through the coil: the flux linkage falls to zero. Faraday’s law:', math: tex`\varepsilon = \frac{\Delta(N\Phi)}{\Delta t} = \frac{${fmtW(r.link)}}{${d.t}} = ${fmtA(r.emf)}\ ${u('V')}` },
+        { text: 'With the plane parallel to the field, no field lines pass through the coil: the flux linkage falls to zero, so the size of its change is the whole flux linkage. Faraday’s law:', math: tex`|\varepsilon| = \frac{|\Delta(N\Phi)|}{\Delta t} = \frac{${fmtW(r.link)}}{${d.t}} = ${fmtA(r.emf)}\ ${u('V')}` },
       ],
-      markscheme: ({ r }) => [{ mark: 'Change of flux linkage = the whole flux linkage (final flux zero)' }, { mark: tex`$\varepsilon = ${fmtA(r.emf)}\ ${u('V')}$` }, { note: 'Allow ECF from (b).' }],
+      markscheme: ({ r }) => [{ mark: 'Size of the change of flux linkage = the whole flux linkage (final flux zero)' }, { mark: tex`$|\varepsilon| = ${fmtA(r.emf)}\ ${u('V')}$` }, { note: 'Allow ECF from (b).' }],
     },
     {
       label: '(d)',

@@ -65,14 +65,17 @@ export default defineQuestion({
       response: { kind: 'numeric', answer: 'E', symbol: 'E', unit: 'V m-1', positive: true },
       solution: ({ d, r }) => [
         {
-          text: 'The field strength is the negative of the potential gradient, $E = -\\dfrac{\\Delta V}{\\Delta r}$. The potential falls by $' + `${Number(d.V1) - r.V2}` + '$ V across the gap, so the field points outwards with size:',
-          math: tex`E = \frac{${d.V1} - ${r.V2}}{${fmtW(r.dr)}} = ${fmtA(r.E)}\ ${u('V m-1')}`,
+          text: `The field strength is the negative of the potential gradient. Going outwards, from the ${Q(d.V1, 'V')} surface to the ${Q(r.V2, 'V')} surface, the potential changes by $\\Delta V = ${r.V2} - ${d.V1} = -${Number(d.V1) - r.V2}$ V, so the average outward component of the field is:`,
+          math: tex`E = -\frac{\Delta V}{\Delta r} = -\frac{${r.V2} - ${d.V1}}{${fmtW(r.dr)}} = ${fmtA(r.E)}\ ${u('V m-1')}`,
+        },
+        {
+          text: 'It is positive: the field points outwards, away from the positive charge.',
         },
         {
           text: `The field is stronger near the charge: $kQ/r^2$ is $${fmtA(r.E1)}$ V m⁻¹ at the inner surface and $${fmtA(r.E2)}$ V m⁻¹ at the outer one. The average lies between them.`,
         },
       ],
-      markscheme: ({ r }) => [{ mark: '$E = \\Delta V/\\Delta r$' }, { mark: tex`$E = ${fmtA(r.E)}\ ${u('V m-1')}$` }, { note: 'Allow ECF from (b).' }],
+      markscheme: ({ r }) => [{ mark: '$E = -\\Delta V/\\Delta r$, with $\\Delta V$ the outer potential minus the inner' }, { mark: tex`$E = ${fmtA(r.E)}\ ${u('V m-1')}$` }, { note: 'Allow ECF from (b).' }],
     },
     {
       label: '(d)',
@@ -80,7 +83,7 @@ export default defineQuestion({
       prompt: () => 'An alpha particle, of charge $+2e$, moves from the inner surface to the outer surface. Calculate the work done on it by the electric field.',
       response: { kind: 'numeric', answer: 'W', symbol: 'W', unit: 'J', positive: true },
       solution: ({ d, r }) => [
-        { math: tex`W = q\Delta V = 2 \times 1.60 \times 10^{-19} \times (${d.V1} - ${r.V2}) = ${fmtA(r.W)}\ ${u('J')}` },
+        { math: tex`W = -q\Delta V = -2 \times 1.60 \times 10^{-19} \times (${r.V2} - ${d.V1}) = ${fmtA(r.W)}\ ${u('J')}` },
         { text: 'The positive particle moves to a lower potential, so the field does positive work on it. The work depends only on the two potentials, not on the path.' },
       ],
       markscheme: ({ r }) => [{ mark: tex`$W = ${fmtA(r.W)}\ ${u('J')}$` }],

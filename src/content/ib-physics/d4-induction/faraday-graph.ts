@@ -71,11 +71,11 @@ export default defineQuestion({
       label: '(a)',
       marks: 2,
       prompt: ({ p }) => `Calculate the magnitude of the emf induced in the coil between $t = 0$ and $t = ${p.t1}$ ms.`,
-      response: { kind: 'numeric', answer: 'emf1', symbol: '\\varepsilon', unit: 'V', positive: true },
+      response: { kind: 'numeric', answer: 'emf1', symbol: '|\\varepsilon|', unit: 'V', positive: true },
       solution: ({ d, r }) => [
-        { text: 'The area is constant, so the rate of change of flux linkage is $NA$ times the gradient of the graph:', math: tex`\varepsilon = NA\frac{\Delta B}{\Delta t} = \frac{${d.N} \times ${d.A} \times 10^{-4} \times ${d.B1} \times 10^{-3}}{${d.t1} \times 10^{-3}} = ${fmtA(r.emf1)}\ ${u('V')}` },
+        { text: 'The area is constant, so the rate of change of flux linkage is $NA$ times the gradient of the graph:', math: tex`|\varepsilon| = NA\frac{|\Delta B|}{\Delta t} = \frac{${d.N} \times ${d.A} \times 10^{-4} \times ${d.B1} \times 10^{-3}}{${d.t1} \times 10^{-3}} = ${fmtA(r.emf1)}\ ${u('V')}` },
       ],
-      markscheme: ({ r }) => [{ mark: 'Gradient $\\Delta B/\\Delta t$ in T s⁻¹, with the area in m²' }, { mark: tex`$\varepsilon = ${fmtA(r.emf1)}\ ${u('V')}$` }],
+      markscheme: ({ r }) => [{ mark: 'Gradient $\\Delta B/\\Delta t$ in T s⁻¹, with the area in m²' }, { mark: tex`$|\varepsilon| = ${fmtA(r.emf1)}\ ${u('V')}$` }],
     },
     {
       label: '(b)',
@@ -99,8 +99,8 @@ export default defineQuestion({
       prompt: ({ p }) => `Calculate the current in the resistor between $t = ${p.t1 + p.hold}$ ms and $t = ${p.t1 + p.hold + p.t2}$ ms.`,
       response: { kind: 'numeric', answer: 'I2', symbol: 'I', unit: 'A', positive: true },
       solution: ({ d, r }) => [
-        { math: tex`\varepsilon = NA\frac{\Delta B}{\Delta t} = \frac{${d.N} \times ${d.A} \times 10^{-4} \times ${d.B1} \times 10^{-3}}{${d.t2} \times 10^{-3}} = ${fmtW(r.emf2)}\ ${u('V')}` },
-        { math: tex`I = \frac{\varepsilon}{R} = \frac{${fmtW(r.emf2)}}{${d.R}} = ${fmtA(r.I2)}\ ${u('A')}` },
+        { math: tex`|\varepsilon| = NA\frac{|\Delta B|}{\Delta t} = \frac{${d.N} \times ${d.A} \times 10^{-4} \times ${d.B1} \times 10^{-3}}{${d.t2} \times 10^{-3}} = ${fmtW(r.emf2)}\ ${u('V')}` },
+        { math: tex`I = \frac{|\varepsilon|}{R} = \frac{${fmtW(r.emf2)}}{${d.R}} = ${fmtA(r.I2)}\ ${u('A')}` },
       ],
       markscheme: ({ r }) => [{ mark: 'emf from the gradient of the falling section' }, { mark: tex`$I = ${fmtA(r.I2)}\ ${u('A')}$` }],
     },

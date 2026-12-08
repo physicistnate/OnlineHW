@@ -68,7 +68,7 @@ export default defineQuestion({
       response: { kind: 'numeric', answer: 'ratio', symbol: 'M/M_{\\odot}', positive: true },
       solution: ({ r }) => [
         { math: tex`\frac{M}{M_{\odot}} = \frac{${fmtW(r.M)}}{1.99 \times 10^{30}} = ${fmtA(r.ratio)}` },
-        { text: 'A few million solar masses inside a region smaller than the orbits of these stars: only a black hole is that compact.' },
+        { text: 'This is the mass enclosed by the orbit of the star. The orbit alone does not show what form that mass takes, but the result agrees with the mass of the black hole at the centre of the Milky Way, about four million solar masses, which has been identified by other observations.' },
       ],
       markscheme: ({ r }) => [{ mark: tex`$${fmtA(r.ratio)}$ solar masses` }, { note: 'Allow ECF from (a).' }],
     },

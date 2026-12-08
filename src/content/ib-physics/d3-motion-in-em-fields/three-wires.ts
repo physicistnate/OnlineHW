@@ -80,12 +80,16 @@ export default defineQuestion({
       marks: 2,
       prompt: () => 'Y is moved along the line between X and Z, which stay where they are. Calculate the distance of Y from X when the resultant force on Y is zero, in cm.',
       response: { kind: 'numeric', answer: 'x', symbol: 'x', unit: 'cm', positive: true },
-      solution: ({ d, r }) => [
+      solution: ({ d, p, r }) => [
         {
           text: `X and Z are $${Number(d.a) + Number(d.b)}$ cm apart. With Y a distance $x$ from X, the two forces are equal when (the factor $\\mu_0 I_Y/2\\pi$ cancels):`,
           math: tex`\frac{${d.IX}}{x} = \frac{${d.IZ}}{${Number(d.a) + Number(d.b)} - x} \;\Rightarrow\; x = \frac{${Number(d.a) + Number(d.b)} \times ${d.IX}}{${d.IX} + ${d.IZ}} = ${fmtA(r.x)}\ ${u('cm')}`,
         },
-        { text: 'The current in Y does not matter: it is in both forces. Y is closer to the wire with the smaller current.' },
+        {
+          text: `The current in Y does not matter: it is in both forces. ${
+            p.IX === p.IZ ? 'X and Z carry equal currents, so Y is midway between them.' : 'Y is closer to the wire with the smaller current.'
+          }`,
+        },
       ],
       markscheme: ({ r }) => [{ mark: '$I_X/x = I_Z/(d - x)$' }, { mark: tex`$x = ${fmtA(r.x)}\ ${u('cm')}$` }],
     },

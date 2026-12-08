@@ -1,12 +1,15 @@
 /**
  * Review 12 (an independent review of the Theme A additions at 285d58b and the Theme D
  * additions at c8b517a). One check for each reported counterexample, with the review's own
- * inputs: speeds of c or more and Lorentz factors below 1 carried into later working,
- * options that coincide at 2 s.f., explanations that hold for every generated version, and
- * labels for magnitudes. None of these questions had reached main, so none was archived.
+ * inputs: speeds of c or more, Lorentz factors below 1 and positive gravitational potentials
+ * carried into later working, options that coincide at 2 s.f., explanations that hold for
+ * every generated version, one sign convention for potential gradients and work, and labels
+ * and laws written for magnitudes. None of the reviewed questions had reached main, so none
+ * was archived; the older D.4 questions that shared the Faraday's-law wording changed only
+ * in wording.
  */
 import { describe, expect, it } from 'vitest';
-import { getQuestion } from '../src/content/registry';
+import { ALL_QUESTIONS, getQuestion } from '../src/content/registry';
 import { gradePart } from '../src/engine/grading';
 import { buildInstance } from '../src/engine/instance';
 import { roundSig } from '../src/engine/numbers';
@@ -193,6 +196,197 @@ describe('A7–A9: labels for speeds and magnitudes', () => {
       const p = part(inst, label);
       expect(symbolOf(p), id).toBe(`|\\Delta ${sym}|`);
       for (const x of inst.parts) expect(solutionText(x) + keyText(x), `${id} ${x.label}`).not.toMatch(new RegExp(`(?<!\\|)\\\\Delta ${sym}`));
+    }
+  });
+});
+
+describe('D1: the search coil asks for magnitudes', () => {
+  it('(a) asks for the size of the change of flux linkage, which goes from +NBA to −NBA: 1.00e-4 Wb, not −1.00e-4 Wb', () => {
+    const { t, inst } = at('ibp-d4-search-coil');
+    const a = part(inst, '(a)');
+    expect(a.prompt).toMatch(/magnitude of the change in the magnetic flux linkage/);
+    expect(symbolOf(a)).toBe('|\\Delta(N\\Phi)|');
+    expect(grade(t, inst, '(a)', '1.00e-4').score).toBe(2);
+    expect(grade(t, inst, '(a)', '-1.00e-4').score).toBe(0);
+    // The signed law, and the signed change with its size.
+    expect(solutionText(a)).toMatch(/\\bar\{\\varepsilon\} = -\\dfrac\{\\Delta\(N\\Phi\)\}\{\\Delta t\}/);
+    expect(solutionText(part(inst, '(b)'))).toMatch(/a change of \$-2NBA\$, of magnitude \$2NBA\$/);
+  });
+
+  it('(c) and (d) compare magnitudes: a second flip reverses the polarity', () => {
+    const { inst } = at('ibp-d4-search-coil');
+    expect(part(inst, '(c)').prompt).toMatch(/magnitude of the average emf/);
+    expect(symbolOf(part(inst, '(c)'))).toBe('|\\bar{\\varepsilon}|');
+    const d = part(inst, '(d)');
+    expect(d.prompt).toMatch(/compares the magnitudes of the charge that flows and of the average emf/);
+    expect(d.response.kind === 'mcq' ? d.response.columns : undefined).toEqual(['Magnitude of the charge', 'Magnitude of the average emf']);
+    expect(solutionText(d)).toMatch(/opposite polarity/);
+  });
+});
+
+describe('D2: an escape speed only from a negative potential', () => {
+  it('+1.00e6 J/kg in (a) earns nothing in (b) (1414 m/s); a negative potential of the wrong size still follows through', () => {
+    const { t, inst } = at('ibp-d1-escape-launch');
+    expect(grade(t, inst, '(b)', '1414', { '(a)': '1.00e6' }).score).toBe(0);
+    const ft = grade(t, inst, '(b)', '1414', { '(a)': '-1.00e6' });
+    expect(ft.score).toBe(2);
+    expect(ft.ecf).toBe(true);
+  });
+});
+
+describe('D3: the Earth–Moon potential', () => {
+  it('g = −ΔV/Δr, and the energy and speed to reach N are threshold values at an unstable equilibrium', () => {
+    const { inst } = at('ibp-d1-earth-moon-potential');
+    expect(solutionText(part(inst, '(b)'))).toMatch(/g = -\\dfrac\{\\Delta V\}\{\\Delta r\}/);
+    const d = solutionText(part(inst, '(d)'));
+    expect(d).toMatch(/unstable equilibrium, so this energy is a threshold/);
+    expect(d).toMatch(/approach N ever more slowly without passing it/);
+    expect(d).not.toMatch(/pulled the rest of the way/);
+    expect(solutionText(part(inst, '(e)'))).toMatch(/this speed is a threshold/);
+  });
+});
+
+describe('D4: equipotentials with one final-minus-initial convention', () => {
+  it('E = −ΔV/Δr outwards, in the working and the key; the field does work −qΔV = +1.92e-16 J (900 V to 300 V)', () => {
+    const { t, inst } = at('ibp-d2-equipotentials');
+    const c = part(inst, '(c)');
+    expect(solutionText(c)).toMatch(/E = -\\frac\{\\Delta V\}\{\\Delta r\} = -\\frac\{300 - 900\}/);
+    expect(keyText(c)).toMatch(/\$E = -\\Delta V\/\\Delta r\$/);
+    const d = part(inst, '(d)');
+    expect(solutionText(d)).toMatch(/W = -q\\Delta V = -2 \\times 1\.60 \\times 10\^\{-19\} \\times \(300 - 900\)/);
+    expect(grade(t, inst, '(d)', '1.92e-16').status).toBe('correct');
+  });
+});
+
+describe('D5: magnetic field lines', () => {
+  it('the key is that field lines have no monopole to begin or end on, not that every line closes', () => {
+    const { inst } = at('ibp-d2-magnetic-field-lines-mcq');
+    const p = part(inst, '');
+    const correct = p.response.kind === 'mcq' ? p.response.options.find((o) => o.correct)?.text : undefined;
+    expect(correct).toMatch(/do not begin or end on poles, because no isolated north or south pole exists/);
+    expect(solutionText(p)).toMatch(/magnetic monopole/);
+    expect(solutionText(p) + keyText(p)).not.toMatch(/every magnetic field line|are closed loops/i);
+  });
+});
+
+describe('D6: the proton moves against the field', () => {
+  it('it moves opposite to the field, towards B, and the field does work −eEs', () => {
+    const { inst } = at('ibp-d3-proton-stopping');
+    expect(inst.stem).toMatch(/towards B, in the opposite direction to the electric field/);
+    expect(inst.stem).not.toMatch(/along a field line/);
+    expect(solutionText(part(inst, '(c)'))).toMatch(/does work \$-eEs\$ on the proton, so the kinetic energy it loses is \$eEs\$/);
+  });
+
+  it('6.0e5 m/s against 2000 V stops 94% of the way to B: "before" B, not "well before"', () => {
+    const { inst } = at('ibp-d3-proton-stopping', { v: 6.0, V: 2000 });
+    const text = solutionText(part(inst, '(c)'));
+    expect(text).not.toMatch(/well before/);
+    expect(text).toMatch(/stops before it reaches B, about 94% of the way across the gap/);
+  });
+
+  it('in every version the proton stops before B', () => {
+    const t = q('ibp-d3-proton-stopping');
+    for (const p of allowed(t)) expect(buildInstance(t, p).results.s, JSON.stringify(p)).toBeLessThan(10 * Number(p.D));
+  });
+});
+
+describe('D7–D8: claims the data do not support', () => {
+  it('eddy brake: no claim that a lighter plate loses energy just as fast', () => {
+    const { inst } = at('ibp-d4-eddy-brake-mcq');
+    const text = solutionText(part(inst, ''));
+    expect(text).not.toMatch(/just as fast|smaller force/);
+    expect(text).toMatch(/much smaller eddy currents, not from the mass/);
+  });
+
+  it('black-hole star (b): an enclosed mass, consistent with the black hole identified by other observations', () => {
+    const { inst } = at('ibp-d1-black-hole-star');
+    const text = solutionText(part(inst, '(b)'));
+    expect(text).not.toMatch(/only a black hole/);
+    expect(text).toMatch(/mass enclosed by the orbit of the star/);
+    expect(text).toMatch(/identified by other observations/);
+  });
+});
+
+describe('D9: the dust particle, for the ratio generated', () => {
+  it('10 kV across 10 cm, 50 electrons and 8.0e-14 kg give F/W = 1.02: not "much larger"', () => {
+    const { inst } = at('ibp-d2-plates-dust', { V: 10, d: 10, n: 50, m: 8.0 });
+    const p = part(inst, '(d)');
+    expect(keyText(p)).toMatch(/Ratio \$= 1\.02\$/);
+    expect(solutionText(p)).not.toMatch(/much larger/);
+    expect(solutionText(p)).toMatch(/only by a small factor/);
+  });
+
+  it('every version: "much larger" only at ten times the weight or more, and nothing about reaching a plate in time', () => {
+    const t = q('ibp-d2-plates-dust');
+    for (const p of allowed(t)) {
+      const inst = buildInstance(t, p);
+      const text = solutionText(part(inst, '(d)'));
+      expect(/much larger/.test(text), JSON.stringify(p)).toBe(inst.results.ratio >= 10);
+      expect(text).not.toMatch(/long before|out of the smoke/);
+    }
+  });
+});
+
+describe('D10: three wires with equal outer currents', () => {
+  it('20 A in X and Z, 2 cm and 4 cm: Y balances midway, 3 cm from X', () => {
+    const t = q('ibp-d3-three-wires');
+    const params = { ...baseOf(t), IX: 20, IZ: 20, a: 2, b: 4 };
+    expect(t.constraint!(params as never)).toBe(true);
+    const inst = buildInstance(t, params);
+    expect(grade(t, inst, '(d)', '3').status).toBe('correct');
+    expect(solutionText(part(inst, '(d)'))).toMatch(/equal currents, so Y is midway/);
+    expect(solutionText(part(inst, '(d)'))).not.toMatch(/smaller current/);
+    expect(solutionText(part(at('ibp-d3-three-wires').inst, '(d)'))).toMatch(/closer to the wire with the smaller current/);
+  });
+});
+
+describe('D11: force per unit length in the scaling question', () => {
+  it('f = F/L throughout: the stem, the options and the working', () => {
+    const t = q('ibp-d3-parallel-wires-scaling-mcq');
+    for (const params of allowed(t)) {
+      const inst = buildInstance(t, params);
+      const p = part(inst, '');
+      expect(inst.stem).toMatch(/force per unit length on each wire has size \$f\$/);
+      if (p.response.kind !== 'mcq') throw new Error('not multiple choice');
+      for (const o of p.response.options) expect(o.cells![0], JSON.stringify(params)).toMatch(/f\$$/);
+      expect(solutionText(p)).toMatch(/\$f = \\dfrac\{F\}\{L\} = /);
+      expect(solutionText(p)).toMatch(/new force per unit length is/);
+    }
+  });
+});
+
+describe("D12: Faraday's law for magnitudes", () => {
+  it('door: |ε| = |ΔΦ|/Δt as the flux falls to zero, and no claim about the current without a resistance', () => {
+    const { t, inst } = at('ibp-d4-door-earth-field');
+    const c = part(inst, '(c)');
+    expect(c.prompt).toMatch(/magnitude of the average emf/);
+    expect(symbolOf(c)).toBe('|\\varepsilon|');
+    expect(solutionText(c)).toMatch(/\|\\varepsilon\| = \\frac\{\|\\Delta\\Phi\|\}\{\\Delta t\}/);
+    expect(solutionText(c)).not.toMatch(/tiny current/);
+    expect(solutionText(c)).toMatch(/resistance of the frame, which is not given/);
+    expect(grade(t, inst, '(c)', String(inst.results.emf)).status).toBe('correct');
+  });
+
+  it('coil emfs: the ratio from |ε| = NA|ΔB|/Δt', () => {
+    const { inst } = at('ibp-d4-coils-emf-mcq');
+    expect(solutionText(part(inst, ''))).toMatch(/\|\\varepsilon\| = N\\dfrac\{\|\\Delta\\Phi\|\}\{\\Delta t\} = NA\\dfrac\{\|\\Delta B\|\}\{\\Delta t\}/);
+  });
+
+  it('no D.4 question writes an emf or a charge as NΔΦ/Δt or NΔΦ/R without the minus sign or magnitude bars', () => {
+    const unsigned = [
+      /(?<![|{])\\varepsilon = (?:N|NA)?\\d?frac\{\\Delta/, // ε = NΔΦ/Δt, ε = Δ(NΦ)/Δt, ε = NA ΔB/Δt
+      /(?<![|{])\\varepsilon = N?\\Delta/, // ε = NΔΦ/Δt written inline
+      /N\\,?\\Delta\\Phi/, // Q = NΔΦ/R, and NΔΦ as a size
+    ];
+    const d4 = ALL_QUESTIONS.filter((t) => t.topic === 'ibp.D.4');
+    expect(d4.length).toBeGreaterThanOrEqual(15);
+    for (const t of d4) {
+      const inst = buildInstance(t, baseOf(t));
+      for (const p of inst.parts) {
+        const options = p.response.kind === 'mcq' ? p.response.options.map((o) => o.text ?? (o.cells ?? []).join(' ')).join(' ') : '';
+        const all = `${p.prompt} ${options} ${solutionText(p)} ${keyText(p)}`;
+        for (const re of unsigned) expect(all, `${t.id} ${p.label}`).not.toMatch(re);
+      }
     }
   });
 });

@@ -39,7 +39,7 @@ export default defineQuestion({
           text: 'As the plate enters and leaves the field, the flux through loops in the metal changes, and the induced emfs drive eddy currents round those loops. By Lenz’s law the forces on these currents oppose the motion, and the energy ends up as thermal energy in the plate.',
         },
         {
-          text: 'The slots do not stop the emfs being induced, but they cut the paths around which large currents could flow, so the braking forces are much weaker. Induced currents always oppose the change that causes them, in any plate. A lighter plate does have less kinetic energy, but it also feels a smaller force and loses energy just as fast, so its mass is not the reason.',
+          text: 'The slots do not stop the emfs being induced, but they cut the paths around which large currents could flow, so the braking forces are much weaker. Induced currents always oppose the change that causes them, in any plate. The slotted plate does have less mass, but the large difference comes from the much smaller eddy currents, not from the mass.',
         },
       ],
       markscheme: () => [{ note: 'Slots break up the eddy-current loops: smaller currents, smaller opposing force (Lenz).' }],

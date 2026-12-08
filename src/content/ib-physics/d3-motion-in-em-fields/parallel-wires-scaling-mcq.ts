@@ -1,12 +1,12 @@
 import { defineQuestion } from '../../../engine/define';
 
 const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
-/** n/d as a multiple of F in LaTeX: "\tfrac{3}{2}F", "2F", "F". */
+/** n/d as a multiple of f in LaTeX: "\tfrac{3}{2}f", "2f", "f". */
 const ofF = (n: number, d: number) => {
   const k = gcd(n, d);
   const [a, b] = [n / k, d / k];
-  if (b === 1) return a === 1 ? '$F$' : `$${a}F$`;
-  return `$\\tfrac{${a}}{${b}}F$`;
+  if (b === 1) return a === 1 ? '$f$' : `$${a}f$`;
+  return `$\\tfrac{${a}}{${b}}f$`;
 };
 
 export default defineQuestion({
@@ -30,7 +30,7 @@ export default defineQuestion({
   compute: (p) => ({ ab: p.a * p.b }),
 
   stem: ({ d, p }) =>
-    `Two long straight parallel wires carry currents in the same direction, and the force per unit length on each wire has size $F$. The current in one wire is then reversed and multiplied by ${d.a}. The current in the other wire is ${p.b === 1 ? 'unchanged' : `multiplied by ${d.b}`}, and the separation of the wires is multiplied by ${d.s}. Which row describes the new force per unit length between the wires?`,
+    `Two long straight parallel wires carry currents in the same direction, and the force per unit length on each wire has size $f$. The current in one wire is then reversed and multiplied by ${d.a}. The current in the other wire is ${p.b === 1 ? 'unchanged' : `multiplied by ${d.b}`}, and the separation of the wires is multiplied by ${d.s}. Which row describes the new force per unit length between the wires?`,
 
   parts: [
     {
@@ -53,13 +53,13 @@ export default defineQuestion({
       },
       solution: ({ d, p, r }) => [
         {
-          text: `The force per unit length is $\\dfrac{F}{L} = \\dfrac{\\mu_0 I_1 I_2}{2\\pi r}$: it is proportional to each current and inversely proportional to the separation. The currents multiply it by $${d.a} \\times ${d.b} = ${r.ab}$ and the separation divides it by $${d.s}$, so the new force is ${ofF(p.a * p.b, p.s)}.`,
+          text: `The force per unit length is $f = \\dfrac{F}{L} = \\dfrac{\\mu_0 I_1 I_2}{2\\pi r}$: it is proportional to each current and inversely proportional to the separation. The currents multiply it by $${d.a} \\times ${d.b} = ${r.ab}$ and the separation divides it by $${d.s}$, so the new force per unit length is ${ofF(p.a * p.b, p.s)}.`,
         },
         {
           text: `The currents are now in opposite directions, so the wires repel. The size ${ofF(p.a * p.b, p.s ** 2)} divides by the square of the separation, as for point charges; the field of a long straight wire falls only as $1/r$.`,
         },
       ],
-      markscheme: () => [{ note: 'F/L ∝ I₁I₂/r; opposite currents repel.' }],
+      markscheme: () => [{ note: 'f = F/L ∝ I₁I₂/r; opposite currents repel.' }],
     },
   ],
 });

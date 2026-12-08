@@ -30,14 +30,14 @@ export default defineQuestion({
     const ac = c.carry(a, 'a');
     c.assume(ac > 0 && Ec > 0);
     const s = (v ** 2 / (2 * ac)) * 1e3; // mm
-    // The same distance from the work done by the field: eEs = ½mv².
+    // The same distance from energy: the kinetic energy lost, eEs, is ½mv².
     const s__energy = ((0.5 * IB.mp * v ** 2) / (IB.e * Ec)) * 1e3;
     const t = (2 * v) / ac;
     return { E, a, s, s__energy, t, Ek: 0.5 * IB.mp * v ** 2 };
   },
 
   stem: ({ d }) =>
-    `A proton moving at $${d.v} \\times 10^{5}$ m s⁻¹ passes through a small hole in a metal plate A and enters the uniform electric field between plate A and a parallel plate B, ${Q(d.D, 'cm')} away. The proton moves along a field line, towards B. The potential of B is ${Q(d.V, 'V')} higher than the potential of A, so the field slows the proton down. The mass of a proton is $1.673 \\times 10^{-27}$ kg. Ignore gravity.`,
+    `A proton moving at $${d.v} \\times 10^{5}$ m s⁻¹ passes through a small hole in a metal plate A and enters the uniform electric field between plate A and a parallel plate B, ${Q(d.D, 'cm')} away. The proton moves towards B, in the opposite direction to the electric field. The potential of B is ${Q(d.V, 'V')} higher than the potential of A, so the field slows the proton down. The mass of a proton is $1.673 \\times 10^{-27}$ kg. Ignore gravity.`,
 
   parts: [
     {
@@ -61,9 +61,12 @@ export default defineQuestion({
       marks: 2,
       prompt: () => 'Calculate how far the proton travels from plate A before it stops, in mm.',
       response: { kind: 'numeric', answer: 's', symbol: 's', unit: 'mm', positive: true },
-      solution: ({ d, r }) => [
+      solution: ({ d, p, r }) => [
         { text: 'The deceleration is uniform. With final speed zero, $0 = v^2 - 2as$:', math: tex`s = \frac{v^2}{2a} = \frac{(${d.v} \times 10^{5})^2}{2 \times ${fmtW(r.a)}} = ${fmtW(r.s / 1e3)}\ ${u('m')} = ${fmtA(r.s)}\ ${u('mm')}` },
-        { text: `The same distance comes from energy: the field does work $eEs$ against the proton, which equals its kinetic energy, ${Q(fmtW(r.Ek), 'J')}. The proton stops well before it reaches B: it would need $${d.V}$ eV of kinetic energy to get there.` },
+        { text: `The same distance comes from energy. The field does work $-eEs$ on the proton, so the kinetic energy it loses is $eEs$, which equals its initial kinetic energy, ${Q(fmtW(r.Ek), 'J')}.` },
+        {
+          text: `The proton stops before it reaches B, about ${Math.round((100 * r.s) / (10 * p.D))}% of the way across the gap: its kinetic energy, $${fmtA(r.Ek / IB.e)}$ eV, is less than the $${d.V}$ eV it would need to get there.`,
+        },
       ],
       markscheme: ({ r }) => [
         { mark: '$v^2 = 2as$ (or $eEs = \\tfrac{1}{2}mv^2$)' },

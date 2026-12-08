@@ -51,7 +51,7 @@ export default defineQuestion({
           math: tex`\varepsilon = NBLv = ${d.N} \times ${d.B} \times ${fmtW(r.L)} \times ${d.v} = ${fmtA(r.emf)}\ ${u('V')}`,
         },
       ],
-      markscheme: ({ r }) => [{ mark: '$\\varepsilon = NBLv$ (or $N\\Delta\\Phi/\\Delta t$)' }, { mark: tex`$\varepsilon = ${fmtA(r.emf)}\ ${u('V')}$` }],
+      markscheme: ({ r }) => [{ mark: '$\\varepsilon = NBLv$ (or $N|\\Delta\\Phi|/\\Delta t$)' }, { mark: tex`$\varepsilon = ${fmtA(r.emf)}\ ${u('V')}$` }],
     },
     {
       label: '(b)',

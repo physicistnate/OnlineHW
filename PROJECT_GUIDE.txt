@@ -930,9 +930,9 @@ D.2 Electric and magnetic fields: 16 questions (84 marks), in bank order
       plates of a smoke precipitator         electrons, the electric force
                                              compared with the weight, the plate
                                              it moves to, 6 marks
-  11. Magnetic field lines of magnets, wires multiple choice: closed loops, inside
-      and solenoids                          a bar magnet from south to north,
-                                             1 mark
+  11. Magnetic field lines of magnets, wires multiple choice: no isolated poles,
+      and solenoids                          so the lines run on through a bar
+                                             magnet from south to north, 1 mark
   12. The potential of a Van de Graaff       HL: V = kQ/r, a proton's potential
       dome: energy and speed of charged      energy and its speed far away, work
       particles                              on an electron, inside the dome,
@@ -1013,13 +1013,14 @@ D.4 Induction (HL only): 15 questions (75 marks), in bank order
                                              the plane of the coil, 1 mark
    3. Flux through a door frame in the       the horizontal component from the
       Earth's magnetic field                 angle of dip, the flux through the
-                                             closed frame, the average emf as the
-                                             door opens, why the vertical
+                                             closed frame, the size of the average
+                                             emf as the door opens, why the vertical
                                              component adds nothing, 6 marks
-   4. Measuring a magnetic field with a flip the change in flux linkage from the
-      coil                                   charge (Q = NΔΦ/R), B in mT, the
-                                             average emf, turning it over twice as
-                                             fast (table), 6 marks
+   4. Measuring a magnetic field with a flip the size of the change in flux
+      coil                                   linkage from the charge
+                                             (Q = N|ΔΦ|/R), B in mT, the size of
+                                             the average emf, turning it over twice
+                                             as fast (table of magnitudes), 6 marks
    5. Faraday's law from a graph of a        emf from the gradient of a B–t
       changing magnetic field                graph, no emf in a steady field, the
                                              current as the field falls, its size
@@ -2295,11 +2296,17 @@ tests (run with: npm test)
                             from the dot products, and the archived revisions.
   review12.test.ts          Review 12: each counterexample, with the review's
                             own inputs: no follow-through from a speed of c or
-                            more or a Lorentz factor below 1, the interval
-                            check that adds up as shown, a Galilean sum that
-                            exceeds c, options apart at 2 s.f. in every
-                            version, explanations that hold in every version,
-                            and labels for speeds and magnitudes.
+                            more, a Lorentz factor below 1 or a positive
+                            gravitational potential, the interval check that
+                            adds up as shown, a Galilean sum that exceeds c,
+                            options apart at 2 s.f. in every version,
+                            explanations and comparisons that hold in every
+                            version (the dust particle's force ratio, the
+                            proton's stopping distance, equal currents),
+                            E = −ΔV/Δr and W = −qΔV, threshold values at an
+                            unstable equilibrium, labels for speeds and
+                            magnitudes, and Faraday's law for magnitudes in
+                            every D.4 question.
   browser/*.cjs             Browser checks of the built site (they need
                             Playwright; run npm run build and npm run preview,
                             then node tests/browser/<file>). They cover the
@@ -2368,8 +2375,11 @@ Adding a question
      with c.assume(...) wherever a carried value enters them, and guard
      physical limits the same way (a carried speed below c before
      relativistic velocity addition, a carried Lorentz factor of at least 1),
-     so that an impossible earlier answer earns no follow-through. Take
-     Math.abs() of a carried answer when only its size is used next.
+     so that an impossible earlier answer earns no follow-through. A sign
+     that the physics requires is such a limit: guard it rather than repair
+     it (a carried gravitational potential below zero before v = √(−2V)).
+     Take Math.abs() of a carried answer only when either sign is possible
+     and only its size is used next.
   5. Write the stem and parts: prompt, marks, response type (numeric, multiple
      choice or graph; no written answers for now), worked solution steps
      ({ text, math }) and markscheme lines ({ mark } or { note }). State the
@@ -2381,18 +2391,27 @@ Adding a question
      efficiency or other fraction "as a decimal fraction" in the prompt
      unless the box shows %. Write a positive decrease or loss as a
      magnitude, |ΔE| (or Eᵢ − E_f), since ΔE means final minus initial, and
-     label a speed taken from a negative velocity |u′|. Give every answer
+     label a speed taken from a negative velocity |u′|. Write Faraday's law
+     as ε = −N ΔΦ/Δt for a signed emf, and as |ε| = N|ΔΦ|/Δt (with
+     Q = N|ΔΦ|/R) where only sizes are found, with the box labelled |ε| and
+     the prompt asking for the magnitude. Keep one final-minus-initial
+     convention for potential: E = −ΔV/Δr and g = −ΔV/Δr, and the work done
+     by the field is −qΔV (+qΔV is the work done by an external force in a
+     slow move). Give every answer
      with a dimension its unit (unit can be a function of the version's
      values when versions use different units). For points sampled from a
      smooth curve use join: 'none' with markBy: 'points', and draw the true
      curve in the solution. Write multiple-choice explanations that name the
      option, never its position ("the first option"), since options are
      reordered, and that hold for every version the parameters allow ("the
-     slower ride", not "the return ride", when either may be slower). Keep
-     the correct numeric option apart from every distractor at 2 s.f., from
-     the exact values and from the 3 s.f. shown (distinctAt2sf() in a
-     constraint), so that a student who rounds to 2 s.f. can still choose. Inside a sentence, put any number written with LaTeX (a
-     power of ten) inside $…$. For ECF from a drawn graph or
+     slower ride", not "the return ride", when either may be slower).
+     Comparisons in worked solutions follow the numbers too: "much larger"
+     only where the ratio is large, and a case of its own for equal values.
+     Keep the correct numeric option apart from every distractor at 2 s.f.,
+     from the exact values and from the 3 s.f. shown (distinctAt2sf() in a
+     constraint), so that a student who rounds to 2 s.f. can still choose.
+     Inside a sentence, put any number written with LaTeX (a power of ten)
+     inside $…$. For ECF from a drawn graph or
      other non-numeric answer, add followThrough. A written "explain" question
      can be added as a paper-only extension ({ prompt, marks, lines,
      markscheme }); it is printed only when the teacher asks for it.
@@ -2647,9 +2666,23 @@ written answers with optional AI marking, and more).
     rather than converted. Questions that want a percentage show % after the
     box.
   - Follow-through stops at impossible values (review 12): a speed of c or
-    more carried into relativistic velocity addition, or a Lorentz factor
-    below 1, earns nothing later; wrong values inside the physical range
+    more carried into relativistic velocity addition, a Lorentz factor
+    below 1, or a positive gravitational potential carried into
+    v = √(−2V), earns nothing later; wrong values inside the physical range
     still earn follow-through.
+  - Magnitudes where a sign depends on an unstated convention (review 12).
+    The search coil asks for the magnitude of the change of flux linkage
+    and of the average emf (the alternative, an area normal with signed
+    answers, was not chosen). The D.4 questions write |ε| = N|ΔΦ|/Δt; the
+    older ones (flux in a coil, magnet and coil, emf from a graph) changed
+    in wording only, so their versions are unchanged.
+  - Magnetic field lines (review 12): the multiple-choice question keys the
+    general statement that the lines have no isolated pole to begin or end
+    on, and keeps closed loops for the bar magnet only, since some fields
+    (an ideal uniform field, for one) have lines that never close.
+  - The Earth–Moon question keeps "minimum energy" and "minimum speed" in
+    its prompts, and its solutions call the values thresholds: N is an
+    unstable equilibrium, so a probe needs slightly more to pass it.
   - Numeric multiple-choice options are kept apart at 2 s.f. by constraints
     (review 12), which leaves out a few versions (24 and 30 km/h in the
     round trip, 11 m/s at 70° in the time to the top).

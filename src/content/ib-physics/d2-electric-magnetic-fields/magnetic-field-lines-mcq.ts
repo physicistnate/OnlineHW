@@ -26,7 +26,7 @@ export default defineQuestion({
       response: {
         kind: 'mcq',
         options: () => [
-          { text: 'They form closed loops: outside a bar magnet they run from the north pole to the south pole, and inside the magnet from the south pole back to the north pole.', correct: true },
+          { text: 'They do not begin or end on poles, because no isolated north or south pole exists: outside a bar magnet they run from the north pole to the south pole, and inside the magnet they continue from the south pole back to the north pole.', correct: true },
           { text: 'They start on north poles and end on south poles, in the same way that electric field lines start on positive charges and end on negative charges.' },
           { text: 'Around a long straight wire carrying a current, they point radially away from the wire.' },
           { text: 'Inside a long solenoid carrying a current, they are circles around the axis of the solenoid.' },
@@ -34,13 +34,13 @@ export default defineQuestion({
       },
       solution: () => [
         {
-          text: 'There are no separate magnetic poles for field lines to start or end on: every magnetic field line is a closed loop. Outside a bar magnet the lines leave the north pole and enter the south pole; they continue through the magnet from south to north.',
+          text: 'No isolated north or south pole (a magnetic monopole) has ever been found, so there is nothing for a magnetic field line to start or end on. Outside a bar magnet the lines leave the north pole and enter the south pole, but they do not stop there: they continue through the magnet from south to north, so the lines of a bar magnet form closed loops.',
         },
         {
           text: 'The statement comparing poles with charges describes electric field lines, which do begin and end on charges. Around a straight wire the lines are circles centred on the wire, not radial lines. Inside a long solenoid the lines are straight, parallel to the axis and evenly spaced; the circles belong around a single straight wire.',
         },
       ],
-      markscheme: () => [{ note: 'Magnetic field lines are closed loops: N to S outside a magnet, S to N inside.' }],
+      markscheme: () => [{ note: 'No magnetic monopoles, so no start or end points: N to S outside a bar magnet, S to N inside.' }],
     },
   ],
 });

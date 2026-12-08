@@ -38,15 +38,15 @@ export default defineQuestion({
     {
       label: '(a)',
       marks: 2,
-      prompt: () => 'Calculate the change in the magnetic flux linkage of the coil.',
-      response: { kind: 'numeric', answer: 'link', symbol: '\\Delta(N\\Phi)', unit: 'Wb', positive: true },
+      prompt: () => 'Calculate the magnitude of the change in the magnetic flux linkage of the coil.',
+      response: { kind: 'numeric', answer: 'link', symbol: '|\\Delta(N\\Phi)|', unit: 'Wb', positive: true },
       solution: ({ d, r }) => [
         {
-          text: 'While the coil turns, the average current is $\\dfrac{\\varepsilon}{R}$ with $\\varepsilon = \\dfrac{\\Delta(N\\Phi)}{\\Delta t}$. The charge is the current times the time, so the time cancels:',
-          math: tex`Q = \frac{\Delta(N\Phi)}{R} \;\Rightarrow\; \Delta(N\Phi) = QR = ${d.Q} \times 10^{-6} \times ${d.R} = ${fmtA(r.link)}\ ${u('Wb')}`,
+          text: 'While the coil turns, the average emf is $\\bar{\\varepsilon} = -\\dfrac{\\Delta(N\\Phi)}{\\Delta t}$ and the average current is $\\bar{\\varepsilon}/R$. The charge is the size of the current times the time, so the time cancels:',
+          math: tex`Q = \frac{|\Delta(N\Phi)|}{R} \;\Rightarrow\; |\Delta(N\Phi)| = QR = ${d.Q} \times 10^{-6} \times ${d.R} = ${fmtA(r.link)}\ ${u('Wb')}`,
         },
       ],
-      markscheme: ({ r }) => [{ mark: '$Q = \\Delta(N\\Phi)/R$' }, { mark: tex`$\Delta(N\Phi) = ${fmtA(r.link)}\ ${u('Wb')}$` }],
+      markscheme: ({ r }) => [{ mark: '$Q = |\\Delta(N\\Phi)|/R$' }, { mark: tex`$|\Delta(N\Phi)| = ${fmtA(r.link)}\ ${u('Wb')}$` }],
     },
     {
       label: '(b)',
@@ -55,27 +55,27 @@ export default defineQuestion({
       response: { kind: 'numeric', answer: 'B', symbol: 'B', unit: 'mT', positive: true },
       solution: ({ d, r }) => [
         {
-          text: 'The flux linkage goes from $+NBA$ to $-NBA$, a change of $2NBA$:',
-          math: tex`B = \frac{\Delta(N\Phi)}{2NA} = \frac{${fmtW(r.link)}}{2 \times ${d.N} \times ${d.A} \times 10^{-4}} = ${fmtW(r.B / 1e3)}\ ${u('T')} = ${fmtA(r.B)}\ ${u('mT')}`,
+          text: 'Taking the first direction of the field through the coil as positive, the flux linkage goes from $+NBA$ to $-NBA$: a change of $-2NBA$, of magnitude $2NBA$.',
+          math: tex`B = \frac{|\Delta(N\Phi)|}{2NA} = \frac{${fmtW(r.link)}}{2 \times ${d.N} \times ${d.A} \times 10^{-4}} = ${fmtW(r.B / 1e3)}\ ${u('T')} = ${fmtA(r.B)}\ ${u('mT')}`,
         },
       ],
-      markscheme: ({ r }) => [{ mark: 'Change of flux linkage $= 2NBA$' }, { mark: tex`$B = ${fmtA(r.B)}\ ${u('mT')}$` }, { note: 'Allow ECF from (a).' }],
+      markscheme: ({ r }) => [{ mark: 'Magnitude of the change of flux linkage $= 2NBA$' }, { mark: tex`$B = ${fmtA(r.B)}\ ${u('mT')}$` }, { note: 'Allow ECF from (a).' }],
     },
     {
       label: '(c)',
       marks: 1,
-      prompt: ({ d }) => `The coil is turned over in ${Q(d.t, 's')}. Calculate the average emf induced in it, in mV.`,
-      response: { kind: 'numeric', answer: 'emf', symbol: '\\varepsilon', unit: 'mV', positive: true },
-      solution: ({ d, r }) => [{ math: tex`\varepsilon = \frac{\Delta(N\Phi)}{\Delta t} = \frac{${fmtW(r.link)}}{${d.t}} = ${fmtW(r.emf / 1e3)}\ ${u('V')} = ${fmtA(r.emf)}\ ${u('mV')}` }],
-      markscheme: ({ r }) => [{ mark: tex`$\varepsilon = ${fmtA(r.emf)}\ ${u('mV')}$` }, { note: 'Allow ECF from (a).' }],
+      prompt: ({ d }) => `The coil is turned over in ${Q(d.t, 's')}. Calculate the magnitude of the average emf induced in it, in mV.`,
+      response: { kind: 'numeric', answer: 'emf', symbol: '|\\bar{\\varepsilon}|', unit: 'mV', positive: true },
+      solution: ({ d, r }) => [{ math: tex`|\bar{\varepsilon}| = \frac{|\Delta(N\Phi)|}{\Delta t} = \frac{${fmtW(r.link)}}{${d.t}} = ${fmtW(r.emf / 1e3)}\ ${u('V')} = ${fmtA(r.emf)}\ ${u('mV')}` }],
+      markscheme: ({ r }) => [{ mark: tex`$|\bar{\varepsilon}| = ${fmtA(r.emf)}\ ${u('mV')}$` }, { note: 'Allow ECF from (a).' }],
     },
     {
       label: '(d)',
       marks: 1,
-      prompt: () => 'The coil is turned over again in the same field, but twice as quickly. Which row describes the charge that flows and the average emf?',
+      prompt: () => 'The coil is turned over again in the same field, but twice as quickly. Which row compares the magnitudes of the charge that flows and of the average emf with those in (c)?',
       response: {
         kind: 'mcq',
-        columns: ['Charge', 'Average emf'],
+        columns: ['Magnitude of the charge', 'Magnitude of the average emf'],
         options: () => [
           { cells: ['Unchanged', 'Doubled'], correct: true },
           { cells: ['Doubled', 'Doubled'] },
@@ -85,10 +85,10 @@ export default defineQuestion({
       },
       solution: () => [
         {
-          text: 'The change in flux linkage is the same, so the average emf, $\\Delta(N\\Phi)/\\Delta t$, doubles when the time halves. The average current doubles too, but it flows for half the time, so the charge, $\\Delta(N\\Phi)/R$, is unchanged. This is why the method measures the field reliably: the result does not depend on how quickly the coil is turned.',
+          text: 'Turning the coil back reverses the flux linkage the other way, so the emf and the current have the opposite polarity: compare their sizes. The change in flux linkage has the same magnitude, $2NBA$, so the size of the average emf, $|\\Delta(N\\Phi)|/\\Delta t$, doubles when the time halves. The average current doubles too, but it flows for half the time, so the charge, $|\\Delta(N\\Phi)|/R$, has the same magnitude. This is why the method measures the field reliably: the result does not depend on how quickly the coil is turned.',
         },
       ],
-      markscheme: () => [{ note: 'Q = Δ(NΦ)/R is independent of the time; ε = Δ(NΦ)/Δt doubles.' }],
+      markscheme: () => [{ note: 'Magnitudes: Q = |Δ(NΦ)|/R is independent of the time; |ε| = |Δ(NΦ)|/Δt doubles.' }],
     },
   ],
 });

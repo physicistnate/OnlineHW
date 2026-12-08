@@ -64,14 +64,14 @@ export default defineQuestion({
         const area = p.size === 'larger' ? `${Number(d.k) ** 2}` : `\\tfrac{1}{${Number(d.k) ** 2}}`;
         return [
           {
-            text: `By Faraday’s law the emf is $\\varepsilon = N\\dfrac{\\Delta\\Phi}{\\Delta t} = NA\\dfrac{\\Delta B}{\\Delta t}$, and the rate of change of $B$ is the same for both coils. Area is proportional to the square of the radius, so the area of Q is $${area}$ times the area of P. The ratio is $${d.n} \\times ${area}$, which is ${frac(right)}.`,
+            text: `By Faraday’s law the size of the emf is $|\\varepsilon| = N\\dfrac{|\\Delta\\Phi|}{\\Delta t} = NA\\dfrac{|\\Delta B|}{\\Delta t}$, and the rate of change of $B$ is the same for both coils. Area is proportional to the square of the radius, so the area of Q is $${area}$ times the area of P. The ratio is $${d.n} \\times ${area}$, which is ${frac(right)}.`,
           },
           {
             text: `The value ${frac(wrong[0])} treats the area as proportional to the radius; ${frac(wrong[1])} has the area ratio upside down; and ${frac(wrong[2])} leaves out the number of turns.`,
           },
         ];
       },
-      markscheme: () => [{ note: 'ε = NA ΔB/Δt, with A ∝ r².' }],
+      markscheme: () => [{ note: '|ε| = NA |ΔB|/Δt, with A ∝ r².' }],
     },
   ],
 });
