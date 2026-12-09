@@ -13,6 +13,8 @@ import { ARCHIVED_REVISIONS } from './archive';
 import ibPhysicsA1 from './ib-physics/a1-kinematics';
 import ibPhysicsA2 from './ib-physics/a2-forces-momentum';
 import ibPhysicsA3 from './ib-physics/a3-work-energy-power';
+import ibPhysicsA4 from './ib-physics/a4-rigid-body-mechanics';
+import ibPhysicsA5 from './ib-physics/a5-relativity';
 import ibPhysicsB1 from './ib-physics/b1-thermal-energy-transfers';
 import ibPhysicsB2 from './ib-physics/b2-greenhouse-effect';
 import ibPhysicsB3 from './ib-physics/b3-gas-laws';
@@ -37,7 +39,7 @@ import universityPhysics1T3 from './university-physics-1/t3-work-energy-power';
 import universityModernPhysics from './university-modern-physics';
 import ibpp from './ibpp';
 
-export const ALL_QUESTIONS: AnyTemplate[] = [...ibPhysicsA1, ...ibPhysicsA2, ...ibPhysicsA3, ...ibPhysicsB1, ...ibPhysicsB2, ...ibPhysicsB3, ...ibPhysicsB4, ...ibPhysicsB5, ...ibPhysicsC1, ...ibPhysicsC2, ...ibPhysicsC3, ...ibPhysicsC4, ...ibPhysicsC5, ...ibPhysicsD1, ...ibPhysicsD2, ...ibPhysicsD3, ...ibPhysicsD4, ...ibPhysicsE1, ...ibPhysicsE2, ...ibPhysicsE3, ...ibPhysicsE4, ...ibPhysicsE5, ...apPhysicsCMechU3, ...universityPhysics1T3, ...universityModernPhysics, ...ibpp];
+export const ALL_QUESTIONS: AnyTemplate[] = [...ibPhysicsA1, ...ibPhysicsA2, ...ibPhysicsA3, ...ibPhysicsA4, ...ibPhysicsA5, ...ibPhysicsB1, ...ibPhysicsB2, ...ibPhysicsB3, ...ibPhysicsB4, ...ibPhysicsB5, ...ibPhysicsC1, ...ibPhysicsC2, ...ibPhysicsC3, ...ibPhysicsC4, ...ibPhysicsC5, ...ibPhysicsD1, ...ibPhysicsD2, ...ibPhysicsD3, ...ibPhysicsD4, ...ibPhysicsE1, ...ibPhysicsE2, ...ibPhysicsE3, ...ibPhysicsE4, ...ibPhysicsE5, ...apPhysicsCMechU3, ...universityPhysics1T3, ...universityModernPhysics, ...ibpp];
 
 const byId = new Map(ALL_QUESTIONS.map((q) => [q.id, q]));
 const revisionKey = (id: string, version: number, build?: string) => `${id}@v${version}${build ? `#${build}` : ''}`;

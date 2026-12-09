@@ -51,6 +51,9 @@ import IbpC1BuoyGraphV1 from './ibp-c1-buoy-graph-v1';
 import IbpC3RippleTankRefractionV1 from './ibp-c3-ripple-tank-refraction-v1';
 import IbpC5TrainBellV1 from './ibp-c5-train-bell-v1';
 import IbppE4PhotoelectricRegressionV1 from './ibpp-e4-photoelectric-regression-v1';
+import IbpD4LenzMagnetV1 from './ibp-d4-lenz-magnet-v1';
+import IbpD4FaradayGraphV1 from './ibp-d4-faraday-graph-v1';
+import IbpD2ChargingAndFieldsV1 from './ibp-d2-charging-and-fields-v1';
 
 export const ARCHIVED_REVISIONS: AnyTemplate[] = [
   IbpE5HrDiagramV1,
@@ -92,4 +95,7 @@ export const ARCHIVED_REVISIONS: AnyTemplate[] = [
   IbpC3RippleTankRefractionV1,
   IbpC5TrainBellV1,
   IbppE4PhotoelectricRegressionV1,
+  IbpD4LenzMagnetV1,
+  IbpD4FaradayGraphV1,
+  IbpD2ChargingAndFieldsV1,
 ];

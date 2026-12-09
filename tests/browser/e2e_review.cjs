@@ -75,14 +75,14 @@ const expect = (cond, msg) => { console.log(cond ? '  ✓' : '  ✗ FAIL:', msg)
   else { await p.getByRole('button', { name: 'Sign out' }).click(); await p.getByLabel('Username').fill('audit45'); await p.getByRole('button', { name: 'Sign in' }).click(); }
   await p.locator('.assignment-card').first().click(); await p.waitForSelector('.question');
   const mcqs = p.locator('.mcq');
-  expect((await mcqs.count()) === 8, 'sample assignment has eight multiple-choice parts');
+  expect((await mcqs.count()) === 13, 'sample assignment (every A.1 question) has 13 multiple-choice parts');
   await mcqs.nth(0).locator('label.mcq-row').nth(1).click();
   await mcqs.nth(1).locator('label.mcq-row').nth(2).click();
   const checked0 = await mcqs.nth(0).locator('input[type=radio]').nth(1).isChecked();
   const checked1 = await mcqs.nth(1).locator('input[type=radio]').nth(2).isChecked();
   const names = await p.locator('.mcq input[type=radio]').evaluateAll((els) => [...new Set(els.map((e) => e.name))]);
   expect(checked0 && checked1, 'both radio buttons stay checked');
-  expect(names.length === 8, `eight separate radio groups (got ${names.length})`);
+  expect(names.length === 13, `13 separate radio groups (got ${names.length})`);
 
   console.log('Builder keeps an unsaved draft when you leave and come back');
   await go('#/builder');

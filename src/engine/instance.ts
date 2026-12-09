@@ -95,6 +95,7 @@ export function buildInstance(
           positive: spec.positive,
           integer: spec.integer,
           max: spec.max,
+          below: spec.below,
           range: clip(padRange(main, spec.tolerance), spec.max),
           altRanges: alternatives.map((r) => clip(padRange(r, spec.tolerance), spec.max)),
         };

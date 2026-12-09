@@ -57,6 +57,30 @@ describe('questions that use ideas from other topics', () => {
     }
   });
 
+  it('has a question for every standard of the HL-only topics A.4 and A.5, without later topics', () => {
+    const themeA = (course: Course) => allTopics(course).filter((t) => t.id.startsWith('ibp.A.')).map((t) => t.code);
+    expect(themeA(IB_PHYSICS_SL)).toEqual(['A.1', 'A.2', 'A.3']);
+    expect(themeA(IB_PHYSICS_HL)).toEqual(['A.1', 'A.2', 'A.3', 'A.4', 'A.5']);
+    for (const topicId of ['ibp.A.4', 'ibp.A.5']) {
+      const { visible } = filterLater(questionsForTopic(topicId, HL), HL, false);
+      expect(visible.length, topicId).toBeGreaterThanOrEqual(10);
+      for (const s of courseTopic(IB_PHYSICS_HL, topicId)!.standards) {
+        expect(visible.some((q) => q.standards.includes(s.id)), `${s.code} has no question that avoids later topics`).toBe(true);
+      }
+      expect(questionsForTopic(topicId, SL)).toEqual([]);
+    }
+  });
+
+  it('has at least five calculation and five multiple-choice questions for every Theme A topic', () => {
+    for (const course of [IB_PHYSICS_SL, IB_PHYSICS_HL]) {
+      for (const topic of allTopics(course).filter((t) => t.id.startsWith('ibp.A.'))) {
+        const qs = questionsForTopic(topic.id, course.id);
+        expect(qs.filter((q) => q.types.includes('calculation')).length, `${course.id} ${topic.code} calculation`).toBeGreaterThanOrEqual(5);
+        expect(qs.filter((q) => q.types.includes('multiple-choice')).length, `${course.id} ${topic.code} multiple choice`).toBeGreaterThanOrEqual(5);
+      }
+    }
+  });
+
   it('has a question for every Theme E standard, in SL and in HL, without later topics', () => {
     for (const course of [IB_PHYSICS_SL, IB_PHYSICS_HL]) {
       const themeE = allTopics(course).filter((t) => t.id.startsWith('ibp.E.'));
@@ -112,13 +136,26 @@ describe('questions that use ideas from other topics', () => {
       expect(themeD.map((t) => t.code)).toEqual(course === IB_PHYSICS_SL ? ['D.1', 'D.2', 'D.3'] : ['D.1', 'D.2', 'D.3', 'D.4']);
       for (const topic of themeD) {
         const { visible } = filterLater(questionsForTopic(topic.id, course.id), course.id, false);
-        expect(visible.length, `${course.id} ${topic.code}`).toBeGreaterThanOrEqual(4);
+        expect(visible.length, `${course.id} ${topic.code}`).toBeGreaterThanOrEqual(course === IB_PHYSICS_SL ? 10 : 15);
         for (const s of topic.standards) {
           expect(visible.some((q) => q.standards.includes(s.id)), `${course.id} ${s.code} has no question that avoids later topics`).toBe(true);
         }
       }
     }
     expect(questionsForTopic('ibp.D.4', SL)).toEqual([]);
+  });
+
+  it('has at least three standalone multiple-choice questions for every Theme D topic, in SL and in HL', () => {
+    for (const course of [IB_PHYSICS_SL, IB_PHYSICS_HL]) {
+      for (const topic of allTopics(course).filter((t) => t.id.startsWith('ibp.D.'))) {
+        const standalone = questionsForTopic(topic.id, course.id).filter((q) => q.types.length === 1 && q.types[0] === 'multiple-choice');
+        expect(standalone.length, `${course.id} ${topic.code}`).toBeGreaterThanOrEqual(3);
+        for (const q of standalone) {
+          expect(q.paper, q.id).toBe('Paper 1A style (multiple choice)');
+          expect(q.parts.map((p) => [p.marks, p.response.kind]), q.id).toEqual([[1, 'mcq']]);
+        }
+      }
+    }
   });
 
   it('has a question for every standard of the University Modern Physics topics that have questions', () => {

@@ -25,7 +25,7 @@ const UP_T3 = ['dot-product-3d', 'exponential-force', 'nonlinear-spring', 'pumpi
   const stats = await p.locator('.hero-stats').innerText();
   expect(stats.includes('6 courses') && stats.includes('AP Physics C: Mechanics') && stats.includes('University Modern Physics') && stats.includes('IB++ Physics/Math'), 'the stats name all six courses (IB++ Physics/Math added in round 8)');
   const status = await p.locator('.status-card').innerText();
-  expect(status.includes('A.3 Work, energy and power: 13 questions'), 'status lists A.3 with 13 questions (12 plus the Sankey diagram from round 6)');
+  expect(status.includes('A.3 Work, energy and power: 23 questions'), 'status lists A.3 with 23 questions (12, the Sankey diagram from round 6 and ten more for Theme A)');
   expect(status.includes('Unit 3 Work, Energy, and Power (10 questions)') && status.includes('Topic 3 Work, energy and power (10 questions'), 'status lists the two trial units');
 
   console.log('Course menu: grouped IB, AP and University');
@@ -48,11 +48,11 @@ const UP_T3 = ['dot-product-3d', 'exponential-force', 'nonlinear-spring', 'pumpi
   expect((await p.locator('.q-card').count()) === 10, `University Topic 3: 10 questions (${await p.locator('.q-card').count()})`);
   await go('#/bank?course=ib-physics-sl&topic=ibp.A.3');
   await selectAll();
-  expect((await p.locator('.q-card').count()) === 13, `IB SL A.3: 13 questions (${await p.locator('.q-card').count()})`);
+  expect((await p.locator('.q-card').count()) === 23, `IB SL A.3: 23 questions (${await p.locator('.q-card').count()})`);
   expect((await p.locator('.later-toggle').innerText()).includes('IB guide'), 'the later-topics note explains IB order');
   await go('#/bank?course=ib-physics-hl&topic=ibp.A.3');
   await selectAll();
-  expect((await p.locator('.q-card').count()) === 13, 'IB HL A.3: the same 13 questions');
+  expect((await p.locator('.q-card').count()) === 23, 'IB HL A.3: the same 23 questions');
 
   console.log('Every new question renders cleanly (with solutions and markschemes)');
   const bad = [];

@@ -25,12 +25,12 @@ const expect = (cond, msg) => { console.log(cond ? '  ✓' : '  ✗ FAIL:', msg)
   await p.getByRole('button', { name: 'Select all', exact: true }).click();
   const titles = async () => p.locator('.pick-list .pick-title').allInnerTexts();
   let t = await titles();
-  expect(t.length === 11 && !t.some((x) => x.includes('trolleys')), `SL A.2 without later topics: 11 questions, no trolley collision (${t.length})`);
+  expect(t.length === 21 && !t.some((x) => x.includes('trolleys')), `SL A.2 without later topics: 21 questions, no trolley collision (${t.length})`);
   const toggle = p.locator('.later-toggle');
   expect((await toggle.innerText()).includes('2 more questions'), `the option says how many it adds ("${(await toggle.innerText()).split('(')[1]?.split(';')[0]}")`);
   await toggle.locator('input').check();
   t = await titles();
-  expect(t.length === 13 && t.some((x) => x.includes('trolleys')), `with later topics: 13 questions (${t.length})`);
+  expect(t.length === 23 && t.some((x) => x.includes('trolleys')), `with later topics: 23 questions (${t.length})`);
   const chip = await p.locator('.pick-list li', { hasText: 'A collision between two trolleys' }).locator('.chip-uses').innerText();
   expect(chip.includes('A.3') && chip.includes('later topic'), `the trolley question is labelled "${chip}"`);
   await toggle.locator('input').uncheck();
@@ -44,7 +44,7 @@ const expect = (cond, msg) => { console.log(cond ? '  ✓' : '  ✗ FAIL:', msg)
   await p.locator('.combine .std-chip', { hasText: 'A.3 Work, energy and power' }).click();
   t = await titles();
   // Two A.2 questions use energy (A.3), and four A.3 questions use forces (A.2).
-  expect(t.length === 6 && t.some((x) => x.includes('trolleys')) && t.some((x) => x.includes('sledge')) && !t.some((x) => x.includes('lift')), `A.2 + A.3 gives the 6 questions that use both (${t.join(' | ')})`);
+  expect(t.length === 10 && t.some((x) => x.includes('trolleys')) && t.some((x) => x.includes('sledge')) && !t.some((x) => x.includes('lift')), `A.2 + A.3 gives the 10 questions that use both (${t.join(' | ')})`);
   await p.locator('.combine .std-chip', { hasText: 'A.3 Work, energy and power' }).click();
   await p.locator('.combine .std-chip', { hasText: 'A.1 Kinematics' }).click();
   t = await titles();
@@ -53,7 +53,7 @@ const expect = (cond, msg) => { console.log(cond ? '  ✓' : '  ✗ FAIL:', msg)
   await p.locator('.combine .std-chip', { hasText: 'A.1 Kinematics' }).click();
   await p.locator('.combine .std-chip', { hasText: 'A.3 Work, energy and power' }).click();
   t = await titles();
-  expect(t.length === 7 && t.some((x) => x.includes('glancing')), `HL A.2 + A.3 adds the HL collision (${t.length})`);
+  expect(t.length === 11 && t.some((x) => x.includes('glancing')), `HL A.2 + A.3 adds the HL collision (${t.length})`);
   await p.locator('.segmented button', { hasText: 'One topic' }).click();
   expect(await p.locator('select[aria-label="Topic"]').isVisible(), 'back to One topic');
   await p.selectOption('select[aria-label="Course"]', 'ib-physics-sl');
@@ -63,11 +63,11 @@ const expect = (cond, msg) => { console.log(cond ? '  ✓' : '  ✗ FAIL:', msg)
   await p.locator('.bank-mode .segmented button', { hasText: 'Combine topics' }).click();
   await p.locator('.combine .std-chip', { hasText: 'A.2 Forces and momentum' }).click();
   await p.locator('.combine .std-chip', { hasText: 'A.3 Work, energy and power' }).click();
-  expect((await p.locator('.q-card').count()) === 6, `6 cards for A.2 + A.3 (${await p.locator('.q-card').count()})`);
+  expect((await p.locator('.q-card').count()) === 10, `10 cards for A.2 + A.3 (${await p.locator('.q-card').count()})`);
   expect(p.url().includes('mode=combine') && p.url().includes('topics='), 'choice kept in the address');
   await p.reload();
   await p.waitForSelector('.combine');
-  expect((await p.locator('.q-card').count()) === 6, 'still 6 after reloading');
+  expect((await p.locator('.q-card').count()) === 10, 'still 10 after reloading');
 
   console.log('Follow-through only from checked answers (preview)');
   await go('#/q/ibp-a1-train-acceleration');

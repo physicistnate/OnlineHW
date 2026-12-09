@@ -103,6 +103,18 @@ export function roundSig(x: number, sf: number): number {
   return Math.sign(x) * Number(out.toPrecision(15));
 }
 
+/**
+ * Whether a student who rounds to 2 s.f. can tell the correct option `x` of a multiple-choice
+ * question from each of `others`: they differ at 2 s.f., whether rounded from the exact
+ * values or from the 3 s.f. values the options show (26.7 and 27.0 are both 27, and 16.47 is
+ * shown as 16.5, which rounds to 17).
+ */
+export function distinctAt2sf(x: number, others: readonly number[]): boolean {
+  const both = (v: number) => [roundSig(v, 2), roundSig(roundSig(v, 3), 2)];
+  const mine = both(x);
+  return others.every((o) => both(o).every((v) => !mine.includes(v)));
+}
+
 /** Power of ten of the leading digit: 0.048 -> -2, 13.8 -> 1. */
 export function exponentOf(x: number): number {
   return Math.floor(Math.log10(Math.abs(x)) + 1e-12);

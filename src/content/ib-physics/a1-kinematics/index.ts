@@ -11,18 +11,38 @@ import projectileTopMcq from './projectile-top-mcq';
 import projectileKick from './projectile-kick';
 import cliffLaunch from './cliff-launch';
 import skydiverTerminal from './skydiver-terminal';
+import balconyThrow from './balcony-throw';
+import policeChase from './police-chase';
+import sprinterRace from './sprinter-race';
+import modelRocket from './model-rocket';
+import shotPut from './shot-put';
+import roundTripMcq from './round-trip-mcq';
+import successiveSecondsMcq from './successive-seconds-mcq';
+import timeToTopMcq from './time-to-top-mcq';
+import dropAndThrowMcq from './drop-and-throw-mcq';
+import airResistanceUpDownMcq from './air-resistance-up-down-mcq';
 
 export default [
   walkDisplacement,
+  roundTripMcq,
   trainAcceleration,
   stoppingDistance,
   electronAcceleration,
   freeFallMcq,
+  policeChase,
+  successiveSecondsMcq,
+  balconyThrow,
+  modelRocket,
   vtGraphCyclist,
+  sprinterRace,
   stGraphTangent,
   liftVtDraw,
   projectileTopMcq,
+  timeToTopMcq,
+  dropAndThrowMcq,
   projectileKick,
   cliffLaunch,
+  shotPut,
   skydiverTerminal,
+  airResistanceUpDownMcq,
 ];
